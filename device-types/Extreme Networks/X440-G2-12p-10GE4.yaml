@@ -72,13 +72,18 @@ interfaces:
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: '13'
-    type: 10gbase-x-sfpp
-  - name: '14'
-    type: 10gbase-x-sfpp
-  - name: '15'
-    type: 10gbase-x-sfpp
+module-bays:
+  - name: Transceiver bay 13
+    position: '13'
+    module_bay_types: [SFP, SFP+]
+  - name: Transceiver bay 14
+    position: '14'
+    module_bay_types: [SFP, SFP+]
+  - name: Transceiver bay 15
+    position: '15'
+    module_bay_types: [SFP, SFP+]
     description: For stacking or as additional SFP+
-  - name: '16'
-    type: 10gbase-x-sfpp
+  - name: Transceiver bay 16
+    position: '16'
+    module_bay_types: [SFP, SFP+]
     description: For stacking or as additional SFP+
