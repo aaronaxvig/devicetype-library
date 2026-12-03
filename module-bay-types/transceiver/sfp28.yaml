@@ -1,5 +1,4 @@
 ---
 name: SFP28
-slug: generic-sfp28
-manufacturer: Generic
+slug: sfp28
 description: SFP28 pluggable transceiver form factor

@@ -31,7 +31,17 @@ def _get_definition_files():
         assert schema, f"Schema definition for {path} is empty!"
 
         # Map each definition file to its schema as a tuple (file, schema)
-        for file in sorted(glob.glob(f"{path}/*/*", recursive=True)):
+        # module-bay-types nests one extra level deep (profile folders may
+        # contain manufacturer subdirectories); module-type-profiles are flat.
+        if path == 'module-bay-types':
+            files = sorted(
+                glob.glob(f"{path}/*/*.y*ml") + glob.glob(f"{path}/*/*/*.y*ml")
+            )
+        elif path == 'module-type-profiles':
+            files = sorted(glob.glob(f"{path}/*.y*ml"))
+        else:
+            files = sorted(glob.glob(f"{path}/*/*", recursive=True))
+        for file in files:
             file_list.append((file, schema, 'skip'))
 
     return file_list
@@ -49,6 +59,18 @@ def _generate_schema_registry():
             registry = resource @ registry
 
     return registry
+
+def _in_schema_dir(file_path, path):
+    """
+    True if file_path lives directly under the given schema directory (e.g.
+    'module-bay-types'), matched on path boundaries so that sibling paths which
+    merely contain the directory name as a substring (e.g. a docs file named
+    'module-type-profiles-design.md') are not mistaken for definitions.
+    """
+    if not file_path:
+        return False
+    prefix = path.rstrip(os.path.sep) + os.path.sep
+    return file_path.startswith(prefix)
 
 def _get_diff_from_upstream():
     file_list = []
@@ -83,11 +105,11 @@ def _get_diff_from_upstream():
                 # index.diff (new path on a_path), so pick the side that exists on disk.
                 if 'R' in file.change_type:
                     existing = file.b_path if os.path.exists(file.b_path) else file.a_path
-                    if path in existing:
+                    if _in_schema_dir(existing, path) and os.path.exists(existing):
                         file_list.append((existing, schema, file.change_type))
-                elif path in file.a_path:
+                elif _in_schema_dir(file.a_path, path) and os.path.exists(file.a_path):
                     file_list.append((file.a_path, schema, file.change_type))
-                elif path in file.b_path:
+                elif _in_schema_dir(file.b_path, path) and os.path.exists(file.b_path):
                     file_list.append((file.b_path, schema, file.change_type))
 
     return file_list
@@ -198,13 +220,29 @@ else:
 
 SCHEMA_REGISTRY = _generate_schema_registry()
 
+# module-bay-types nest by profile folder: bay types at the profile root carry
+# no manufacturer (industry-standard slots, see devicetype-library#5035), while
+# vendor-proprietary slots live one level deeper under a manufacturer folder.
 KNOWN_MODULE_BAY_TYPES = set()
 MODULE_BAY_TYPE_SLUGS = {}
-for bay_type_file in glob.glob('module-bay-types/*/*.y*ml'):
+for bay_type_file in sorted(
+    glob.glob('module-bay-types/*/*.y*ml') + glob.glob('module-bay-types/*/*/*.y*ml')
+):
     with open(bay_type_file) as f:
         bay_type = yaml.safe_load(f)
-    KNOWN_MODULE_BAY_TYPES.add((bay_type['manufacturer'], bay_type['name']))
+    # A missing manufacturer is significant: the NetBox UI importer resolves
+    # bay types under the device type's manufacturer, then blank.
+    KNOWN_MODULE_BAY_TYPES.add((bay_type.get('manufacturer'), bay_type['name']))
     MODULE_BAY_TYPE_SLUGS.setdefault(bay_type['slug'], []).append(bay_type_file)
+
+# Module type profiles are the canonical definitions (netbox#20070). Their
+# embedded JSON Schemas validate each module type's attribute_data, replacing
+# the enum/definitions previously hardcoded in schema/moduletype.json.
+MODULE_TYPE_PROFILES = {}
+for profile_file in sorted(glob.glob('module-type-profiles/*.y*ml')):
+    with open(profile_file) as f:
+        profile = yaml.safe_load(f)
+    MODULE_TYPE_PROFILES[profile['name']] = profile['schema']
 
 @pytest.mark.parametrize(('file_path', 'schema', 'change_type'), definition_files)
 def test_definitions(file_path, schema, change_type):
@@ -241,6 +279,17 @@ def test_definitions(file_path, schema, change_type):
         # Schema validation failure. Ensure you are following the proper format.
         pytest.fail(f"{file_path} failed validation: {e}", False)
 
+    # Module type profiles are self-describing: the schema check above is the
+    # whole validation, and they carry no manufacturer/model to assert on.
+    if "module-type-profiles" in file_path:
+        filename = os.path.basename(file_path).rsplit('.', 1)[0]
+        if filename != definition['slug']:
+            pytest.fail(
+                f"{file_path} file name is invalid. Must be the slug \"{definition['slug']}\"",
+                pytrace=False
+            )
+        return
+
     # Identify if the definition is for a Device or Module
     if "device-types" in file_path:
         # A device
@@ -258,6 +307,27 @@ def test_definitions(file_path, schema, change_type):
         # A module
         this_device = ModuleType(definition, file_path, change_type)
 
+    # Validate module type profiles and their attribute data
+    if "module-types" in file_path:
+        profile = definition.get("profile")
+        if profile is not None:
+            if profile not in MODULE_TYPE_PROFILES:
+                pytest.fail(
+                    f"{file_path}: profile '{profile}' is not defined in module-type-profiles/",
+                    pytrace=False
+                )
+            attribute_data = definition.get("attribute_data")
+            if attribute_data is not None:
+                try:
+                    Draft202012Validator(MODULE_TYPE_PROFILES[profile]).validate(attribute_data)
+                except ValidationError as e:
+                    pytest.fail(
+                        f"{file_path}: attribute_data does not match profile '{profile}': {e.message}",
+                        pytrace=False
+                    )
+        elif definition.get("attribute_data") is not None:
+            pytest.fail(f"{file_path}: attribute_data set without a profile", pytrace=False)
+
     # Validate that front-ports reference existing rear-ports
     if any(x in file_path for x in ("device-types", "module-types")):
         # Every referenced module bay type must exist in module-bay-types/
@@ -265,8 +335,12 @@ def test_definitions(file_path, schema, change_type):
         for bay in definition.get("module-bays", []) or []:
             bay_type_refs += bay.get("module_bay_types", [])
         for ref in bay_type_refs:
-            if not {(definition['manufacturer'], ref), ('Generic', ref)} & KNOWN_MODULE_BAY_TYPES:
-                pytest.fail(f"{file_path}: module bay type '{ref}' is not defined for {definition['manufacturer']} or Generic", False)
+            if not {(definition['manufacturer'], ref), (None, ref)} & KNOWN_MODULE_BAY_TYPES:
+                pytest.fail(
+                    f"{file_path}: module bay type '{ref}' is not defined for "
+                    f"{definition['manufacturer']} or with no manufacturer",
+                    pytrace=False
+                )
 
         rear_ports = definition.get("rear-ports", []) or []
         front_ports = definition.get("front-ports", []) or []

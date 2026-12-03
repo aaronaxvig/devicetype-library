@@ -4,6 +4,12 @@ model: 25G-SR-SFP100M
 part_number: 25G-SR-SFP100M
 description: 25GBASE-SR SFP28 transceiver, 100 m, multimode fiber, duplex LC
 profile: Transceiver
+attribute_data:
+  medium: fiber
+  fiber_mode: multimode
+  reach_m: 100
+  wavelength_nm: 850
+  connector_type: lc
 module_bay_types: [SFP28]
 comments: '[Extreme Networks optics specifications](https://www.extremenetworks.com/support/policies)'
 interfaces:

@@ -6,12 +6,11 @@ weight: 75.0
 weight_unit: g
 profile: Transceiver
 attribute_data:
-  phy: 1000BASE-SX
-  media: MMF
-  reach: 1000.0
-  data_rate: 1G
-  form_factor: SFP
-  connector_type: LC/UPC
+  medium: fiber
+  fiber_mode: multimode
+  reach_m: 1000.0
+  wavelength_nm: 850.0
+  connector_type: lc-upc
 comments: '[Cisco SFP Modules for Gigabit Ethernet Applications Data Sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html)'
 interfaces:
   - name: '{module}'

@@ -1,0 +1,41 @@
+{
+    "type": "object",
+    "$id": "urn:devicetype-library:module-type-profile",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+        "name": {
+            "type": "string",
+            "maxLength": 100
+        },
+        "slug": {
+            "type": "string",
+            "maxLength": 100,
+            "pattern": "^[-a-z0-9_]+$"
+        },
+        "version": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "netbox_compatible": {
+            "type": "boolean"
+        },
+        "description": {
+            "type": "string",
+            "maxLength": 200
+        },
+        "comments": {
+            "type": "string"
+        },
+        "schema": {
+            "type": "object",
+            "required": ["type", "properties"],
+            "properties": {
+                "type": {
+                    "const": "object"
+                }
+            }
+        }
+    },
+    "required": ["name", "slug", "schema"],
+    "additionalProperties": false
+}

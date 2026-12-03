@@ -7,14 +7,15 @@ attribute_data:
   wattage: 800
   hot_swappable: true
   input_current: AC
-  input_voltage: 240
+  input_voltage_min: 100
+  input_voltage_max: 240
 module_bay_types: [XN-PWR-800W]
 weight: 0.81
 weight_unit: kg
 airflow: rear-to-front
 comments: |
   800W AC PSU, for use in 7520 and 7720.
-  Supported input: 100-140 VAC or 200-240 VAC. Profile input_voltage records 240 VAC as a reference value.
+  Supported input: 100-140 VAC or 200-240 VAC.
 power-ports:
   - name: '{module}'
     type: iec-60320-c14

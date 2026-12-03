@@ -4,6 +4,11 @@ model: '10301'
 part_number: '10301'
 description: 10GBASE-SR SFP+ transceiver, 850 nm, multimode fiber, duplex LC
 profile: Transceiver
+attribute_data:
+  medium: fiber
+  fiber_mode: multimode
+  wavelength_nm: 850
+  connector_type: lc
 module_bay_types: [SFP+]
 comments: '[Extreme Networks optics specifications](https://www.extremenetworks.com/support/policies)'
 interfaces:

@@ -1,0 +1,31 @@
+---
+name: Memory
+slug: memory
+version: 1
+netbox_compatible: false
+description: >
+  Field-replaceable memory modules. Library-curated schema (Redfish
+  Memory-influenced): unit-suffixed numbers. Memory type and form factor are
+  intentionally absent: they are encoded by the module bay type
+  (e.g. DDR4-RDIMM, DDR5-SODIMM).
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    speed_mhz:
+      type: number
+      title: Operating speed (MHz)
+      minimum: 0
+    size_gb:
+      type: number
+      title: Capacity (GB)
+      minimum: 0
+    rank:
+      type: integer
+      title: Rank
+      minimum: 1
+    ecc:
+      type: boolean
+      title: ECC
+  required:
+    - size_gb
