@@ -45,21 +45,30 @@ erDiagram
     ModuleBayTemplate }o--o{ ModuleBayType : "module_bay_types (by name)"
     ModuleType }o--o{ ModuleBayType : "module_bay_types (by name)"
     ModuleType }o--|| ModuleTypeProfile : "profile + attribute_data (NetBox)"
-    ModuleBayType }o--|| ModuleTypeProfile : "profile (library convention)"
+    ModuleBayType }o..o{ ModuleTypeProfile : "folder taxonomy only (not modeled)"
 ```
 
 NetBox's `ModuleBayType` model (name/slug/manufacturer/color) has **no profile
-link**. The profile-on-bay-type edge is a library-level convention that buys
-us validation:
+link**, and the library deliberately does not invent a hard one either:
+the bay-type ↔ profile relationship is **many-to-many**. A `PCIe x16` bay
+type accepts `GPU` modules and `Expansion card` modules alike; an M.2 bay
+type accepts storage or network modules. The NetBox UI does not group bay
+types by any such taxonomy in the first place.
 
-- Every bay type lives in a profile directory (or `other/`).
-- If a module type declares `profile: Transceiver` and
-  `module_bay_types: [QSFP28]`, then `QSFP28` must live under
-  `module-bay-types/transceiver/`.
-- If a device-type bay references several bay types, they should share a
-  profile (combo cages are expressed as multiple bay types on one bay —
-  e.g. `module_bay_types: [SFP, SFP+]` under `transceiver/` — never as a
-  "mixed" profile).
+Therefore the profile directories under `module-bay-types/` are a **soft,
+human-facing organizational taxonomy only** — they carry no schema field and
+no validation rules:
+
+- Each bay type file lives in the directory of its **dominant/obvious**
+  profile (transceiver cages → `transceiver/`, PSU cages → `power-supply/`);
+  genuinely multi-purpose bay types (`pcie-x16`, `m2-slot`) go wherever
+  maintainers find most legible, or `other/`.
+- Placement is never cross-checked against module-type `profile:`
+  declarations. A `profile: GPU` module may reference bay types from any
+  folder.
+- Combo cages remain expressed as multiple bay types on one module bay
+  (e.g. `module_bay_types: [SFP, SFP+]`), which works regardless of
+  folder taxonomy.
 
 ## Directory layout
 
@@ -77,6 +86,7 @@ devicetype-library/
 │   └── <new profiles as needed>.yaml
 │
 ├── module-bay-types/                # REORG: <profile>/<manufacturer>/<bay-type>.yaml
+│   │                                #   folders = soft taxonomy, no schema field/validation
 │   ├── transceiver/
 │   │   └── Generic/{sfp,sfp-plus,sfp28,qsfp-plus,qsfp28,qsfp-dd}.yaml
 │   ├── power-supply/
@@ -85,9 +95,11 @@ devicetype-library/
 │   ├── fan/
 │   │   ├── Extreme Networks/xn-fan-001.yaml
 │   │   └── Juniper/mx304-fan.yaml
+│   ├── expansion-card/              # PCIe/M.2 cages serving GPU/expansion/etc.
+│   │   └── Generic/{pcie-x16,m2-slot}.yaml
 │   ├── line-card/                   # library-authored profile (candidate)
 │   │   └── Juniper/mx304-lmic.yaml
-│   └── other/                       # no suitable profile yet
+│   └── other/                       # no obvious dominant profile
 │       └── Juniper/mx304-re.yaml    #   description notes the candidate profile
 │
 ├── module-types/                    # profile: + attribute_data (already exist)
@@ -99,11 +111,12 @@ non-breaking for existing consumers.
 
 ### The `other/` bucket
 
-Bay types that don't match any current profile go in `module-bay-types/other/`.
-Each entry's `description` should state what class of module the bay accepts —
-these are the work queue for authoring new profiles (e.g. `MX304-RE` →
-candidate `route-processor` profile). We deliberately do **not** create
-"mixed"/"unknown" profiles.
+Bay types with no obvious dominant profile — genuinely multi-purpose cages,
+or classes we haven't authored a profile for yet — go in
+`module-bay-types/other/`. For the latter, each entry's `description` should
+state what class of module the bay accepts, making `other/` a light work
+queue for new profiles (e.g. `MX304-RE` → candidate `route-processor`
+profile). We deliberately do **not** create "mixed"/"unknown" profiles.
 
 ## Profile file format
 
@@ -221,10 +234,10 @@ profiles use the same style (`Line card`, `Route processor`).
 
 | Area | Change |
 |---|---|
-| `schema/modulebaytype.json` | add `profile` (required except under `other/`), optional `color` |
+| `schema/modulebaytype.json` | no `profile` field (folders are taxonomy only, not modeled); optionally add `color` to match NetBox's `ModuleBayType` |
 | `schema/moduletypeprofile.json` | new; wired into `tests/test_configuration.py` mapping |
 | `schema/moduletype.json` | delete hardcoded `profile` enum + duplicated `$defs`; profile names validated dynamically against `module-type-profiles/` |
-| `tests/definitions_test.py` | glob `module-bay-types/*/*/*.y*ml`; directory↔`profile` agreement; bay-type/module-type profile cross-check; `attribute_data` validated against the profile file's JSON Schema (`jsonschema` already in requirements) |
+| `tests/definitions_test.py` | glob `module-bay-types/*/*/*.y*ml` (extra depth only); `attribute_data` validated against the profile file's JSON Schema (`jsonschema` already in requirements) |
 | `scripts/` | one-time move script; `fix-slugs.py` / `align-filenames-models.py` updated for the extra directory depth; `export-profiles-to-netbox.py` (YAML → NetBox initial-data JSON or REST import) |
 | `README.md` / `CONTRIBUTING.md` | document profiles as first-class library objects |
 
