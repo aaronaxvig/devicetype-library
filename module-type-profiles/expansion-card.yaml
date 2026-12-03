@@ -1,0 +1,41 @@
+---
+name: Expansion card
+slug: expansion-card
+version: 1
+netbox_compatible: false
+description: >
+  General-purpose expansion/adapter cards (PCIe and similar). Deliberately
+  minimal: specialized classes should use a dedicated profile (GPU, Network
+  interface, Storage controller) as they are authored.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    device_class:
+      type: string
+      title: Device class
+      enum:
+        - network
+        - storage-controller
+        - hba
+        - fpga
+        - accelerator
+        - other
+    bandwidth_gbps:
+      type: number
+      title: Total bandwidth (Gbps)
+      minimum: 0
+    pcie_generation:
+      type: integer
+      title: PCIe generation
+      minimum: 1
+    pcie_lanes:
+      type: integer
+      title: PCIe lane width
+      enum:
+        - 1
+        - 2
+        - 4
+        - 8
+        - 16
+        - 32

@@ -1,5 +1,4 @@
 ---
 name: SFP
-slug: generic-sfp
-manufacturer: Generic
+slug: sfp
 description: SFP pluggable transceiver form factor

@@ -1,0 +1,29 @@
+---
+name: Line card
+slug: line-card
+version: 1
+netbox_compatible: false
+description: >
+  Chassis switch/router line-card modules (library-authored profile; not one
+  of the NetBox example profiles). Interface counts and speeds live on the
+  module type components, not here.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    switching_capacity_gbps:
+      type: number
+      title: Switching capacity (Gbps)
+      minimum: 0
+      description: Nominal fabric throughput of the card
+    packet_lossless:
+      type: boolean
+      title: Lossless operation
+    mac_table_size:
+      type: integer
+      title: MAC address table size
+      minimum: 0
+    buffer_mb:
+      type: number
+      title: Shared buffer (MB)
+      minimum: 0

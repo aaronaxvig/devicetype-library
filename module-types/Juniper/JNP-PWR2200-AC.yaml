@@ -7,7 +7,7 @@ attribute_data:
   wattage: 2200
   hot_swappable: true
   input_current: AC
-  input_voltage: 230
+  input_voltage_max: 230
 comments: 2200W AC PSU for MX304. 90-264V AC input, 12V output.
 module_bay_types:
   - MX304-PSU

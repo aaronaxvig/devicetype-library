@@ -1,0 +1,25 @@
+---
+name: Fan
+slug: fan
+version: 1
+netbox_compatible: false
+description: >
+  Field-replaceable fan tray modules. Airflow direction is intentionally
+  absent: it is a top-level module type field, not a profile attribute.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    rpm_max:
+      type: integer
+      title: Maximum speed (RPM)
+      minimum: 0
+      description: Peak rated fan speed
+    airflow_cfm:
+      type: number
+      title: Airflow (CFM)
+      minimum: 0
+      description: Rated airflow volume
+    hot_swappable:
+      type: boolean
+      title: Hot-swappable

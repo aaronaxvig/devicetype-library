@@ -1,0 +1,66 @@
+---
+name: Transceiver
+slug: transceiver
+version: 1
+netbox_compatible: false
+description: >
+  Pluggable optical or copper transceiver modules. Library-curated schema
+  (Redfish-influenced); supersedes the NetBox example profile. Form factor
+  and PHY are intentionally absent: they are encoded by the module bay type
+  and the module interface types respectively.
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    medium:
+      type: string
+      title: Medium
+      enum:
+        - fiber
+        - copper
+        - dac
+        - aoc
+    fiber_mode:
+      type: string
+      title: Fiber mode
+      enum:
+        - single-mode
+        - multimode
+    reach_m:
+      type: number
+      title: Maximum reach (m)
+      minimum: 0
+      description: >
+        Maximum supported distance in meters, or fixed assembly length for
+        DAC and AOC cables.
+    wavelength_nm:
+      type: number
+      title: Wavelength (nm)
+      minimum: 0
+    connector_type:
+      type: string
+      title: Connector type
+      description: NetBox port type slug (e.g. lc, mpo-12, rj-45)
+    data_rate_gbps:
+      type: number
+      title: Data rate (Gbps)
+      minimum: 1
+      description: >
+        Nominal module capacity. Optional: usually derivable from the module
+        interface types; record only when not obvious (multi-rate/breakout).
+    bidi:
+      type: boolean
+      title: Bi-directional
+    dmi:
+      type: boolean
+      title: DMI/DDM support
+  required:
+    - medium
+  allOf:
+    - if:
+        properties:
+          medium:
+            const: fiber
+      then:
+        required:
+          - fiber_mode

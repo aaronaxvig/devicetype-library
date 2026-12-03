@@ -11,7 +11,7 @@ attribute_data:
   wattage: 600
   hot_swappable: true
   input_current: AC
-  input_voltage: 240
+  input_voltage_max: 240
 comments: "See [Datasheet](https://support.huawei.com/enterprise/de/doc/EDOC1000019246/adc445c0/600-w-ac-power-module-pac-600wa).\r\n\r\n\r\n| Item | PAC-600WA-B\
   \ |\r\n|---|---|\r\n| Dimensions (W x D x H) | 100 x 205 x 40 mm |\r\n| Weight | 1 kg |\r\n| Rated input voltage  | 100 V AC-240 V AC, 50/60 Hz  |\r\n\
   | Maximum input voltage  | 90 V AC-290 V AC, 47 Hz-63 Hz  |\r\n| Rated input current  | 9 A  |\r\n| Rated output current | 50 A  |\r\n| Rated output voltage\

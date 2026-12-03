@@ -6,12 +6,9 @@ weight: 75.0
 weight_unit: g
 profile: Transceiver
 attribute_data:
-  phy: 1000BASE-T
-  media: Copper
-  reach: 100.0
-  data_rate: 1G
-  form_factor: SFP
-  connector_type: RJ-45
+  medium: copper
+  reach_m: 100.0
+  connector_type: 8p8c
 comments: '[Cisco SFP Modules for Gigabit Ethernet Applications Data Sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html)'
 interfaces:
   - name: '{module}'

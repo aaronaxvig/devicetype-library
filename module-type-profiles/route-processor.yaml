@@ -1,0 +1,31 @@
+---
+name: Route processor
+slug: route-processor
+version: 1
+netbox_compatible: false
+description: >
+  Chassis routing/switching engine (control plane) modules such as Juniper
+  REs or Cisco supervisor engines (library-authored profile; not one of the
+  NetBox example profiles).
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    role:
+      type: string
+      title: Redundancy role
+      enum:
+        - primary
+        - secondary
+    memory_gb:
+      type: number
+      title: System memory (GB)
+      minimum: 0
+    storage_gb:
+      type: number
+      title: Internal storage (GB)
+      minimum: 0
+    management_ports:
+      type: integer
+      title: Out-of-band management port count
+      minimum: 0

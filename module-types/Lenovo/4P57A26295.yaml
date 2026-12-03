@@ -9,7 +9,7 @@ attribute_data:
   wattage: 2400
   hot_swappable: true
   input_current: AC
-  input_voltage: 230
+  input_voltage_max: 230
 power-ports:
   - name: '{module}'
     type: iec-60320-c20

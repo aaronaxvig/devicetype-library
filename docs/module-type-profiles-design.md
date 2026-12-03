@@ -229,8 +229,11 @@ Applied to Transceiver:
 Same lens applied elsewhere: **Fan**'s `airflow` is dropped (module types
 already have a top-level `airflow` field); **Power supply**'s `wattage` stays
 (PSU output capacity isn't modeled — `power-ports.maximum_draw` is *input*
-draw); CPU/Memory/HDD fields have no other home, so those profiles survive
-with only the enum/unit fixes below.
+draw). In the NetBox test build, **Memory** bay types encode type + form
+factor together (e.g. `DDR4-RDIMM`), and **Hard disk** form factor rides the
+drive bay type the same way — so both are dropped from those profiles. What
+survives in CPU/Memory/HDD schemas is only what no other object carries:
+capacities, speeds, ranks, protocols, endurance.
 
 ### 2. Redfish-influenced conventions (DMTF)
 
@@ -271,11 +274,12 @@ profiles use the same style (`Line card`, `Route processor`).
 - **CPU** — `architecture` enum (`x86-64`, `ARM-64`, ...), `slot_type`,
   `core_count`, `thread_count`, `base_speed_mhz`, `max_turbo_speed_mhz`,
   cache sizes in `_mb`, `tdp_w`.
-- **Memory** — rename vague keys: `memory_type` (DDR4/DDR5/...),
-  `form_factor` (DIMM/SODIMM/RDIMM/LRDIMM), `speed_mhz`, `size_gb`,
-  `rank`, keep `ecc`.
-- **Hard disk** — split `medium` + `protocol` + `form_factor`
-  (2.5"/3.5"/M.2/U.2/E1.S/E3.S), `size_gb`, `rpm` (hdd only),
+- **Memory** — `memory_type` and `form_factor` dropped: the bay type
+  encodes them (e.g. `DDR4-RDIMM`, `DDR5-SODIMM`); keep `speed_mhz`,
+  `size_gb`, `rank`, `ecc`.
+- **Hard disk** — split `medium` + `protocol`; `form_factor` dropped (encoded
+  by the drive bay type, e.g. `2.5in`/`m.2`/`u.2` — pending confirmation
+  against the NetBox test build), `size_gb`, `rpm` (hdd only),
   `transfer_rate_gbps`, `endurance_tbw` (ssd only).
 - **GPU** — PCIe interface split `pcie_generation` + `pcie_lanes` (pattern
   beats a small hardcoded enum), `memory_size_gb`, `memory_type`

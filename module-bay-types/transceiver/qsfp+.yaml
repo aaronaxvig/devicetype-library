@@ -1,5 +1,4 @@
 ---
 name: QSFP+
-slug: generic-qsfp-plus
-manufacturer: Generic
+slug: qsfp-plus
 description: QSFP+ pluggable transceiver form factor

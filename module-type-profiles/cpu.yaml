@@ -1,0 +1,65 @@
+---
+name: CPU
+slug: cpu
+version: 1
+netbox_compatible: false
+description: >
+  Field-replaceable processor modules. Library-curated schema (Redfish
+  Processor-influenced): architecture enum, unit-suffixed numbers. Socket/
+  slot type is intentionally absent: it is encoded by the module bay type.
+schema:
+  type: object
+  properties:
+    architecture:
+      type: string
+      title: Instruction set architecture
+      enum:
+        - x86-64
+        - ARM-64
+        - IA-32
+        - POWER
+        - RISC-V
+    core_count:
+      type: integer
+      title: Total cores
+      minimum: 1
+    core_types:
+      type: array
+      title: Core topology
+      description: >
+        Optional breakdown for heterogeneous designs (e.g. Intel
+        performance/efficient cores). Counts should sum to core_count.
+      items:
+        type: object
+        properties:
+          flavor:
+            type: string
+            title: Core flavor
+            enum:
+              - performance
+              - efficient
+              - other
+          count:
+            type: integer
+            title: Core count
+            minimum: 1
+        required:
+          - flavor
+          - count
+        additionalProperties: false
+    thread_count:
+      type: integer
+      title: Threads
+      minimum: 1
+    base_speed_mhz:
+      type: number
+      title: Base clock (MHz)
+      minimum: 0
+    turbo_speed_mhz:
+      type: number
+      title: Maximum turbo clock (MHz)
+      minimum: 0
+    tdp_w:
+      type: number
+      title: TDP (W)
+      minimum: 0

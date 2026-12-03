@@ -1,0 +1,54 @@
+---
+name: Power supply
+slug: power-supply
+version: 1
+netbox_compatible: false
+description: >
+  Field-replaceable power supply modules. Library-curated schema; supersedes
+  the NetBox example profile (input_voltage split into a nameplate range).
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    input_current:
+      type: string
+      title: Current type
+      enum:
+        - AC
+        - DC
+    input_voltage_max:
+      type: number
+      title: Rated input voltage (V)
+      minimum: 0
+      description: >
+        Highest rated input voltage (AC) or nominal rating (DC).
+    input_voltage_min:
+      type: number
+      title: Minimum input voltage (V)
+      minimum: 0
+      description: >
+        Lower bound of the nameplate input range; record only when the
+        manufacturer states a range (e.g. 100-240 VAC).
+    wattage:
+      type: integer
+      title: Output power (W)
+      minimum: 0
+      description: Available output power in watts
+    hot_swappable:
+      type: boolean
+      title: Hot-swappable
+    efficiency_rating:
+      type: string
+      title: Efficiency rating
+      enum:
+        - 80plus-white
+        - 80plus-bronze
+        - 80plus-silver
+        - 80plus-gold
+        - 80plus-platinum
+        - 80plus-titanium
+  required:
+    - input_current
+    - input_voltage_max
+    - wattage
+    - hot_swappable

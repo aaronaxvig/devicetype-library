@@ -1,0 +1,57 @@
+---
+name: Hard disk
+slug: hard-disk
+version: 1
+netbox_compatible: false
+description: >
+  Field-replaceable storage drives. Library-curated schema (Redfish
+  Drive-influenced): the conflated disk_type axis is split into medium
+  (what it is) and protocol (how it attaches). Form factor is intentionally
+  absent: like a transceiver's, it is encoded by the module bay type
+  (e.g. 2.5in, 3.5in, m.2, u.2).
+schema:
+  type: object
+  additionalProperties: false
+  properties:
+    medium:
+      type: string
+      title: Storage medium
+      enum:
+        - hdd
+        - ssd
+    protocol:
+      type: string
+      title: Interface protocol
+      enum:
+        - sata
+        - sas
+        - nvme
+    size_gb:
+      type: number
+      title: Capacity (GB)
+      minimum: 0
+    rpm:
+      type: integer
+      title: Spindle speed (RPM)
+      minimum: 0
+      description: Rotational speed; only valid for medium hdd
+    transfer_rate_gbps:
+      type: number
+      title: Transfer rate (Gbps)
+      minimum: 0
+    endurance_tbw:
+      type: number
+      title: Endurance (TB written)
+      minimum: 0
+      description: Total bytes written rating; only meaningful for medium ssd
+  required:
+    - medium
+    - size_gb
+  allOf:
+    - if:
+        properties:
+          medium:
+            const: ssd
+      then:
+        required:
+          - protocol
