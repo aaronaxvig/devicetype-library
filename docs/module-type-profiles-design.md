@@ -85,18 +85,25 @@ devicetype-library/
 │   ├── transceiver.yaml
 │   └── <new profiles as needed>.yaml
 │
-├── module-bay-types/                # REORG: <profile>/<manufacturer>/<bay-type>.yaml
-│   │                                #   folders = soft taxonomy, no schema field/validation
-│   ├── transceiver/
-│   │   └── Generic/{sfp,sfp-plus,sfp28,qsfp-plus,qsfp28,qsfp-dd}.yaml
-│   ├── power-supply/
+├── module-bay-types/                # REORG: <profile>/[<manufacturer>/]<bay-type>.yaml
+│   │                                #   soft taxonomy, no schema field/validation
+│   │                                #   YAML at a profile root = manufacturer unset
+│   ├── transceiver/                 # industry-standard cages: all manufacturer-less
+│   │   ├── sfp.yaml
+│   │   ├── sfp-plus.yaml
+│   │   ├── sfp28.yaml
+│   │   ├── qsfp-plus.yaml
+│   │   ├── qsfp28.yaml
+│   │   └── qsfp-dd.yaml
+│   ├── expansion-card/              # PCIe/M.2 serving GPU/expansion/etc.
+│   │   ├── pcie-x16.yaml
+│   │   └── m2-slot.yaml
+│   ├── power-supply/                # vendor-proprietary: manufacturer subdirs
 │   │   ├── Extreme Networks/xn-pwr-800w.yaml
 │   │   └── Juniper/mx304-psu.yaml
 │   ├── fan/
 │   │   ├── Extreme Networks/xn-fan-001.yaml
 │   │   └── Juniper/mx304-fan.yaml
-│   ├── expansion-card/              # PCIe/M.2 cages serving GPU/expansion/etc.
-│   │   └── Generic/{pcie-x16,m2-slot}.yaml
 │   ├── line-card/                   # library-authored profile (candidate)
 │   │   └── Juniper/mx304-lmic.yaml
 │   └── other/                       # no obvious dominant profile
@@ -106,8 +113,56 @@ devicetype-library/
 └── device-types/                    # module-bays[].module_bay_types: [names] (unchanged)
 ```
 
+Each profile directory holds **both** manufacturer subdirectories and
+manufacturer-less YAML files at its own root — there is no `Generic/`
+subdirectory. Industry-standard form factors (transceiver cages, PCIe/M.2
+slots, DIMM slots) are inherently vendor-neutral, so they belong at the
+profile root rather than duplicated under a `Generic/` folder.
+
 Device types reference bay types **by name**, not path, so the reorg is
 non-breaking for existing consumers.
+
+### Manufacturer convention (devicetype-library#5035)
+
+Proprietary slot designations carry a `manufacturer`; industry-standard ones
+leave it **unset**:
+
+```yaml
+# module-bay-types/transceiver/qsfp28.yaml   — no manufacturer
+name: QSFP28
+slug: qsfp28
+description: QSFP28 pluggable transceiver form factor
+
+# module-bay-types/power-supply/Extreme Networks/xn-pwr-800w.yaml
+name: XN-PWR-800W
+slug: xn-pwr-800w
+manufacturer: Extreme Networks
+description: Extreme 7520 800W PSU bay
+```
+
+Why blank rather than `Generic`, per #5035:
+
+- NetBox documents the field as *"An optional manufacturer associated with
+  this bay type. Useful when a vendor uses proprietary slot designations."*
+- The **first-party UI importer** resolves `module_bay_types: [SFP, SFP+]` by
+  searching the device type's manufacturer, then **blank** — it never falls
+  back to a `Generic` manufacturer, so bay types filed under `Generic` are
+  unresolvable when pasting YAML directly.
+- `module_bay_types: [Generic SFP]` does **not** work as a way to force it.
+- The third-party Device-Type-Library-Import tool currently rewrites
+  unmatched bay types to a `Generic` manufacturer, which diverges from
+  first-party behavior; blank is the convention tools should converge on.
+
+Consequences to handle during implementation:
+
+- `schema/modulebaytype.json`: `manufacturer` becomes **optional** (dropped
+  from `required`).
+- **Slugs lose the manufacturer prefix** when no manufacturer is set
+  (`generic-qsfp28` → `qsfp28`), which also relaxes the CONTRIBUTING.md slug
+  rule for this object type. Slug-uniqueness checks must account for
+  NetBox's `(manufacturer, slug)` constraint being null-friendly.
+- `tests/definitions_test.py`: bay-type resolution changes from
+  "manufacturer **or Generic**" to "manufacturer **or blank**".
 
 ### The `other/` bucket
 
@@ -234,11 +289,11 @@ profiles use the same style (`Line card`, `Route processor`).
 
 | Area | Change |
 |---|---|
-| `schema/modulebaytype.json` | no `profile` field (folders are taxonomy only, not modeled); optionally add `color` to match NetBox's `ModuleBayType` |
+| `schema/modulebaytype.json` | no `profile` field (folders are taxonomy only, not modeled); `manufacturer` moved out of `required` (blank = industry-standard, per #5035); optionally add `color` to match NetBox's `ModuleBayType` |
 | `schema/moduletypeprofile.json` | new; wired into `tests/test_configuration.py` mapping |
 | `schema/moduletype.json` | delete hardcoded `profile` enum + duplicated `$defs`; profile names validated dynamically against `module-type-profiles/` |
-| `tests/definitions_test.py` | glob `module-bay-types/*/*/*.y*ml` (extra depth only); `attribute_data` validated against the profile file's JSON Schema (`jsonschema` already in requirements) |
-| `scripts/` | one-time move script; `fix-slugs.py` / `align-filenames-models.py` updated for the extra directory depth; `export-profiles-to-netbox.py` (YAML → NetBox initial-data JSON or REST import) |
+| `tests/definitions_test.py` | glob `module-bay-types/**/*.y*ml` (profile root files + one subdir level); bay-type reference resolution changed from "manufacturer or Generic" to "manufacturer or blank"; `attribute_data` validated against the profile file's JSON Schema (`jsonschema` already in requirements) |
+| `scripts/` | one-time move script (reorg + strip `manufacturer: Generic`, reslug); `fix-slugs.py` / `align-filenames-models.py` updated for the extra directory depth and optional manufacturer; `export-profiles-to-netbox.py` (YAML → NetBox initial-data JSON or REST import) |
 | `README.md` / `CONTRIBUTING.md` | document profiles as first-class library objects |
 
 ## Open questions
