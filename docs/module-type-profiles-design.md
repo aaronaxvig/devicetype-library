@@ -240,7 +240,7 @@ Applied to Transceiver:
 | `bidi`, `dmi` | Module capabilities, no other home |
 
 Same lens applied elsewhere: **Fan**'s `airflow` is dropped (module types
-already have a top-level `airflow` field); **Power supply**'s `wattage` stays
+already have a top-level `airflow` field); **Power supply**'s `power_w` stays
 (PSU output capacity isn't modeled — `power-ports.maximum_draw` is *input*
 draw). In the NetBox test build, **Memory** bay types encode type + form
 factor together (e.g. `DDR4-RDIMM`), and **Hard disk** form factor rides the
@@ -251,7 +251,7 @@ capacities, speeds, ranks, protocols, endurance.
 ### 2. Redfish-influenced conventions (DMTF)
 
 - **Units in key names**: `data_rate_gbps`, `speed_mts`, `wavelength_nm`,
-  `size_gb`, `wattage` — numbers stay bare numbers; no parsing `"400G"`.
+  `size_gb`, `power_w` — numbers stay bare numbers; no parsing `"400G"`.
 - **Enums over free text**: NetBox's examples are all free-text strings, which
   kills grouping. Use existing vocabularies first: NetBox port-type slugs,
   the library's `airflow` choices, IEEE/MSA standard names.
@@ -280,9 +280,9 @@ style (`Line card`, `Route processor`). Module types reference a profile by
 ## Per-profile revision notes (from the redundancy + Redfish pass)
 
 - **Transceiver** — see schema above.
-- **Power supply** — `input_voltage` (int) → `input_voltage_min`/`_max`
+- **Power supply** — `input_voltage` (int) → `input_voltage_min_v`/`_max_v`
   (nameplate ranges like 100–240 VAC are the norm); keep `input_current`
-  enum, `wattage`, `hot_swappable`; optional `efficiency_rating` enum
+  enum, `power_w`, `hot_swappable`; optional `efficiency_rating` enum
   (80 PLUS levels).
 - **Fan** — keep `rpm` (→ `rpm_max`?), add `cfm`, `hot_swappable`. No
   `airflow` (redundant).
@@ -351,8 +351,8 @@ Legend: **R** = required.
 | NetBox | Library | Note |
 |---|---|---|
 | `input_current` (enum AC/DC, default AC, **R**) | `input_current` (enum AC/DC, **R**) | No default: a silent AC default hides missing data. |
-| `input_voltage` (integer, default 120, **R**) | `input_voltage_min`, `input_voltage_max` (numbers; max **R**) | Nameplates give ranges (100-240 VAC). A single integer cannot express them, and the 120 default is wrong for most of the world. |
-| `wattage` (integer) | `wattage` (integer, **R**) | Required: a PSU without a rating is not useful. |
+| `input_voltage` (integer, default 120, **R**) | `input_voltage_min_v`, `input_voltage_max_v` (numbers; max **R**) | Nameplates give ranges (100-240 VAC). A single integer cannot express them, and the 120 default is wrong for most of the world. |
+| `wattage` (integer) | `power_w` (integer, **R**) | Renamed to `power_w` for the unit suffix. Required: a PSU without a rating is not useful. |
 | `hot_swappable` (boolean, default false) | `hot_swappable` (boolean, **R**) | Required instead of defaulted. |
 | none | `efficiency_rating` (enum, 80 PLUS levels) | Optional. |
 
@@ -480,8 +480,8 @@ transceivers fail validation).
 Decisions baked into the schemas (beyond the design above):
 
 - **Fan**: `rpm` → `rpm_max` (peak rated).
-- **Power supply**: `input_voltage` → required `input_voltage_max` +
-  optional `input_voltage_min` (only when nameplate states a range); AC
+- **Power supply**: `input_voltage` → required `input_voltage_max_v` +
+  optional `input_voltage_min_v` (only when nameplate states a range); AC
   units carry both, DC carry `_max` (nominal magnitude).
 - **CPU**: dropped `slot_type` (bay type encodes it) and `l3_cache_mb`;
   no per-core-flavor modeling (see "CPU core flavors" below).
@@ -530,7 +530,7 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 
 ### Data migration (clean break)
 
-- **52 PSU** files: `input_voltage` → `input_voltage_max`; Extreme AC units
+- **52 PSU** files: `input_voltage` → `input_voltage_max_v`; Extreme AC units
   gained `input_voltage_min: 100`; stale `input_voltage` comment sentences
   removed.
 - **3 Fan** files: `rpm` → `rpm_max`.

@@ -6,9 +6,9 @@ description: 1200w Power Supply
 profile: Power supply
 attribute_data:
   input_current: AC
-  wattage: 1200
+  power_w: 1200
   hot_swappable: true
-  input_voltage_max: 230
+  input_voltage_max_v: 230
 comments: '[R1C Series 1200W Power Module Specification](https://web.archive.org/web/20250107112430/http://www.iway-tech.com/Uploads/Content/2020-11-30/5fc46bfc5f6d8.pdf)'
 power-ports:
   - name: '{module}'

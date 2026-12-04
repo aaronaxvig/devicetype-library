@@ -7,9 +7,9 @@ airflow: front-to-rear
 profile: Power supply
 attribute_data:
   input_current: AC
-  input_voltage_max: 230
+  input_voltage_max_v: 230
   hot_swappable: true
-  wattage: 1200
+  power_w: 1200
 power-ports:
   - name: PSU {module}
     type: iec-60320-c20
