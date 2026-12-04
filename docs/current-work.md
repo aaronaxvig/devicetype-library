@@ -173,7 +173,7 @@ The Transceiver profile follows the same approach as Memory.
 The `Hard disk` profile is now `Storage drive` (`module-type-profiles/
 storage-drive.yaml`, bay types under `module-bay-types/storage-drive/`).
 
-- `type` (hdd/ssd/hybrid), `protocol` (sata/sas/nvme/pata/scsi/fc) and
+- `type` (hdd/ssd/hybrid), `protocols` (multi-select of sata/sas/nvme/pata/scsi/fc) and
   `size_gb` are required. Protocol is only partly implied by the bay: a plain
   2.5-inch bay holds SATA or SAS drives (SAS backplanes take SATA too), while
   NVMe can go in M.2, U.2, etc. `U.3` bays are tri-mode and accept all three.

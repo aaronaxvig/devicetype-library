@@ -6,7 +6,7 @@ module_bay_types: [2.5-inch drive bay]
 profile: Storage drive
 attribute_data:
   type: ssd
-  protocol: sata
+  protocols: [sata]
   size_gb: 960
   interface_speed_gbps: 6
   endurance_dwpd: 1.3
