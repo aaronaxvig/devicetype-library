@@ -4,7 +4,6 @@ model: JNP10K-PWR-AC2
 part_number: 740-069994
 profile: Power supply
 attribute_data:
-  input_current: AC
   input_voltage_range: ["180-305 VAC", "190-410 VDC"]
   hot_swappable: true
   power_w: 5500

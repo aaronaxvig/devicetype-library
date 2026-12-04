@@ -6,7 +6,6 @@ comments: front-to-back airflow
 airflow: front-to-rear
 profile: Power supply
 attribute_data:
-  input_current: AC
   hot_swappable: true
   power_w: 1200
 power-ports:

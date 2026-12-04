@@ -8,7 +8,6 @@ airflow: front-to-rear
 attribute_data:
   power_w: 1200
   hot_swappable: true
-  input_current: AC
 comments: See [Detailed Specification](https://store.supermicro.com/us_en/pub/media/wysiwyg/productspecs/PWS-1K23A-1R/PWS-1K23A-1R_quick_spec.pdf).
 power-ports:
   - name: PSU{module}

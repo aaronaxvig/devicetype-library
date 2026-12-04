@@ -192,6 +192,8 @@ meaning differed between AC and DC and which was rarely filled in. Dual-input
 modules list several values. The range was migrated only where a module's own
 description or comments state it (34 modules); it was deleted from the other 20
 rather than guessed. A new range means adding an enum value to the profile.
+`input_current` was dropped: the range values already say VAC or VDC, so the
+field was redundant.
 
 ## Testing notes
 

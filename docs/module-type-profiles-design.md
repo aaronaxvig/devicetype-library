@@ -280,7 +280,7 @@ style (`Line card`, `Route processor`). Module types reference a profile by
 
 - **Transceiver** — see schema above.
 - **Power supply** — `input_voltage` (int) → `input_voltage_range` (enum array)
-  (nameplate ranges like 100–240 VAC are the norm); keep `input_current`
+  (nameplate ranges like 100–240 VAC are the norm); drop `input_current`
   enum, `power_w`, `hot_swappable`; optional `efficiency_rating` enum
   (80 PLUS levels).
 - **Fan** — keep `rpm`, add `cfm`, `hot_swappable`. No
@@ -351,7 +351,7 @@ Legend: **R** = required.
 
 | NetBox | Library | Note |
 |---|---|---|
-| `input_current` (enum AC/DC, default AC, **R**) | `input_current` (enum AC/DC, **R**) | No default: a silent AC default hides missing data. |
+| `input_current` (enum AC/DC, default AC, **R**) | none | Implied by `input_voltage_range`, whose values say VAC or VDC. Modules with no stated range carry no AC/DC attribute. |
 | `input_voltage` (integer, default 120, **R**) | `input_voltage_range` (array of enum values, optional) | Nameplates give ranges (100-240 VAC), often several for dual-voltage or AC/HVDC units. A single integer cannot express them, and the 120 default is wrong for most of the world. An enum keeps values consistent and filterable. Omitted when the datasheet does not state the range. |
 | `wattage` (integer) | `power_w` (integer, **R**) | Renamed to `power_w` for the unit suffix. Required: a PSU without a rating is not useful. |
 | `hot_swappable` (boolean, default false) | `hot_swappable` (boolean, **R**) | Required instead of defaulted. |

@@ -6,7 +6,6 @@ profile: Power supply
 attribute_data:
   power_w: 600
   hot_swappable: true
-  input_current: AC
 power-ports:
   - name: AC In
     type: iec-60320-c14
