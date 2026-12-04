@@ -88,6 +88,48 @@ The repository uses different filename rules for different definition types:
 This keeps filenames readable and consistent with device and module definitions
 while retaining manufacturer-qualified slugs for uniqueness.
 
+## NetBox constraints on profiles (verified against NetBox source)
+
+- **Import fields:** the profile import form accepts `name`, `description`,
+  `schema`, `owner`, `comments`, `tags`. Profile files use `name`,
+  `description`, and `schema`, so they import as-is.
+- **Description limit:** profile `description` is at most 200 characters
+  (enforced by `schema/moduletypeprofile.json`).
+- **Name collisions:** profile `name` is unique. Importing a profile named like
+  one of NetBox's shipped profiles (CPU, Fan, GPU, ...) fails with "already
+  exists". Replace those manually (update by `id`) or via
+  Device-Type-Library-Import.
+- **Form field order:** the module type edit form sorts attribute fields
+  alphabetically by property key (YAML order is ignored). The detail page
+  sorts by `title`. Pick key names with that in mind (e.g. `clock_base_mhz`
+  and `clock_turbo_mhz` sit together).
+- **Property types:** use scalars, enums, or arrays of enum values. Arrays of
+  objects cannot be edited in the UI. Use `integer` rather than `number` for
+  whole-number quantities (clocks, wattage).
+- **Re-importing after a schema change:** existing module types keep their old
+  `attribute_data` until re-imported, and fail validation if a key was
+  renamed.
+
+## Testing notes
+
+- `tests/definitions_test.py` only checks files that differ from upstream
+  `master` (committed) or are staged. Untracked or unstaged edits are skipped,
+  so `git add` new files before running `pytest`.
+- Scraped reference data (e.g. Wikipedia CPU pages) is cached under the
+  git-ignored `.idea/` folder.
+
+## Open items
+
+- Review other profiles for `number` fields that should be `integer`
+  (`gpu.yaml` `tdp_w`, `memory.yaml` `speed_mhz`, `transceiver.yaml`
+  `wavelength_nm` and `reach_m`, and the `size_gb`/`memory_gb`/`storage_gb`
+  fields). Keep `number` for genuinely fractional fields.
+- Decide when `attribute_data` becomes required for modules that set
+  `profile`.
+- Open design question: split a `Network interface` profile from
+  `Expansion card`.
+- Supermicro `{module}` position uniqueness checks are deferred.
+
 ## Supermicro SYS-5019A-FN5T example
 
 `device-types/Supermicro/SYS-5019A-FN5T.yaml` is a future-oriented example
