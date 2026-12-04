@@ -1,7 +1,8 @@
 ---
-manufacturer: Generic
-model: Keystone LC Fiber
-part_number: Keystone-LC-Fiber
+manufacturer: Ortronics
+model: KSLC-42
+description: 1-LC (2 fibers) fiber Keystone module, beige adapter, red housing
+module_bay_types: [Keystone]
 front-ports:
   - name: '{module}-LC'
     type: lc

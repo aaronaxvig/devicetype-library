@@ -1,7 +1,8 @@
 ---
-manufacturer: Generic
-model: Keystone RJ45
-part_number: Keystone-RJ45
+manufacturer: Ortronics
+model: KT2J6-27
+description: KT2J6 CAT6 KT2J Keystone Jack, lacing cap termination, icon compatible, violet housing
+module_bay_types: [Keystone]
 front-ports:
   - name: '{module}-RJ45'
     type: 8p8c
