@@ -1,4 +1,4 @@
-# Module Profiles
+# Module Type Profiles
 
 A profile classifies a module and defines the attributes it can carry. Set `profile` on a module type to a profile's
 name, and put its data under `attribute_data`. The data is validated against the profile's schema, and unknown keys are

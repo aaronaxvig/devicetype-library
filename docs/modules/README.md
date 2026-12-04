@@ -6,7 +6,7 @@ the [module design notes](../design/modules/README.md).
 | Document | Covers |
 |---|---|
 | [Module type definitions](module-types.md) | Fields of a module type file, including `profile` and `attribute_data` |
-| [Module profiles](profiles.md) | The attributes each profile accepts |
+| [Module type profiles](type-profiles.md) | The attributes each profile accepts |
 | [Module bay types](bay-types.md) | Declaring what a bay accepts and what a module fits |
 | [Module type images](images.md) | Rules for module images |
 

@@ -118,7 +118,7 @@ install into a device's [module bays](#module-bays). Each module type needs a `m
 declare a profile, the bay types it fits, and the components it provides.
 
 See the [module documentation](docs/modules/README.md) for the field reference, the
-[profiles and their attributes](docs/modules/profiles.md), [module bay types](docs/modules/bay-types.md) and the
+[profiles and their attributes](docs/modules/type-profiles.md), [module bay types](docs/modules/bay-types.md) and the
 [image rules](docs/modules/images.md).
 
 ## Rack Type Definitions
