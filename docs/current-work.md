@@ -148,9 +148,11 @@ The Transceiver profile follows the same approach as Memory.
   medium and fiber mode, so those are omitted from `attribute_data`. Nothing
   is required. `medium` and `data_rate_gbps` are still recorded for DAC, AOC
   and other modules with generic interface types (`10gbase-x-sfpp`,
-  `100gbase-x-qsfp28`, `40gbase-x-qsfpp`). `reach_m`, `wavelength_nm` and
-  `connector_type` are kept because the interface type only implies them
-  nominally.
+  `100gbase-x-qsfp28`, `40gbase-x-qsfpp`). `connector_type` is also treated as
+  implied (LC for SX/LR, MPO for SR4/DR4, 8P8C for BASE-T) and is recorded
+  only where the PHY allows several (e.g. 100BASE-FX) or the interface type is
+  generic. `reach_m` and `wavelength_nm` are kept because the interface type
+  only implies them nominally.
 - Known limitation: `wavelength_nm` is a single value, so BiDi and multi-lane
   optics record only one representative wavelength.
 

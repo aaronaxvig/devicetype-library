@@ -7,7 +7,6 @@ profile: Transceiver
 attribute_data:
   reach_m: 500
   wavelength_nm: 1310
-  connector_type: mpo
   dmi: true
 interfaces:
   - name: '{module}'

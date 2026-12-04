@@ -236,7 +236,7 @@ Applied to Transceiver:
 | `medium` / `fiber_mode` | Filterable module fact; NetBox JSON filtering can't parse interface slugs |
 | `reach_m` | Nominal PHY distance is only approximate ("LR" modules exist at 10 and 20 km) |
 | `wavelength_nm` | Nothing else carries it |
-| `connector_type` | Interface type describes the *cage*, not the optic's connector (LC vs MPO-12) |
+| `connector_type` | Optional: usually implied by the PHY (SR4 is MPO, LR is LC). Only recorded when the PHY allows several or the interface type is generic |
 | `bidi`, `dmi` | Module capabilities, no other home |
 
 Same lens applied elsewhere: **Fan**'s `airflow` is dropped (module types
@@ -389,7 +389,7 @@ Legend: **R** = required.
 | `media` (free string) | `medium` (enum fiber/copper/dac/aoc) + `fiber_mode` (enum) | Enums replace free text. Both optional: usually implied by the interface type. Needed for DAC/AOC, whose interface types are generic. |
 | `data_rate` (string, e.g. "10G") | `data_rate_gbps` (number) | Numeric with a unit. Optional: usually implied by the interface type. |
 | `reach` (number, m) | `reach_m` (number) | Renamed to state the unit. Kept because the interface type implies only a nominal reach. |
-| `connector_type` (free string, e.g. "LC/UPC") | `connector_type` (string, NetBox port-type slug) | Machine-readable and checkable against NetBox's port-type list. |
+| `connector_type` (free string, e.g. "LC/UPC") | `connector_type` (string, NetBox port-type slug) | Machine-readable and checkable against NetBox's port-type list. Optional: usually implied by the interface type. |
 | none | `wavelength_nm`, `bidi`, `dmi` | Only the module carries these. |
 | no required fields | no required fields | Same in both. The library dropped its former `medium` requirement because the interface type usually implies it. |
 
