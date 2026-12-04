@@ -1,4 +1,5 @@
 import os
+import re
 
 
 class DeviceType:
@@ -270,9 +271,12 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
     if "module-bay-types" in device.file_path:
         expected = device.slug.casefold()
         if device.manufacturer:
-            manufacturer = device.manufacturer.casefold().replace(" ", "-")
-            if expected.startswith(f"{manufacturer}-"):
-                expected = expected[len(manufacturer) + 1:]
+            manufacturer = re.sub(r"[^a-z0-9]+", "-",
+                                  device.manufacturer.casefold()).strip("-")
+            if not expected.startswith(f"{manufacturer}-"):
+                device.failureMessage = f'{device.file_path} slug "{device.slug}" must begin with the manufacturer slug "{manufacturer}-"'
+                return False
+            expected = expected[len(manufacturer) + 1:]
         if not filename == expected:
             device.failureMessage = f'{device.file_path} file name is invalid. Must be the local slug "{expected}"'
             return False
