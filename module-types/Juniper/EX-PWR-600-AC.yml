@@ -5,9 +5,9 @@ part_number: EX-PWR-600-AC
 profile: Power supply
 attribute_data:
   input_current: AC
-  input_voltage_max: 230
+  input_voltage_max_v: 230
   hot_swappable: true
-  wattage: 600
+  power_w: 600
 power-ports:
   - name: PSU {module}
     type: iec-60320-c14

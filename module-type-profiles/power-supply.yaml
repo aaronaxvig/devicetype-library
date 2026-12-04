@@ -13,20 +13,20 @@ schema:
       enum:
         - AC
         - DC
-    input_voltage_max:
+    input_voltage_max_v:
       type: number
       title: Rated input voltage (V)
       minimum: 0
       description: >
         Highest rated input voltage (AC) or nominal rating (DC).
-    input_voltage_min:
+    input_voltage_min_v:
       type: number
       title: Minimum input voltage (V)
       minimum: 0
       description: >
         Lower bound of the nameplate input range; record only when the
         manufacturer states a range (e.g. 100-240 VAC).
-    wattage:
+    power_w:
       type: integer
       title: Output power (W)
       minimum: 0
@@ -46,6 +46,6 @@ schema:
         - 80plus-titanium
   required:
     - input_current
-    - input_voltage_max
-    - wattage
+    - input_voltage_max_v
+    - power_w
     - hot_swappable

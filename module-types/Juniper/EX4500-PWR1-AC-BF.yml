@@ -8,8 +8,8 @@ profile: Power supply
 attribute_data:
   hot_swappable: true
   input_current: AC
-  input_voltage_max: 230
-  wattage: 1200
+  input_voltage_max_v: 230
+  power_w: 1200
 power-ports:
   - name: PSU {module}
     type: iec-60320-c20

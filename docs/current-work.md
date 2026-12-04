@@ -105,7 +105,7 @@ while retaining manufacturer-qualified slugs for uniqueness.
   and `clock_turbo_mhz` sit together).
 - **Property types:** use scalars, enums, or arrays of enum values. Arrays of
   objects cannot be edited in the UI. Use `integer` rather than `number` for
-  whole-number quantities (clocks, wattage).
+  whole-number quantities (clocks, power).
 - **Re-importing after a schema change:** existing module types keep their old
   `attribute_data` until re-imported, and fail validation if a key was
   renamed.
@@ -153,6 +153,14 @@ The Transceiver profile follows the same approach as Memory.
   nominally.
 - Known limitation: `wavelength_nm` is a single value, so BiDi and multi-lane
   optics record only one representative wavelength.
+
+## Unit suffixes in attribute keys
+
+Quantities carry their unit in the key (`_w`, `_v`, `_gb`, `_mhz`, `_mts`,
+`_gbps`, `_m`, `_nm`). Counts and dimensionless values (`rank`, `core_count`,
+`pcie_lanes`) have none. Power supply keys were brought in line:
+`wattage` is now `power_w`, and `input_voltage_min`/`_max` are now
+`input_voltage_min_v`/`input_voltage_max_v`.
 
 ## Testing notes
 
