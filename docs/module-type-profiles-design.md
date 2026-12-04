@@ -340,7 +340,7 @@ Legend: **R** = required.
 | NetBox | Library | Note |
 |---|---|---|
 | profile name `Hard disk` | `Storage drive` | Most drives in the library are SSDs, so "Hard disk" misleads. This is the one deliberate departure from principle 4: it means NetBox's `Hard disk` profile is not replaced and can coexist or be deleted by the user. |
-| `type` (enum HD/SSD/NVME, default SSD) | `medium` (enum hdd/ssd/hybrid, **R**) + `protocol` (enum sata/sas/nvme/pata/scsi/fc, **R**) | NetBox mixes the storage medium with the interface. NVMe is a protocol, not a medium. Protocol is required for every drive. The bay only partly implies it: a plain 2.5-inch bay holds SATA or SAS drives, NVMe needs a `U.2`, `U.3` or `E1.S`-style bay, and `U.3` accepts all three. |
+| `type` (enum HD/SSD/NVME, default SSD) | `medium` (enum hdd/ssd/hybrid, **R**) + `protocol` (enum sata/sas/nvme/pata/scsi/fc, **R**) | NetBox mixes the storage medium with the interface. NVMe is a protocol, not a medium. Protocol is required for every drive. The bay only partly implies it: a plain 2.5-inch bay holds SATA or SAS drives, NVMe can go in M.2, U.2, etc., and `U.3` accepts all three. |
 | `size` (integer GB, **R**) | `size_gb` (number, **R**) | Number allows fractional capacities; decimal GB as marketed. |
 | `speed` (integer, RPM) | `rpm` (integer) | Renamed for clarity. Schema rejects it on SSDs. |
 | none | `interface_speed_gbps` | Nominal host link rate (6 for SATA III, 12 for SAS-3), not sustained throughput. |
