@@ -44,6 +44,32 @@ concepts.
 Proprietary bay types should carry a manufacturer, such as a vendor-specific
 fan, power-supply, line-card, or route-processor bay.
 
+## Bay types are the compatibility contract
+
+A module type lists the bay types it fits, and a device type lists the bay
+types each bay accepts. Any overlap is a valid install, and NetBox enforces
+that overlap when a module is installed. The library does not record which
+modules belong in which devices. Its job is to keep the vocabulary consistent:
+every `module_bay_types` reference must resolve to a defined bay type.
+
+## Slug conventions for bay types
+
+- Slugs are unique per manufacturer, matching NetBox's `(manufacturer, slug)`
+  constraint. A blank manufacturer is its own namespace.
+- Manufacturer-scoped slugs must begin with the slugified manufacturer name
+  (e.g. `juniper-mx304-fan`). The test suite enforces this.
+- Manufacturer-less slugs have no prefix (e.g. `sfp-plus`, `lga-1200`).
+- Slugs cannot contain `+`; spell it out. The filename is the local slug.
+
+## Profile adoption and attribute_data
+
+Library users are encouraged to adopt the library's module type profiles in
+place of NetBox's shipped examples. `attribute_data` is validated against the
+profile schema when present, but is not yet required. Newly imported modules
+omit `profile` and `attribute_data` until the attribute system is finalized.
+As the profiles mature, `attribute_data` can become required for modules that
+set `profile`.
+
 ## Filename conventions
 
 The repository uses different filename rules for different definition types:
@@ -53,7 +79,8 @@ The repository uses different filename rules for different definition types:
 - Module types use the slugified model or part number. Note that module types do not actually have
   a `slug` field.
 - Rack types use the slugified model.
-- Module type profiles use their explicit `slug`.
+- Module type profiles use their slugified `name` (profiles have no `slug`
+  field).
 - Module bay types use the local portion of their slug. This is the same whether the bay type
   is manufacturer-specific or not.  Manufacturer-specific ones live in their manufacturer's folder, though.
   Same as device-types.
