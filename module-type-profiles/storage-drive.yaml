@@ -5,13 +5,13 @@ schema:
   type: object
   additionalProperties: false
   required:
-    - medium
+    - type
     - protocol
     - size_gb
   properties:
-    medium:
+    type:
       type: string
-      title: Storage medium
+      title: Drive type
       enum:
         - hdd
         - ssd
@@ -53,7 +53,7 @@ schema:
   allOf:
     - if:
         properties:
-          medium:
+          type:
             const: ssd
       then:
         not:
@@ -61,7 +61,7 @@ schema:
             - rpm
     - if:
         properties:
-          medium:
+          type:
             const: hdd
       then:
         not:

@@ -256,7 +256,7 @@ capacities, speeds, ranks, protocols, endurance.
   kills grouping. Use existing vocabularies first: NetBox port-type slugs,
   the library's `airflow` choices, IEEE/MSA standard names.
 - **Split conflated axes**: e.g. drive `disk_type: HD/SSD/NVME` mixes medium
-  and protocol → `medium: [hdd, ssd]` + `protocol: [sata, sas, nvme]`;
+  and protocol → `type: [hdd, ssd]` + `protocol: [sata, sas, nvme]`;
   transceiver `media: "...DAC"` mixed fiber mode with construction.
 - **`required` minimal but real** — enough that grouping is meaningful.
 
@@ -292,7 +292,7 @@ style (`Line card`, `Route processor`). Module types reference a profile by
 - **Memory** — `memory_type` and `form_factor` dropped: the bay type
   encodes them (e.g. `DDR4-RDIMM`, `DDR5-SODIMM`); keep `speed_mts`,
   `size_gb`, `rank`, `ecc`.
-- **Storage drive** (was Hard disk) — split `medium` + `protocol`; `form_factor` dropped (encoded
+- **Storage drive** (was Hard disk) — split `type` + `protocol`; `form_factor` dropped (encoded
   by the drive bay type, e.g. `2.5in`/`m.2`/`u.2` — pending confirmation
   against the NetBox test build), `size_gb`, `rpm` (hdd only),
   `transfer_rate_gbps`, `endurance_dwpd` (ssd only).
@@ -340,7 +340,7 @@ Legend: **R** = required.
 | NetBox | Library | Note |
 |---|---|---|
 | profile name `Hard disk` | `Storage drive` | Most drives in the library are SSDs, so "Hard disk" misleads. This is the one deliberate departure from principle 4: it means NetBox's `Hard disk` profile is not replaced and can coexist or be deleted by the user. |
-| `type` (enum HD/SSD/NVME, default SSD) | `medium` (enum hdd/ssd/hybrid, **R**) + `protocol` (enum sata/sas/nvme/pata/scsi/fc, **R**) | NetBox mixes the storage medium with the interface. NVMe is a protocol, not a medium. Protocol is required for every drive. The bay only partly implies it: a plain 2.5-inch bay holds SATA or SAS drives, NVMe can go in M.2, U.2, etc., and `U.3` accepts all three. |
+| `type` (enum HD/SSD/NVME, default SSD) | `type` (enum hdd/ssd/hybrid, **R**) + `protocol` (enum sata/sas/nvme/pata/scsi/fc, **R**) | NetBox mixes the storage medium with the interface. NVMe is a protocol, not a medium. Protocol is required for every drive. The bay only partly implies it: a plain 2.5-inch bay holds SATA or SAS drives, NVMe can go in M.2, U.2, etc., and `U.3` accepts all three. |
 | `size` (integer GB, **R**) | `size_gb` (number, **R**) | Number allows fractional capacities; decimal GB as marketed. |
 | `speed` (integer, RPM) | `rpm` (integer) | Renamed for clarity. Schema rejects it on SSDs. |
 | none | `interface_speed_gbps` | Nominal host link rate (6 for SATA III, 12 for SAS-3), not sustained throughput. |
