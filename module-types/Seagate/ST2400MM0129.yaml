@@ -5,7 +5,7 @@ description: Exos 10E2400 2.4TB 10K RPM SAS 12Gb/s 2.5-inch enterprise HDD
 module_bay_types: [2.5-inch drive bay]
 profile: Storage drive
 attribute_data:
-  medium: hdd
+  type: hdd
   protocol: sas
   size_gb: 2400
   rpm: 10000
