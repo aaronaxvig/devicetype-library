@@ -1,0 +1,81 @@
+# Current Work Notes
+
+This document records the current development direction for the library. It is
+intended to provide context for contributors and reviewers who encounter the
+related uncommitted work.
+
+## Module profiles and bay types
+
+The `module-profile-reorg` branch is developing a more structured model for
+NetBox module types. The design is documented in
+[`module-type-profiles-design.md`](module-type-profiles-design.md).
+
+The main principles are:
+
+- Module type profiles are library-curated definitions under
+  `module-type-profiles/`.
+- Module bay types are organized into profile-oriented directories such as
+  `cpu/`, `memory/`, `expansion-card/`, `hard-disk/`, and `transceiver/`.
+- The directory structure is a soft organizational taxonomy. It does not
+  impose a one-to-one relationship between a bay type and a module profile.
+- A bay type may be compatible with modules from multiple profiles. For
+  example, an M.2 or PCIe bay can accommodate more than one class of module.
+
+## Manufacturer handling for bay types
+
+A bay type's `manufacturer` describes ownership of a proprietary bay
+designation; it does not describe the manufacturer of a device containing the
+bay or the manufacturer of a module installed into it.
+
+Industry-standard form factors should normally be manufacturer-less. Examples
+include:
+
+- CPU sockets and packages such as `LGA 1200`, `AM4`, `SP5`, and `BGA 1310`
+- Memory slots such as DDR4 DIMM and SO-DIMM variants
+- M.2 and PCIe slots
+- Standard SFP and QSFP cages
+- Standard drive bays
+
+A Supermicro device can therefore reference a manufacturer-less `LGA 1200`
+or `BGA 1310` bay type while accepting an Intel CPU module. The manufacturer
+of the device, the module, and a proprietary bay designation are separate
+concepts.
+
+Proprietary bay types should carry a manufacturer, such as a vendor-specific
+fan, power-supply, line-card, or route-processor bay.
+
+## Filename conventions
+
+The repository uses different filename rules for different definition types:
+
+- Device types use the slugified model or part number. The device slug normally
+  adds the manufacturer prefix separately.
+- Module types use the slugified model or part number. Note that module types do not actually have
+  a `slug` field.
+- Rack types use the slugified model.
+- Module type profiles use their explicit `slug`.
+- Module bay types use the local portion of their slug. This is the same whether the bay type
+  is manufacturer-specific or not.  Manufacturer-specific ones live in their manufacturer's folder, though.
+  Same as device-types.
+
+This keeps filenames readable and consistent with device and module definitions
+while retaining manufacturer-qualified slugs for uniqueness.
+
+## Supermicro SYS-5019A-FN5T example
+
+`device-types/Supermicro/SYS-5019A-FN5T.yaml` is a future-oriented example
+that uses detailed, reusable bay compatibility. Its module-bay `position`
+values matter because NetBox substitutes `{module}` in installed module
+component names with the bay position.
+
+The current position choices include:
+
+- CPU and DIMM board designators: `CPU1`, `DIMMA1`, `DIMMA2`, `DIMMB1`, and
+  `DIMMB2`
+- M.2 positions: `1` and `2`
+- PCIe positions: `6` and `7`
+- SATA positions: `1` and `2`
+
+The descriptive `name` and substitution-oriented `position` may intentionally
+differ.
+
