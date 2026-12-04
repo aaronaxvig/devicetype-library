@@ -71,7 +71,7 @@ def _in_schema_dir(file_path, path):
     True if file_path lives directly under the given schema directory (e.g.
     'module-bay-types'), matched on path boundaries so that sibling paths which
     merely contain the directory name as a substring (e.g. a docs file named
-    'module-type-profiles-design.md') are not mistaken for definitions.
+    'module-type-profiles.md') are not mistaken for definitions.
     """
     if not file_path:
         return False

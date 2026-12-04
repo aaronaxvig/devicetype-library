@@ -1,6 +1,6 @@
 # Profile Reference
 
-Per-profile notes and the comparison with NetBox's in-box profiles. Part of the [module type profiles design](../module-type-profiles-design.md).
+Per-profile notes and the comparison with NetBox's in-box profiles. Part of the [module type profiles design](README.md).
 
 ## Per-profile revision notes (from the redundancy + Redfish pass)
 

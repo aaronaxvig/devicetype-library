@@ -1,6 +1,6 @@
 # Profile Schemas — Design
 
-The profile file format and the principles behind profile schemas. Part of the [module type profiles design](../module-type-profiles-design.md).
+The profile file format and the principles behind profile schemas. Part of the [module type profiles design](README.md).
 
 ## Profile file format
 
