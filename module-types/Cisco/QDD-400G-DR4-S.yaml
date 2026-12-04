@@ -1,0 +1,17 @@
+---
+manufacturer: Cisco
+model: QDD-400G-DR4-S
+description: 400GBASE-DR4 QSFP-DD transceiver, 500 m, single-mode fiber, MPO-12
+module_bay_types: [QSFP-DD]
+profile: Transceiver
+attribute_data:
+  medium: fiber
+  fiber_mode: single-mode
+  reach_m: 500
+  wavelength_nm: 1310
+  connector_type: mpo
+  data_rate_gbps: 400
+  dmi: true
+interfaces:
+  - name: '{module}'
+    type: 400gbase-dr4

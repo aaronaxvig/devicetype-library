@@ -1,0 +1,18 @@
+---
+manufacturer: Cisco
+model: QSFP-40G-SR-BD
+description: 40G QSFP+ BiDi transceiver, 100 m over OM3, multimode fiber, duplex LC
+module_bay_types: [QSFP+]
+profile: Transceiver
+attribute_data:
+  medium: fiber
+  fiber_mode: multimode
+  reach_m: 100
+  wavelength_nm: 850
+  connector_type: lc
+  data_rate_gbps: 40
+  bidi: true
+  dmi: true
+interfaces:
+  - name: '{module}'
+    type: 40gbase-x-qsfpp

@@ -1,0 +1,13 @@
+---
+manufacturer: Cisco
+model: QSFP-100G-AOC3M
+description: 100G QSFP28 active optical cable, 3 m
+module_bay_types: [QSFP28]
+profile: Transceiver
+attribute_data:
+  medium: aoc
+  reach_m: 3
+  data_rate_gbps: 100
+interfaces:
+  - name: '{module}'
+    type: 100gbase-x-qsfp28

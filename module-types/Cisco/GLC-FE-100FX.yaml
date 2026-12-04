@@ -1,0 +1,16 @@
+---
+manufacturer: Cisco
+model: GLC-FE-100FX
+description: 100BASE-FX SFP transceiver, 2 km, multimode fiber, duplex LC
+module_bay_types: [SFP]
+profile: Transceiver
+attribute_data:
+  medium: fiber
+  fiber_mode: multimode
+  reach_m: 2000
+  wavelength_nm: 1310
+  connector_type: lc
+  data_rate_gbps: 0.1
+interfaces:
+  - name: '{module}'
+    type: 100base-fx

@@ -1,0 +1,17 @@
+---
+manufacturer: Cisco
+model: QSFP-100G-LR4-S
+description: 100GBASE-LR4 QSFP28 transceiver, 10 km, single-mode fiber, duplex LC
+module_bay_types: [QSFP28]
+profile: Transceiver
+attribute_data:
+  medium: fiber
+  fiber_mode: single-mode
+  reach_m: 10000
+  wavelength_nm: 1310
+  connector_type: lc
+  data_rate_gbps: 100
+  dmi: true
+interfaces:
+  - name: '{module}'
+    type: 100gbase-lr4

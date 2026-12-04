@@ -1,0 +1,13 @@
+---
+manufacturer: Cisco
+model: SFP-H10GB-CU3M
+description: 10GBASE-CU SFP+ passive twinax direct-attach cable, 3 m
+module_bay_types: [SFP+]
+profile: Transceiver
+attribute_data:
+  medium: dac
+  reach_m: 3
+  data_rate_gbps: 10
+interfaces:
+  - name: '{module}'
+    type: 10gbase-x-sfpp
