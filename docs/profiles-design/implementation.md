@@ -1,0 +1,125 @@
+# Implementation Notes
+
+Tooling changes, open questions and what landed in the pilot. Part of the [module type profiles design](../module-type-profiles-design.md).
+
+## Tooling changes (implementation phase)
+
+| Area | Change |
+|---|---|
+| `schema/modulebaytype.json` | no `profile` field (folders are taxonomy only, not modeled); `manufacturer` moved out of `required` (blank = industry-standard, per #5035); optionally add `color` to match NetBox's `ModuleBayType` |
+| `schema/moduletypeprofile.json` | new; wired into `tests/test_configuration.py` mapping |
+| `schema/moduletype.json` | delete hardcoded `profile` enum + duplicated `$defs`; profile names validated dynamically against `module-type-profiles/` |
+| `tests/definitions_test.py` | glob `module-bay-types/**/*.y*ml` (profile root files + one subdir level); bay-type reference resolution changed from "manufacturer or Generic" to "manufacturer or blank"; `attribute_data` validated against the profile file's JSON Schema (`jsonschema` already in requirements) |
+| `scripts/` | one-time move script (reorg + strip `manufacturer: Generic`, reslug); `fix-slugs.py` / `align-filenames-models.py` updated for the extra directory depth and optional manufacturer (no profile export script: NetBox imports the YAML directly) |
+| `README.md` / `CONTRIBUTING.md` | document profiles as first-class library objects |
+
+## Open questions
+
+1. **`Network interface` profile**: still split from `Expansion card`? The
+   35 remaining `Expansion card` modules are mostly Lenovo NICs/Raids with no
+   `attribute_data`; a dedicated profile would give them somewhere to put
+   structured data.
+2. **DAC/AOC representation**: `medium` enum is `fiber, copper, dac, aoc`.
+   Could go stricter (Redfish-style) with `medium: [fiber, copper]` + a
+   separate construction field. Kept explicit for now because reach
+   semantics differ (fixed assembly length).
+3. **Storage drive / Memory form factor**: confirmed dropped from both profiles —
+   the module bay type encodes them (drive bay = `2.5in`/`m.2`/`u.2`; memory
+   bay = `DDR4-RDIMM` etc.). Revisit against the home NetBox test build notes
+   if the bay-type modeling differs.
+
+## Implementation status (pilot, committed)
+
+Landed on `module-profile-reorg` as commit `b99b99798` (tests green:
+96 passed, 2 skipped).
+
+### `module-type-profiles/` — 10 files created
+
+`cpu`, `expansion-card`, `fan`, `gpu`, `line-card`, `memory`,
+`power-supply`, `route-processor`, `storage-drive`, `transceiver`. Seven keep
+NetBox display names; `Line card`, `Route processor` and `Storage drive` are
+library-authored or renamed. All
+schemas set `additionalProperties: false` (enforces the clean break —
+old keys like `media`, `phy`, `form_factor`, `connector_type` on
+transceivers fail validation).
+
+Decisions baked into the schemas (beyond the design in [Profile schemas](profile-schemas.md)):
+
+- **Fan**: `rpm` kept (peak rated; title and description say so). Briefly renamed `rpm_max`, then reverted to match Storage drive.
+- **Power supply**: `input_voltage` → optional `input_voltage_range` (enum
+  array). An earlier revision used `input_voltage_max_v` plus an optional
+  `input_voltage_min_v`; it was dropped because the value meant different
+  things for AC and DC and was rarely filled in.
+- **CPU**: dropped `slot_type` (bay type encodes it) and `l3_cache_mb`;
+  no per-core-flavor modeling (see [Decision: CPU core flavors](profile-schemas.md#decision-cpu-core-flavors-are-not-modeled)).
+- **Memory / Storage drive**: dropped `memory_type`/`form_factor` and
+  `form_factor` respectively (both encoded by bay type, per test build).
+- **GPU**: PCIe split into `pcie_generation` + `pcie_lanes`.
+
+### `module-bay-types/` — reorganized by profile
+
+```text
+fan/Extreme Networks/xn-fan-001.yaml
+fan/Juniper/mx304-fan.yaml
+line-card/Juniper/mx304-lmic.yaml        (was Juniper/, → Line card profile)
+power-supply/Extreme Networks/xn-pwr-800w.yaml
+power-supply/Juniper/mx304-psu.yaml
+route-processor/Juniper/mx304-re.yaml    (was Juniper/, → Route processor profile)
+transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at root)
+```
+
+- The six transceiver cages lost `manufacturer: Generic` and their
+  `generic-` slug prefix (now `sfp`, `sfp-plus`, …). Filenames equal the
+  slug (`sfp-plus.yaml`), since NetBox slugs cannot contain `+`.
+- No `other/` folder was needed — every current bay type had a home (LMIC and
+  RE drove the two new profiles).
+
+### Schemas
+
+- `schema/modulebaytype.json`: `manufacturer` removed from `required`.
+- `schema/moduletypeprofile.json`: new (validates the profile files).
+- `schema/moduletype.json`: hardcoded `profile` enum, the duplicated `$defs`,
+  and the `if/then` block all deleted; `profile` is now a plain string.
+
+### Tests (`tests/definitions_test.py`, `tests/test_configuration.py`)
+
+- `module-type-profiles` added to the `SCHEMAS` map.
+- Definition globbing handles bay types at both depths and profiles flat.
+- Bay-type registry now keys on `(manufacturer or None, name)`; reference
+  resolution checks the device/module manufacturer **or blank** (not Generic).
+- New module-side validation: `profile` must resolve to a profile file, and
+  `attribute_data` validates against that profile's embedded JSON Schema;
+  `attribute_data` without a `profile` fails.
+- Fixed a latent substring-match bug in the upstream-diff collector: added
+  `_in_schema_dir()` so `module-type-profiles` no longer matches
+  `docs/module-type-profiles-design.md`, plus `os.path.exists` guards so
+  rename/delete artifacts in the diff don't produce phantom files.
+
+### Data migration (clean break)
+
+- **52 PSU** files: `input_voltage` → `input_voltage_range` where the module
+  itself states it (34 files); removed from the other 20; stale `input_voltage`
+  comment sentences removed.
+- **3 Fan** files: `rpm` unchanged.
+- **5 Cisco transceivers**: `media/phy/data_rate/form_factor` →
+  `medium/fiber_mode/reach_m/wavelength_nm/connector_type` (NetBox port-type
+  slugs: `lc-upc`, `8p8c`, `mpo`).
+- **4 Extreme transceivers**: added `attribute_data` (previously profile-only).
+- **2 Nvidia Quadros**: `Expansion card` → `GPU` with structured fields.
+- **2 Broadcom NICs** + **3 RuggedCom media modules**: `Expansion card`
+  `connector_type` free-text → `device_class: network` (+ PCIe fields for
+  Broadcom; RuggedCom dropped the port-count string, interfaces carry it).
+- **1 orphan** (`Juniper/EX4500-PWR1-AC-FB.yml`): added the missing
+  `profile: Power supply`.
+
+### Not done (next session / home)
+
+- `scripts/` tooling: the one-time move script (done by hand here),
+  `fix-slugs.py` / `align-filenames-models.py` depth updates.
+- `README.md` / `CONTRIBUTING.md` prose for profiles as first-class objects,
+  the blank-manufacturer bay-type rule, and the relaxed slug rule for
+  manufacturer-less bay types.
+- Decide open questions 1–3.
+- Consider whether the ~1,800 profile-less module types should be backfilled
+  (large, separate effort; the pilot only touches files that already had
+  profiles or the Extreme/Juniper test cases).
