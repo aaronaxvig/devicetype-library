@@ -1,8 +1,5 @@
 ---
 name: Route processor
-slug: route-processor
-version: 1
-netbox_compatible: false
 description: >
   Chassis routing/switching engine (control plane) modules such as Juniper
   REs or Cisco supervisor engines (library-authored profile; not one of the

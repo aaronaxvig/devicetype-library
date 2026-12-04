@@ -1,8 +1,5 @@
 ---
 name: Fan
-slug: fan
-version: 1
-netbox_compatible: false
 description: >
   Field-replaceable fan tray modules. Airflow direction is intentionally
   absent: it is a top-level module type field, not a profile attribute.

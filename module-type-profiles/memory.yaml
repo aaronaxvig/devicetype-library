@@ -1,8 +1,5 @@
 ---
 name: Memory
-slug: memory
-version: 1
-netbox_compatible: false
 description: >
   Field-replaceable memory modules. Library-curated schema (Redfish
   Memory-influenced): unit-suffixed numbers. Memory type and form factor are

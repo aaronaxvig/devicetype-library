@@ -1,8 +1,5 @@
 ---
 name: GPU
-slug: gpu
-version: 1
-netbox_compatible: false
 description: >
   Field-replaceable graphics/accelerator modules. PCIe interface is split
   into generation + lane width instead of a small hardcoded enum.

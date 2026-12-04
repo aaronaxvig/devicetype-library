@@ -1,8 +1,5 @@
 ---
 name: Expansion card
-slug: expansion-card
-version: 1
-netbox_compatible: false
 description: >
   General-purpose expansion/adapter cards (PCIe and similar). Deliberately
   minimal: specialized classes should use a dedicated profile (GPU, Network

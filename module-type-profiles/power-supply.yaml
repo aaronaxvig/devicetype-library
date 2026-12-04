@@ -1,8 +1,5 @@
 ---
 name: Power supply
-slug: power-supply
-version: 1
-netbox_compatible: false
 description: >
   Field-replaceable power supply modules. Library-curated schema; supersedes
   the NetBox example profile (input_voltage split into a nameplate range).

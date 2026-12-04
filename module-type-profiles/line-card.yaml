@@ -1,8 +1,5 @@
 ---
 name: Line card
-slug: line-card
-version: 1
-netbox_compatible: false
 description: >
   Chassis switch/router line-card modules (library-authored profile; not one
   of the NetBox example profiles). Interface counts and speeds live on the

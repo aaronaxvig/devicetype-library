@@ -1,8 +1,5 @@
 ---
 name: Hard disk
-slug: hard-disk
-version: 1
-netbox_compatible: false
 description: >
   Field-replaceable storage drives. Library-curated schema (Redfish
   Drive-influenced): the conflated disk_type axis is split into medium
