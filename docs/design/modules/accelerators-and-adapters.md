@@ -220,9 +220,11 @@ Decisions:
    distinction is useful in datacenters. The alternative is separate profiles for HBAs and DPUs.
 3. **Is `offloads` complete?** It is the field most likely to be wrong when entered without a datasheet, so record it
    only when verified.
-4. **Name collision with NetBox.** Renaming `GPU` leaves NetBox's shipped `GPU` profile untouched, so users who add
-   profiles by hand will have both. They should import the library profiles over the top of it rather than keep
-   both. The importer tool should do that automatically (later implementation).
+4. **Name collision with NetBox.** Renaming `GPU` leaves NetBox's shipped `GPU` profile untouched, so importing
+   `Accelerator` as new creates a second profile. To replace `GPU` in place, import `accelerator.yaml` with an `id:`
+   field set to the existing `GPU` profile's ID, which renames it and keeps modules attached. IDs are per-instance, so
+   the library files carry no `id`. The importer tool should look up the shipped profile by name and add the `id`
+   automatically (later implementation).
 
 ## Implementation checklist
 
