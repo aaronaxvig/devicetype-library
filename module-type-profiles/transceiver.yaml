@@ -8,6 +8,9 @@ schema:
     medium:
       type: string
       title: Medium
+      description: >
+        Optional: usually implied by the module interface type. Record for
+        DAC and AOC assemblies, whose interface types are generic.
       enum:
         - fiber
         - copper
@@ -16,6 +19,8 @@ schema:
     fiber_mode:
       type: string
       title: Fiber mode
+      description: >
+        Optional: usually implied by the module interface type (SR vs LR).
       enum:
         - single-mode
         - multimode
@@ -47,13 +52,3 @@ schema:
     dmi:
       type: boolean
       title: DMI/DDM support
-  required:
-    - medium
-  allOf:
-    - if:
-        properties:
-          medium:
-            const: fiber
-      then:
-        required:
-          - fiber_mode
