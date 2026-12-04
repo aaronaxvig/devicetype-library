@@ -31,7 +31,7 @@ Industry-standard form factors should normally be manufacturer-less. Examples
 include:
 
 - CPU sockets and packages such as `LGA 1200`, `AM4`, `SP5`, and `BGA 1310`
-- Memory slots such as DDR4 DIMM and SO-DIMM variants
+- Memory slots such as DDR4 RDIMM, UDIMM, LRDIMM and SO-DIMM variants
 - M.2 and PCIe slots
 - Standard SFP and QSFP cages
 - Standard drive bays
@@ -110,6 +110,26 @@ while retaining manufacturer-qualified slugs for uniqueness.
   `attribute_data` until re-imported, and fail validation if a key was
   renamed.
 
+## Memory profile and bay types
+
+The Memory profile (`module-type-profiles/memory.yaml`) is considered done.
+
+- Fields: `size_gb` (required), `speed_mhz`, `rank`, `ecc`.
+- `size_gb` is a `number` in GB, so sub-1 GB modules of older generations can
+  be entered as decimals (e.g. `0.512`) instead of awkward MB counts.
+- `ecc` is a plain boolean. On-die ECC (inherent to DDR5) is not modeled, and
+  side-band ECC is what `ecc: true` means.
+- Memory type and form factor are not attributes. The bay type carries them,
+  and electrically incompatible variants get separate bay types: UDIMM,
+  RDIMM and LRDIMM for DDR2 to DDR5, plus MRDIMM, CUDIMM, CSODIMM, CAMM2 and
+  LPCAMM2 where they exist. Legacy formats (SIMM, RIMM, SDRAM SO-DIMM) are
+  included too: rarity is not a reason to omit a real bay type.
+- The old generic `DDR* DIMM` bay types were removed. Use the specific
+  variant.
+- Example modules (Samsung and Micron server RDIMMs and an LRDIMM) set
+  `profile: Memory` and `attribute_data`. Part numbers and specs were written
+  from memory and should be checked against datasheets.
+
 ## Testing notes
 
 - `tests/definitions_test.py` only checks files that differ from upstream
@@ -121,9 +141,10 @@ while retaining manufacturer-qualified slugs for uniqueness.
 ## Open items
 
 - Review other profiles for `number` fields that should be `integer`
-  (`gpu.yaml` `tdp_w`, `memory.yaml` `speed_mhz`, `transceiver.yaml`
-  `wavelength_nm` and `reach_m`, and the `size_gb`/`memory_gb`/`storage_gb`
-  fields). Keep `number` for genuinely fractional fields.
+  (`gpu.yaml` `tdp_w`, `transceiver.yaml` `wavelength_nm` and `reach_m`, and
+  the `memory_gb`/`storage_gb` fields). Keep `number` for genuinely
+  fractional fields. `memory.yaml` is done: `speed_mhz` is an integer and
+  `size_gb` stays `number` on purpose (see Memory profile below).
 - Decide when `attribute_data` becomes required for modules that set
   `profile`.
 - Open design question: split a `Network interface` profile from
