@@ -1,5 +1,5 @@
 ---
-profile: GPU
+profile: Accelerator
 manufacturer: Nvidia
 model: Quadro P2000
 attribute_data:

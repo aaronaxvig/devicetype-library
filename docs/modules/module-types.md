@@ -14,8 +14,8 @@ The following fields may **optionally** be declared:
 - `profile`: The name of a [module profile](type-profiles.md) that classifies this module. Must match the `name` of a file in
   `module-type-profiles/`. (**Default: None**)
   - Type: String
-  - Options: `CPU`, `Expansion card`, `Fan`, `GPU`, `Line card`, `Memory`, `Power supply`, `Route processor`,
-    `Storage drive`, `Transceiver`
+  - Options: `Accelerator`, `CPU`, `Expansion card`, `Fan`, `Line card`, `Memory`, `Network adapter`, `Power supply`,
+    `Route processor`, `Storage drive`, `Transceiver`
 - `attribute_data`: The data associated with the module profile. Only allowed when `profile` is set, and validated
   against that profile's schema. See [Module profiles](type-profiles.md) for the attributes each profile accepts.
   - Type: Object

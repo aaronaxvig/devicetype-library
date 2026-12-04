@@ -1,0 +1,7 @@
+---
+profile: Accelerator
+manufacturer: Intel
+model: Gaudi 3 PCIe Card HL-338
+attribute_data:
+  pcie_generation: 5
+comments: '[Intel Gaudi 3 AI Accelerators](https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html)'

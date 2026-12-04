@@ -1,8 +1,7 @@
 # Accelerators and Network Adapters
 
-Status: **decided in outline, not implemented.** Nothing in `module-type-profiles/`, `module-types/` or
-`module-bay-types/` has changed for this yet. This page records the analysis, the agreed shape, draft schemas and a
-migration plan so the work can be picked up cold. Part of the
+Status: **profiles and existing-module migration implemented.** This page records the design, completed migration and
+remaining verification items. Part of the
 [module type profiles design](README.md).
 
 ## Decisions
@@ -22,11 +21,10 @@ is no longer replaced, and can coexist or be deleted by the user.
 
 | Item | State |
 |---|---|
-| `Expansion card` modules | 35: 30 Lenovo, 3 RuggedCom, 2 Broadcom. **All** are network or Fibre Channel hardware. None is a general-purpose card. |
-| `Expansion card` data | 30 have no `attribute_data`. The other 5 set `device_class: network`, which their interfaces already show. 2 also set PCIe fields. `bandwidth_gbps` is used by nothing. No module sets `module_bay_types`. |
-| `GPU` modules | 2 (Nvidia Quadro P400 and P2000). |
+| Migrated former `Expansion card` modules | 35: 25 Lenovo NICs, 5 Lenovo HBAs, 2 Broadcom NICs, 3 RuggedCom line modules. |
+| Migrated former `GPU` modules | 2 Nvidia Quadros (P400 and P2000), now using `Accelerator`. Their pre-existing attribute values were retained. |
 | Unprofiled add-in NICs and HBAs | Roughly 150 (Dell, HPE, Intel, Cisco, Broadcom and others), counted with a keyword heuristic, so treat it as an estimate. Intel E810 and Nvidia ConnectX cards are typical: interfaces only. |
-| Accelerator bay types | `PCIe x16`, `M.2 2280 M-key` and `M.2 2230 E-key` exist. **`SXM*`, `OAM` and `MXM` do not.** |
+| Accelerator bay types | `PCIe x16`, `M.2 2280 M-key`, `M.2 2230 E-key` and SXM through SXM5 exist. SXM6, OAM and MXM still need verification. |
 
 ## Why not one profile
 
@@ -163,17 +161,17 @@ Notes on the choices:
 
 ## Migration plan
 
-All 35 `Expansion card` modules move, but not to the same place. The three RuggedCom modules are switch line modules
+All 35 former `Expansion card` modules move, but not to the same place. The three RuggedCom modules are switch line modules
 for an RSG2488 chassis (their descriptions say "RSG2488 Slot 1 - 6"), not PCIe add-in cards, so they fit `Line card`.
 An earlier summary said all 35 would become network adapters; that was too broad.
 
 | Modules | From | To | Data changes |
 |---|---|---|---|
-| 25 Lenovo (Ethernet) | `Expansion card`, no attributes | `Network adapter`, `kind: nic` | add `kind` |
-| 5 Lenovo (Fibre Channel, 32GFC) | `Expansion card`, no attributes | `Network adapter`, `kind: hba` | add `kind` |
-| 2 Broadcom (BCM57810S) | `Expansion card` with `device_class: network`, `pcie_generation`, `pcie_lanes` | `Network adapter`, `kind: nic` | drop `device_class`, keep PCIe fields |
-| 3 RuggedCom (RMM2464, RMM2472, RMM2473) | `Expansion card`, `device_class: network` | `Line card` | drop `attribute_data`; `Line card` has no required fields |
-| 2 Nvidia Quadro (P400, P2000) | `GPU` | `Accelerator` | rename profile; `cooling` and `slot_width` can be added |
+| 25 Lenovo (Ethernet) | `Expansion card`, no attributes | `Network adapter`, `kind: nic` | migrated |
+| 5 Lenovo (Fibre Channel, 32GFC) | `Expansion card`, no attributes | `Network adapter`, `kind: hba` | migrated |
+| 2 Broadcom (BCM57810S) | `Expansion card` with `device_class: network`, `pcie_generation`, `pcie_lanes` | `Network adapter`, `kind: nic` | migrated; dropped `device_class`, kept PCIe fields |
+| 3 RuggedCom (RMM2464, RMM2472, RMM2473) | `Expansion card`, `device_class: network` | `Line card` | migrated; dropped `attribute_data` |
+| 2 Nvidia Quadro (P400, P2000) | `GPU` | `Accelerator` | migrated; retained data |
 
 Further optional work, not part of the migration:
 
@@ -183,8 +181,7 @@ Further optional work, not part of the migration:
 
 ## Bay types to add
 
-The three missing families all have the same problem: modules reference bays that are not defined, so they cannot
-resolve.
+The verified SXM bay names are now present. The remaining names stay out until verified.
 
 | Bay type | For | Source of the name |
 |---|---|---|
@@ -222,19 +219,15 @@ Decisions:
 
 ## Implementation checklist
 
-1. Add `module-type-profiles/accelerator.yaml` and `network-adapter.yaml` from the schemas above. Remove
-   `gpu.yaml`. Keep or remove `expansion-card.yaml` per the open decision.
-2. Migrate the modules per the table. The two Quadros keep their data; update `profile:` only.
-3. Add the bay types under `module-bay-types/accelerator/` after confirming the names.
-4. Update documentation:
-   - `docs/modules/type-profiles.md` is generated from the profile YAML files. There is no generator script in the
-     repository, so regenerate it by hand or write one.
-   - The profile option list in `docs/modules/module-types.md`.
-   - The per-profile sections in [profile-reference.md](profile-reference.md), and the open items in
-     [implementation.md](implementation.md).
-5. Run `git add` on new files before `pytest`, because the tests only check staged or committed changes.
-6. Check every property against NetBox's supported keyword list before importing, and re-import the profiles. Existing
-   modules keep their old `attribute_data` until re-imported.
+1. **Done:** add `module-type-profiles/accelerator.yaml` and `network-adapter.yaml`; remove `gpu.yaml`. The
+   `expansion-card.yaml` profile remains while the retirement decision is open.
+2. **Done:** migrate the existing modules per the table. The two Quadros retain their data.
+3. **Partial:** add verified SXM through SXM5 under `module-bay-types/accelerator/`; verify SXM6, OAM and MXM before
+   adding them.
+4. **Done:** update profile documentation and options by hand; there is no generator for `docs/modules/type-profiles.md`.
+5. **Done:** stage new files before running the targeted definition tests; they validate staged or committed changes.
+6. **Pending:** check every property against NetBox's supported keyword list before importing, then re-import profiles.
+   Existing NetBox modules keep old `attribute_data` until re-imported.
 
 ## How this was explored
 

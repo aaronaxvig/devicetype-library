@@ -13,7 +13,7 @@ module-bay-types/<group>/<Manufacturer>/<bay-type>.yaml   # proprietary bay
 ```
 
 The `<group>` folders (`cpu`, `memory`, `transceiver`, and so on) are only a way of organizing files. They do not affect
-validation, and a bay type may suit modules from several profiles. A PCIe bay accepts GPUs and expansion cards alike.
+validation, and a bay type may suit modules from several profiles. A PCIe bay accepts accelerators, network adapters and other expansion cards alike.
 
 ## Fields
 

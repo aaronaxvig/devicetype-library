@@ -1,5 +1,5 @@
 ---
-profile: GPU
+profile: Accelerator
 manufacturer: Nvidia
 model: Quadro P400
 attribute_data:
