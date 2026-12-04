@@ -60,9 +60,9 @@ schema:
       title: Memory type
       enum: [GDDR5, GDDR5X, GDDR6, GDDR6X, GDDR7, HBM2, HBM2e, HBM3, HBM3e, LPDDR5, LPDDR5X, SRAM]
     memory_bandwidth_gbs:
-      type: number
+      type: integer
       title: Memory bandwidth (GB/s)
-      minimum: 0.001
+      minimum: 1
     fp16_tflops:
       type: number
       title: FP16/BF16 compute, dense (TFLOPS)
@@ -87,7 +87,7 @@ schema:
       title: PCIe lane width
       enum: [1, 2, 4, 8, 16, 32]
     tdp_w:
-      type: number
+      type: integer
       title: TDP (W)
       minimum: 0
     cooling:
@@ -144,7 +144,7 @@ schema:
       title: PCIe lane width
       enum: [1, 2, 4, 8, 16, 32]
     tdp_w:
-      type: number
+      type: integer
       title: TDP (W)
       minimum: 0
 ```

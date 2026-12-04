@@ -138,11 +138,14 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 
 ## Open items
 
-- Review other profiles for `number` fields that should be `integer`
-  (`accelerator.yaml` `tdp_w`, `transceiver.yaml` `wavelength_nm` and `reach_m`, and
-  the `memory_gb`/`storage_gb` fields). Keep `number` for genuinely
-  fractional fields. `memory.yaml` is done: `speed_mts` is an integer and
-  `size_gb` stays `number` on purpose (see [Per-profile decisions](profile-reference.md#memory)).
+- `number` vs `integer` review: done for `tdp_w`, `wavelength_nm` and
+  `memory_bandwidth_gbs` (now `integer`). `reach_m` stays `number` for short
+  DACs, and `size_gb`, `slot_width`, compute figures, speeds and
+  `endurance_dwpd` stay `number` because they are genuinely fractional.
+  **`Line card` and `Route processor` are not reviewed or thought through
+  yet**, so their `number` fields (`buffer_mb`, `switching_capacity_gbps`,
+  `memory_gb`, `storage_gb`) and the rest of their schemas are deliberately
+  left alone. `airflow_cfm` (Fan) is also undecided.
 - Decide when `attribute_data` becomes required for modules that set
   `profile`.
 - Confirm the Blackwell SXM socket name, and verify `OAM` and `MXM` before
