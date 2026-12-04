@@ -25,11 +25,11 @@ schema:
       type: integer
       title: Threads
       minimum: 1
-    base_speed_mhz:
+    clock_base_mhz:
       type: integer
       title: Base clock (MHz)
       minimum: 0
-    turbo_speed_mhz:
+    clock_turbo_mhz:
       type: integer
       title: Maximum turbo clock (MHz)
       minimum: 0
