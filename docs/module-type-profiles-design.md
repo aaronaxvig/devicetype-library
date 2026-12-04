@@ -72,6 +72,18 @@ no validation rules:
   (e.g. `module_bay_types: [SFP, SFP+]`), which works regardless of
   folder taxonomy.
 
+## Compatibility and slug rules
+
+- Bay types are the compatibility contract. A module installs into any bay
+  whose `module_bay_types` overlap the module type's; NetBox enforces this on
+  install, so the library does not track which modules belong in which devices.
+- Bay type slugs are unique per `(manufacturer, slug)`. Manufacturer-scoped
+  slugs start with the slugified manufacturer name; manufacturer-less slugs
+  have no prefix. Slugs cannot contain `+` (use `sfp-plus`), and the filename
+  is the local slug.
+- Profile adoption by library users is intended. `attribute_data` stays
+  optional for now and can become required as profiles mature.
+
 ## Directory layout
 
 ```text
@@ -177,15 +189,14 @@ profile). We deliberately do **not** create "mixed"/"unknown" profiles.
 
 ## Profile file format
 
-YAML wrapper with an embedded JSON Schema block, mirroring NetBox's
-initial-data shape so a future export script is trivial:
+YAML wrapper with an embedded JSON Schema block. The keys (`name`,
+`description`, `schema`, `comments`) are fields of NetBox's profile import
+form, so a profile file can be imported into NetBox directly. The filename is
+the slugified `name`.
 
 ```yaml
 # module-type-profiles/transceiver.yaml
-name: Transceiver          # must match NetBox display name for shipped-8
-slug: transceiver
-version: 1
-netbox_compatible: false   # schema diverges from the NetBox example
+name: Transceiver
 description: >
   Pluggable optical/copper transceiver modules. Library-curated schema
   (Redfish-influenced); supersedes the NetBox example profile.
@@ -254,15 +265,17 @@ capacities, speeds, ranks, protocols, endurance.
 The feature area is new enough that we do **not** accept the original NetBox
 keys alongside revised ones. No union schemas, no migration shims. The
 library's existing ~67 `attribute_data` usages get rewritten in the same PR.
-`netbox_compatible: false` marks profiles whose schema diverges from the
-upstream example; an export script can emit NetBox-shaped JSON as-is (the
-improved schema *is* the point of #20070).
+Profile files import into NetBox as-is; the improved schema *is* the point
+of #20070. Replacing NetBox's shipped profiles is done manually by the user,
+or eventually by the Device-Type-Library-Import tool.
 
-### 4. Keep NetBox display names
+### 4. Be inspired by NetBox's profile names
 
-For the shipped eight, `name:` stays exactly as upstream (`Transceiver`,
-`Power supply`, `Hard disk`, ...) so imports map cleanly. New library-authored
-profiles use the same style (`Line card`, `Route processor`).
+Names are not a strict rule, but where NetBox's shipped profiles make sense
+the library reuses their names (`Transceiver`, `Power supply`, `Hard disk`,
+...) so replacement is straightforward. Library-authored profiles use the same
+style (`Line card`, `Route processor`). Module types reference a profile by
+`name`.
 
 ## Per-profile revision notes (from the redundancy + Redfish pass)
 
@@ -299,7 +312,7 @@ profiles use the same style (`Line card`, `Route processor`).
 | `schema/moduletypeprofile.json` | new; wired into `tests/test_configuration.py` mapping |
 | `schema/moduletype.json` | delete hardcoded `profile` enum + duplicated `$defs`; profile names validated dynamically against `module-type-profiles/` |
 | `tests/definitions_test.py` | glob `module-bay-types/**/*.y*ml` (profile root files + one subdir level); bay-type reference resolution changed from "manufacturer or Generic" to "manufacturer or blank"; `attribute_data` validated against the profile file's JSON Schema (`jsonschema` already in requirements) |
-| `scripts/` | one-time move script (reorg + strip `manufacturer: Generic`, reslug); `fix-slugs.py` / `align-filenames-models.py` updated for the extra directory depth and optional manufacturer; `export-profiles-to-netbox.py` (YAML → NetBox initial-data JSON or REST import) |
+| `scripts/` | one-time move script (reorg + strip `manufacturer: Generic`, reslug); `fix-slugs.py` / `align-filenames-models.py` updated for the extra directory depth and optional manufacturer (no profile export script: NetBox imports the YAML directly) |
 | `README.md` / `CONTRIBUTING.md` | document profiles as first-class library objects |
 
 ## Open questions
@@ -356,8 +369,8 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 ```
 
 - The six transceiver cages lost `manufacturer: Generic` and their
-  `generic-` slug prefix (now `sfp`, `sfp-plus`, …). Filenames keep the `+`
-  (`sfp+.yaml`) to satisfy the existing filename==name rule.
+  `generic-` slug prefix (now `sfp`, `sfp-plus`, …). Filenames equal the
+  slug (`sfp-plus.yaml`), since NetBox slugs cannot contain `+`.
 - No `other/` folder was needed — every current bay type had a home (LMIC and
   RE drove the two new profiles).
 
@@ -402,8 +415,7 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 ### Not done (next session / home)
 
 - `scripts/` tooling: the one-time move script (done by hand here),
-  `fix-slugs.py` / `align-filenames-models.py` depth updates, and
-  `export-profiles-to-netbox.py`.
+  `fix-slugs.py` / `align-filenames-models.py` depth updates.
 - `README.md` / `CONTRIBUTING.md` prose for profiles as first-class objects,
   the blank-manufacturer bay-type rule, and the relaxed slug rule for
   manufacturer-less bay types.
