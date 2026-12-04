@@ -15,10 +15,10 @@ Tooling changes, open questions and what landed in the pilot. Part of the [modul
 
 ## Open questions
 
-1. **`Network interface` profile**: still split from `Expansion card`? The
-   35 remaining `Expansion card` modules are mostly Lenovo NICs/Raids with no
-   `attribute_data`; a dedicated profile would give them somewhere to put
-   structured data.
+1. **`Network adapter` and `Accelerator` profiles**: decided in outline, not
+   yet implemented. See
+   [Accelerators and network adapters](accelerators-and-adapters.md) for the
+   schemas, migration plan and remaining decisions.
 2. **DAC/AOC representation**: `medium` enum is `fiber, copper, dac, aoc`.
    Could go stricter (Redfish-style) with `medium: [fiber, copper]` + a
    separate construction field. Kept explicit for now because reach
@@ -141,6 +141,6 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
   `size_gb` stays `number` on purpose (see [Per-profile decisions](profile-reference.md#memory)).
 - Decide when `attribute_data` becomes required for modules that set
   `profile`.
-- Open design question: split a `Network interface` profile from
-  `Expansion card`.
+- Implement the `Accelerator` and `Network adapter` profiles. See
+  [Accelerators and network adapters](accelerators-and-adapters.md).
 - Supermicro `{module}` position uniqueness checks are deferred.
