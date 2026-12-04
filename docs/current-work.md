@@ -162,8 +162,10 @@ The `Hard disk` profile is now `Storage drive` (`module-type-profiles/
 storage-drive.yaml`, bay types under `module-bay-types/storage-drive/`).
 
 - `medium` (hdd/ssd/hybrid), `protocol` (sata/sas/nvme/pata/scsi/fc) and
-  `size_gb` are required. Protocol is not implied by the bay: a 2.5-inch bay
-  accepts SATA, SAS or NVMe.
+  `size_gb` are required. Protocol is only partly implied by the bay: a plain
+  2.5-inch bay is a mechanical position for SATA or SAS drives (SAS backplanes
+  take SATA too), while NVMe drives need a `U.2`, `U.3` or similar bay. `U.3`
+  bays are tri-mode and accept all three.
 - `rpm` is rejected on SSDs and `endurance_dwpd` on HDDs.
   Endurance is DWPD because the library leans toward enterprise drives.
 - `interface_speed_gbps` is the nominal host link rate, not throughput.
