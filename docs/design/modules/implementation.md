@@ -1,6 +1,6 @@
 # Implementation Notes
 
-Tooling changes, open questions and what landed in the pilot. Part of the [module type profiles design](../module-type-profiles-design.md).
+Tooling changes, open questions and what landed in the pilot. Part of the [module type profiles design](README.md).
 
 ## Tooling changes (implementation phase)
 
@@ -92,7 +92,7 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
   `attribute_data` without a `profile` fails.
 - Fixed a latent substring-match bug in the upstream-diff collector: added
   `_in_schema_dir()` so `module-type-profiles` no longer matches
-  `docs/module-type-profiles-design.md`, plus `os.path.exists` guards so
+  `docs/design/modules/README.md`, plus `os.path.exists` guards so
   rename/delete artifacts in the diff don't produce phantom files.
 
 ### Data migration (clean break)

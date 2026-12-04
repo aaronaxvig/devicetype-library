@@ -1,0 +1,138 @@
+# Module Profiles
+
+A profile classifies a module and defines the attributes it can carry. Set `profile` on a module type to a profile's
+name, and put its data under `attribute_data`. The data is validated against the profile's schema, and unknown keys are
+rejected.
+
+The profiles live in `module-type-profiles/` as YAML files that import into NetBox directly. Profile names are unique in
+NetBox, so importing one with the same name as a profile NetBox ships (`CPU`, `Fan`, `GPU`, and so on) fails with
+"already exists". Replace the shipped profile instead.
+
+Conventions across all profiles:
+
+- A key carries its unit when it has one (`_w`, `_v`, `_gb`, `_mhz`, `_mts`, `_gbps`, `_m`, `_nm`).
+- An attribute is recorded only when nothing else in the definition already carries it. Memory type and drive form factor
+  come from the bay type, and a transceiver's data rate and PHY come from its interface type.
+- Only **required** attributes must be present. Leave out anything the datasheet does not state, and do not guess.
+
+## CPU
+
+Field-replaceable processor modules. Socket type is absent: the module bay type encodes it. Totals only; core flavors are not modeled.
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `architecture` | choice | yes | Instruction set architecture: `x86-64`, `ARM-64`, `IA-32`, `POWER`, `RISC-V` |
+| `core_count` | integer | yes | Total cores |
+| `thread_count` | integer |  | Threads |
+| `clock_base_mhz` | integer |  | Base clock (MHz) |
+| `clock_turbo_mhz` | integer |  | Maximum turbo clock (MHz) |
+| `tdp_w` | integer |  | TDP (W) |
+
+## Expansion card
+
+General-purpose expansion/adapter cards (PCIe and similar). Deliberately minimal: specialized classes should use a dedicated profile (GPU, Network interface, Storage controller) as they are authored.
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `device_class` | choice |  | Device class: `network`, `storage-controller`, `hba`, `fpga`, `accelerator`, `other` |
+| `bandwidth_gbps` | number |  | Total bandwidth (Gbps) |
+| `pcie_generation` | integer |  | PCIe generation |
+| `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
+
+## Fan
+
+Field-replaceable fan tray modules. Airflow direction is intentionally absent: it is a top-level module type field, not a profile attribute.
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `rpm` | integer |  | Maximum speed (RPM). Peak rated fan speed |
+| `airflow_cfm` | number |  | Airflow (CFM). Rated airflow volume |
+| `hot_swappable` | boolean |  | Hot-swappable |
+
+## GPU
+
+Field-replaceable graphics/accelerator modules. PCIe interface is split into generation + lane width instead of a small hardcoded enum.
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `pcie_generation` | integer |  | PCIe generation |
+| `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
+| `memory_size_gb` | number | yes | On-board memory (GB) |
+| `memory_type` | string |  | Memory type. e.g. HBM3, GDDR6, GDDR6X |
+| `tdp_w` | number |  | TDP (W) |
+
+## Line card
+
+Chassis switch/router line-card modules (library-authored profile; not one of the NetBox example profiles). Interface counts and speeds live on the module type components, not here.
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `switching_capacity_gbps` | number |  | Switching capacity (Gbps). Nominal fabric throughput of the card |
+| `packet_lossless` | boolean |  | Lossless operation |
+| `mac_table_size` | integer |  | MAC address table size |
+| `buffer_mb` | number |  | Shared buffer (MB) |
+
+## Memory
+
+Field-replaceable memory modules. Memory type and form factor are absent: the module bay type encodes them (e.g. DDR4-RDIMM).
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `size_gb` | number | yes | Capacity (GB) |
+| `speed_mts` | integer |  | Data rate (MT/s) |
+| `rank` | integer |  | Ranks |
+| `ecc` | boolean |  | ECC |
+
+## Power supply
+
+Field-replaceable power supply modules. Library-curated schema; supersedes the NetBox example profile.
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `input_voltage_range` | list of choices |  | Input voltage range: `12 VDC`, `-48 VDC`, `-48 to -60 VDC`, `36-72 VDC`, `40-72 VDC`, `88-300 VDC`, `190-410 VDC`, `100-127 VAC`, `100-140 VAC`, `100-240 VAC`, `200-240 VAC`, `85-264 VAC`, `90-264 VAC`, `180-305 VAC`. Nameplate input range(s). List every range the module accepts (e.g. 100-127 VAC plus 200-240 VAC). Optional: omit if the datasheet does not state it. |
+| `power_w` | integer | yes | Output power (W). Available output power in watts |
+| `hot_swappable` | boolean |  | Hot-swappable |
+| `efficiency_rating` | choice |  | Efficiency rating: `80plus-white`, `80plus-bronze`, `80plus-silver`, `80plus-gold`, `80plus-platinum`, `80plus-titanium` |
+
+## Route processor
+
+Chassis routing/switching engine (control plane) modules such as Juniper REs or Cisco supervisor engines (library-authored profile; not one of the NetBox example profiles).
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `role` | choice |  | Redundancy role: `primary`, `secondary` |
+| `memory_gb` | number |  | System memory (GB) |
+| `storage_gb` | number |  | Internal storage (GB) |
+| `management_ports` | integer |  | Out-of-band management port count |
+
+## Storage drive
+
+Field-replaceable storage drives (HDD, SSD, hybrid). Form factor is absent: the module bay type encodes it. Medium and host protocol are separate.
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `type` | choice | yes | Drive type: `hdd`, `ssd`, `hybrid` |
+| `protocol` | choice | yes | Host protocol: `sata`, `sas`, `nvme`, `pata`, `scsi`, `fc` |
+| `size_gb` | number | yes | Capacity (GB). Decimal gigabytes as marketed (1 TB = 1000 GB) |
+| `rpm` | integer |  | Spindle speed (RPM). Rotational speed; only for hdd and hybrid |
+| `interface_speed_gbps` | number |  | Interface speed (Gbps). Nominal host link rate (e.g. 6 for SATA III, 12 for SAS-3, 32 for PCIe 4.0 x2), not sustained throughput. |
+| `endurance_dwpd` | number |  | Endurance (DWPD). Drive writes per day over the warranty period, as stated by the manufacturer; only for ssd |
+
+The schema also enforces: `rpm` is rejected when `type` is `ssd`; `endurance_dwpd` is rejected when `type` is `hdd`.
+
+## Transceiver
+
+Pluggable optical or copper transceivers. Form factor and PHY are absent: the module bay type and module interface types encode them.
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `medium` | choice |  | Medium: `fiber`, `copper`, `dac`, `aoc`. Optional: usually implied by the module interface type. Record for DAC and AOC assemblies, whose interface types are generic. |
+| `fiber_mode` | choice |  | Fiber mode: `single-mode`, `multimode`. Optional: usually implied by the module interface type (SR vs LR). |
+| `reach_m` | number |  | Maximum reach (m). Maximum supported distance in meters, or fixed assembly length for DAC and AOC cables. |
+| `wavelength_nm` | number |  | Wavelength (nm) |
+| `connector_type` | string |  | Connector type. NetBox port type slug (e.g. lc, mpo-12, rj-45). Optional: usually implied by the module interface type. Record when the PHY allows several connectors (e.g. 100BASE-FX) or the polish matters. |
+| `data_rate_gbps` | number |  | Data rate (Gbps). Nominal module capacity. Optional: usually derivable from the module interface types; record only when not obvious (multi-rate/breakout). |
+| `bidi` | boolean |  | Bi-directional |
+| `dmi` | boolean |  | DMI/DDM support |
+
+For the reasoning behind each profile, see the [profile reference](../design/modules/profile-reference.md).
