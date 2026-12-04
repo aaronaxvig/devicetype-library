@@ -91,6 +91,58 @@ the library reuses their names (`Transceiver`, `Power supply`, ...) so replaceme
 style (`Line card`, `Route processor`). Module types reference a profile by
 `name`.
 
+## NetBox constraints on profiles
+
+Verified against the NetBox source.
+
+- **Import fields:** the profile import form accepts `name`, `description`,
+  `schema`, `owner`, `comments`, `tags`. Profile files use `name`,
+  `description`, and `schema`, so they import as-is.
+- **Description limit:** profile `description` is at most 200 characters
+  (enforced by `schema/moduletypeprofile.json`).
+- **Name collisions:** profile `name` is unique. Importing a profile named like
+  one of NetBox's shipped profiles (CPU, Fan, GPU, ...) fails with "already
+  exists". Replace those manually (update by `id`) or via
+  Device-Type-Library-Import.
+- **Form field order:** the module type edit form sorts attribute fields
+  alphabetically by property key (YAML order is ignored). The detail page
+  sorts by `title`. Pick key names with that in mind (e.g. `clock_base_mhz`
+  and `clock_turbo_mhz` sit together).
+- **Supported property keywords:** the module type edit form builds fields
+  from a fixed set of per-property keywords: `type`, `title`, `description`,
+  `default`, `enum`, `minLength`, `maxLength`, `pattern`, `format`, `minimum`,
+  `maximum`, `multipleOf` and `items`. Any other keyword on a property (for
+  example `uniqueItems` or `exclusiveMinimum`) crashes the form with a
+  `TypeError`. Schema-level keywords (`required`, `allOf`,
+  `additionalProperties`) are fine. An array of enum values renders as a
+  multi-select.
+- **Never require a boolean.** The form renders a required boolean as a
+  checkbox that must be ticked, so `false` cannot be saved. An unticked box on
+  an optional boolean is stored as `false`, so "unknown" and "no" are not
+  distinguishable in the UI.
+- **Property types:** use scalars, enums, or arrays of enum values. Arrays of
+  objects cannot be edited in the UI. Use `integer` rather than `number` for
+  whole-number quantities (clocks, power).
+- **Re-importing after a schema change:** existing module types keep their old
+  `attribute_data` until re-imported, and fail validation if a key was
+  renamed.
+
+## Unit suffixes in attribute keys
+
+Quantities carry their unit in the key (`_w`, `_v`, `_gb`, `_mhz`, `_mts`,
+`_gbps`, `_m`, `_nm`). Counts and dimensionless values (`rank`, `core_count`,
+`pcie_lanes`) have none. Power supply keys were brought in line:
+`wattage` is now `power_w`.
+
+## Profile adoption and attribute_data
+
+Library users are encouraged to adopt the library's module type profiles in
+place of NetBox's shipped examples. `attribute_data` is validated against the
+profile schema when present, but is not yet required. Newly imported modules
+omit `profile` and `attribute_data` until the attribute system is finalized.
+As the profiles mature, `attribute_data` can become required for modules that
+set `profile`.
+
 ## Decision: CPU core flavors are not modeled
 
 An earlier draft had an optional `core_types` array (`{flavor, count}` plus

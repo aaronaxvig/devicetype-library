@@ -123,3 +123,24 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 - Consider whether the ~1,800 profile-less module types should be backfilled
   (large, separate effort; the pilot only touches files that already had
   profiles or the Extreme/Juniper test cases).
+
+## Testing notes
+
+- `tests/definitions_test.py` only checks files that differ from upstream
+  `master` (committed) or are staged. Untracked or unstaged edits are skipped,
+  so `git add` new files before running `pytest`.
+- Scraped reference data (e.g. Wikipedia CPU pages) is cached under the
+  git-ignored `.idea/` folder.
+
+## Open items
+
+- Review other profiles for `number` fields that should be `integer`
+  (`gpu.yaml` `tdp_w`, `transceiver.yaml` `wavelength_nm` and `reach_m`, and
+  the `memory_gb`/`storage_gb` fields). Keep `number` for genuinely
+  fractional fields. `memory.yaml` is done: `speed_mts` is an integer and
+  `size_gb` stays `number` on purpose (see [Per-profile decisions](profile-reference.md#memory)).
+- Decide when `attribute_data` becomes required for modules that set
+  `profile`.
+- Open design question: split a `Network interface` profile from
+  `Expansion card`.
+- Supermicro `{module}` position uniqueness checks are deferred.

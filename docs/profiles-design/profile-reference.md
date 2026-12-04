@@ -30,12 +30,92 @@ Per-profile notes and the comparison with NetBox's in-box profiles. Part of the 
   dedicated `Network interface` profile (this is what netbox#19571 actually
   wanted).
 
+## Per-profile decisions
+
+Decisions made while polishing individual profiles, with the bay types and
+example modules that came with them. Part numbers and specs in the example
+modules were written from memory and should be checked against datasheets.
+
+### Memory
+
+- Fields: `size_gb` (required), `speed_mts`, `rank`, `ecc`.
+- `size_gb` is a `number` in GB, so sub-1 GB modules of older generations can
+  be entered as decimals (e.g. `0.512`) instead of awkward MB counts.
+- `ecc` is a plain boolean. On-die ECC (inherent to DDR5) is not modeled, and
+  side-band ECC is what `ecc: true` means.
+- Memory type and form factor are not attributes. The bay type carries them,
+  and electrically incompatible variants get separate bay types: UDIMM,
+  RDIMM and LRDIMM for DDR2 to DDR5, plus MRDIMM, CUDIMM, CSODIMM, CAMM2 and
+  LPCAMM2 where they exist. Legacy formats (SIMM, RIMM, SDRAM SO-DIMM) are
+  included too: rarity is not a reason to omit a real bay type.
+- The old generic `DDR* DIMM` bay types were removed. Use the specific
+  variant.
+- Example modules (Samsung and Micron server RDIMMs and an LRDIMM) set
+  `profile: Memory` and `attribute_data`. Part numbers and specs were written
+  from memory and should be checked against datasheets.
+
+### Transceiver
+
+- `data_rate_gbps` has a minimum of 0.001 so 100 Mbps optics (`0.1`) are
+  allowed. `reach_m` and `wavelength_nm` stay `number` on purpose: DAC lengths
+  such as 0.5 m and DWDM wavelengths such as 1552.52 nm are fractional.
+- Bay types cover current and legacy form factors, including fixed-mount ones
+  (SFF, 1x9, 300-pin MSA). `CPAK` is Cisco-specific, so it carries a
+  manufacturer (`cisco-cpak`, under `module-bay-types/transceiver/Cisco/`).
+- Every example module sets `module_bay_types`. The Cisco examples cover DAC,
+  AOC, BiDi, single-mode, multimode and 100 Mbps optics. Part numbers and
+  specs were written from memory and should be checked against datasheets.
+- Attributes record only what the module's interface type does not imply. A
+  `1000base-sx` or `10gbase-lr` interface already tells you the data rate,
+  medium and fiber mode, so those are omitted from `attribute_data`. Nothing
+  is required. `medium` and `data_rate_gbps` are still recorded for DAC, AOC
+  and other modules with generic interface types (`10gbase-x-sfpp`,
+  `100gbase-x-qsfp28`, `40gbase-x-qsfpp`). `connector_type` is also treated as
+  implied (LC for SX/LR, MPO for SR4/DR4, 8P8C for BASE-T) and is recorded
+  only where the PHY allows several (e.g. 100BASE-FX) or the interface type is
+  generic. `reach_m` and `wavelength_nm` are kept because the interface type
+  only implies them nominally.
+- Known limitation: `wavelength_nm` is a single value, so BiDi and multi-lane
+  optics record only one representative wavelength.
+
+### Storage drive
+
+The profile was renamed from `Hard disk` (`module-type-profiles/storage-drive.yaml`,
+bay types under `module-bay-types/storage-drive/`).
+
+- `type` (hdd/ssd/hybrid), `protocol` (sata/sas/nvme/pata/scsi/fc) and
+  `size_gb` are required. Protocol is only partly implied by the bay: a plain
+  2.5-inch bay holds SATA or SAS drives (SAS backplanes take SATA too), while
+  NVMe can go in M.2, U.2, etc. `U.3` bays are tri-mode and accept all three.
+- `rpm` is rejected on SSDs and `endurance_dwpd` on HDDs.
+  Endurance is DWPD because the library leans toward enterprise drives.
+- `interface_speed_gbps` is the nominal host link rate, not throughput.
+- New bay types: 1.8-inch drive bay, U.2, U.3, E1.S, E1.L, E3.S, E3.L. M.2
+  and mSATA bays remain under `expansion-card/`.
+- Example modules: two Seagate Exos HDDs, a Samsung PM1733 NVMe SSD and a
+  Samsung PM883 SATA SSD. Part numbers and specs are from memory and need
+  checking against datasheets. Existing imported SSD modules were left
+  without `profile`.
+- Renaming leaves NetBox's shipped `Hard disk` profile untouched, so users
+  have both until they delete it.
+
+### Power supply
+
+`input_voltage_range` is an optional array of enum values (e.g. `100-240 VAC`,
+`-48 VDC`). It replaced `input_voltage_min_v`/`input_voltage_max_v`, whose
+meaning differed between AC and DC and which was rarely filled in. Dual-input
+modules list several values. The range was migrated only where a module's own
+description or comments state it (34 modules); it was deleted from the other 20
+rather than guessed. A new range means adding an enum value to the profile.
+`input_current` was dropped: the range values already say VAC or VDC, so the
+field was redundant.
+
 ## Comparison with NetBox's in-box profiles
 
 NetBox ships eight profiles (`netbox/dcim/migrations/initial_data/
 module_type_profiles/`). The library replaces all eight and adds two
 (`Line card`, `Route processor`). Because the library applies a clean break
-(see principle 3), no key is shared as-is except where noted. "Implied" below
+(see [principle 3](profile-schemas.md#3-clean-break)), no key is shared as-is except where noted. "Implied" below
 means the module bay type or the module's interface types already carry the
 information (see principle 1).
 
