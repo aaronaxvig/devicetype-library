@@ -4,7 +4,6 @@ model: EX-PWR-320-AC
 part_number: 740-020957
 profile: Power supply
 attribute_data:
-  input_current: AC
   hot_swappable: true
   power_w: 320
 power-ports:

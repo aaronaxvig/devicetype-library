@@ -7,12 +7,6 @@ schema:
   type: object
   additionalProperties: false
   properties:
-    input_current:
-      type: string
-      title: Current type
-      enum:
-        - AC
-        - DC
     input_voltage_range:
       type: array
       title: Input voltage range
@@ -57,6 +51,5 @@ schema:
         - 80plus-platinum
         - 80plus-titanium
   required:
-    - input_current
     - power_w
     - hot_swappable

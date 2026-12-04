@@ -6,7 +6,6 @@ profile: Power supply
 attribute_data:
   power_w: 2200
   hot_swappable: true
-  input_current: DC
   input_voltage_range: ["40-72 VDC"]
 comments: 2200W DC PSU for MX304. 40-72V DC input, 12V output.
 module_bay_types:

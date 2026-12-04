@@ -4,7 +4,6 @@ model: EX-PWR-600-AC
 part_number: EX-PWR-600-AC
 profile: Power supply
 attribute_data:
-  input_current: AC
   hot_swappable: true
   power_w: 600
 power-ports:

@@ -7,7 +7,6 @@ airflow: rear-to-front
 profile: Power supply
 attribute_data:
   hot_swappable: true
-  input_current: AC
   power_w: 1200
 power-ports:
   - name: PSU {module}

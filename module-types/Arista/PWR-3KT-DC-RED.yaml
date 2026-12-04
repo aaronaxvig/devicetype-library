@@ -8,7 +8,6 @@ comments: Power supply for DCS-7504N, 7508N, 7512N, and 7516N chassis
 attribute_data:
   power_w: 3000
   hot_swappable: true
-  input_current: DC
 power-ports:
   - name: '{module}'
     type: dc-terminal

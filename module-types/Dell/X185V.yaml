@@ -8,7 +8,6 @@ airflow: front-to-rear
 attribute_data:
   power_w: 550
   hot_swappable: true
-  input_current: AC
 power-ports:
   - name: PSU{module}
     type: iec-60320-c14
