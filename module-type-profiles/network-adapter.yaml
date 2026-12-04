@@ -43,6 +43,6 @@ schema:
         - 16
         - 32
     tdp_w:
-      type: number
+      type: integer
       title: TDP (W)
       minimum: 0

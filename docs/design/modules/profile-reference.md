@@ -219,8 +219,8 @@ each module definition.
 
 | Profile | Fields | Note |
 |---|---|---|
-| Line card | `switching_capacity_gbps`, `packet_lossless`, `mac_table_size`, `buffer_mb` | NetBox has no profile for chassis line cards. |
-| Route processor | `role`, `memory_gb`, `storage_gb`, `management_ports` | NetBox has no profile for control-plane modules. |
+| Line card (**not yet reviewed**) | `switching_capacity_gbps`, `packet_lossless`, `mac_table_size`, `buffer_mb` | NetBox has no profile for chassis line cards. |
+| Route processor (**not yet reviewed**) | `role`, `memory_gb`, `storage_gb`, `management_ports` | NetBox has no profile for control-plane modules. |
 
 ### Cross-cutting differences
 

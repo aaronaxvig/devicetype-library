@@ -32,7 +32,7 @@ schema:
         Maximum supported distance in meters, or fixed assembly length for
         DAC and AOC cables.
     wavelength_nm:
-      type: number
+      type: integer
       title: Wavelength (nm)
       minimum: 0
     connector_type:

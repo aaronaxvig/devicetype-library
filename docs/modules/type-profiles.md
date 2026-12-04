@@ -62,13 +62,13 @@ Graphics, compute and AI accelerators (GPU, NPU, ASIC). Slot type comes from the
 |---|---|---|---|
 | `memory_size_gb` | number |  | On-board memory (GB) |
 | `memory_type` | choice |  | Memory type: `GDDR5`, `GDDR5X`, `GDDR6`, `GDDR6X`, `GDDR7`, `HBM2`, `HBM2e`, `HBM3`, `HBM3e`, `LPDDR5`, `LPDDR5X`, `SRAM` |
-| `memory_bandwidth_gbs` | number |  | Memory bandwidth (GB/s) |
+| `memory_bandwidth_gbs` | integer |  | Memory bandwidth (GB/s) |
 | `fp16_tflops` | number |  | Dense FP16/BF16 compute (TFLOPS); do not enter vendor sparse figures |
 | `int8_tops` | number |  | Dense INT8 compute (TOPS) |
 | `interconnect` | list of choices |  | GPU-to-GPU interconnect: `nvlink`, `nvlink-bridge`, `infinity-fabric` |
 | `pcie_generation` | integer |  | PCIe generation |
 | `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
-| `tdp_w` | number |  | TDP (W) |
+| `tdp_w` | integer |  | TDP (W) |
 | `cooling` | choice |  | Cooling design: `active`, `passive`, `liquid` |
 | `slot_width` | number |  | PCIe card slot width; omit for SXM/OAM modules |
 
@@ -84,13 +84,16 @@ Add-in network and fabric adapters (NIC, HBA, HCA, DPU). Ports and speeds come f
 | `offloads` | list of choices |  | Hardware offloads: `rdma`, `roce`, `sr-iov`, `tcp-offload`, `iscsi-offload`, `fcoe`, `ipsec`, `tls`, `ptp` |
 | `pcie_generation` | integer |  | PCIe generation |
 | `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
-| `tdp_w` | number |  | Thermal design power (W) |
+| `tdp_w` | integer |  | Thermal design power (W) |
 
 No attributes are required. Port count and speed are represented by module interfaces, not duplicated here.
 
 ## Line card
 
 Chassis switch/router line-card modules (library-authored profile; not one of the NetBox example profiles). Interface counts and speeds live on the module type components, not here.
+
+
+> **Not yet reviewed.** This profile has not been thought through yet. Its attributes and types may change.
 
 | Attribute | Type | Required | Notes |
 |---|---|---|---|
@@ -125,6 +128,9 @@ Field-replaceable power supply modules. Library-curated schema; supersedes the N
 
 Chassis routing/switching engine (control plane) modules such as Juniper REs or Cisco supervisor engines (library-authored profile; not one of the NetBox example profiles).
 
+
+> **Not yet reviewed.** This profile has not been thought through yet. Its attributes and types may change.
+
 | Attribute | Type | Required | Notes |
 |---|---|---|---|
 | `role` | choice |  | Redundancy role: `primary`, `secondary` |
@@ -156,7 +162,7 @@ Pluggable optical or copper transceivers. Form factor and PHY are absent: the mo
 | `medium` | choice |  | Medium: `fiber`, `copper`, `dac`, `aoc`. Optional: usually implied by the module interface type. Record for DAC and AOC assemblies, whose interface types are generic. |
 | `fiber_mode` | choice |  | Fiber mode: `single-mode`, `multimode`. Optional: usually implied by the module interface type (SR vs LR). |
 | `reach_m` | number |  | Maximum reach (m). Maximum supported distance in meters, or fixed assembly length for DAC and AOC cables. |
-| `wavelength_nm` | number |  | Wavelength (nm) |
+| `wavelength_nm` | integer |  | Wavelength (nm) |
 | `connector_type` | string |  | Connector type. NetBox port type slug (e.g. lc, mpo-12, rj-45). Optional: usually implied by the module interface type. Record when the PHY allows several connectors (e.g. 100BASE-FX) or the polish matters. |
 | `data_rate_gbps` | number |  | Data rate (Gbps). Nominal module capacity. Optional: usually derivable from the module interface types; record only when not obvious (multi-rate/breakout). |
 | `bidi` | boolean |  | Bi-directional |
