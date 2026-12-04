@@ -191,9 +191,12 @@ Decisions:
 
 ## Open decisions
 
-1. **Keep a minimal `Expansion card` or retire it.** After migration nothing uses it. A minimal version (PCIe fields and
-   power) would only suit oddities such as capture cards, and duplicates fields from the other two profiles. Retiring it
-   means such cards carry no profile. Default if undecided: retire.
+1. **Keep a minimal `Expansion card` or retire it.** After migration nothing uses it, and its fields (PCIe fields and
+   power) duplicate `Network adapter`. Decision: keep both as they are. `Network adapter` stays a separate profile
+   because the profile is the one first-class classifier NetBox lets you filter module types by, so it is how users
+   find network cards. Filtering on an attribute such as the removed `kind` is much weaker. `Expansion card` remains
+   as a cheap generic fallback for other cards (capture cards, RAID controllers). If finer filtering is needed later,
+   such as HBAs versus NICs, add a separate profile rather than reintroducing `kind`.
 2. **Power field naming.** `Network adapter` uses `power_w` ("typical power"), `Accelerator` uses `tdp_w`, and `Power supply`
    uses `power_w` for *output* power, so the same key means opposite things across profiles. Consider `tdp_w` for both
    consumers.
