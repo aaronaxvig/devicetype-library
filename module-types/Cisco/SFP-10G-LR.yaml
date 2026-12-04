@@ -7,8 +7,6 @@ weight_unit: g
 module_bay_types: [SFP+]
 profile: Transceiver
 attribute_data:
-  medium: fiber
-  fiber_mode: single-mode
   reach_m: 10000
   wavelength_nm: 1310
   connector_type: lc-upc

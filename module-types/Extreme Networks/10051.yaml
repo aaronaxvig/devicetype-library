@@ -5,8 +5,6 @@ part_number: '10051'
 description: 1000BASE-SX SFP transceiver for multimode fiber
 profile: Transceiver
 attribute_data:
-  medium: fiber
-  fiber_mode: multimode
   wavelength_nm: 850
   connector_type: lc
 module_bay_types: [SFP]

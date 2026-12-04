@@ -143,6 +143,14 @@ The Transceiver profile follows the same approach as Memory.
 - Every example module sets `module_bay_types`. The Cisco examples cover DAC,
   AOC, BiDi, single-mode, multimode and 100 Mbps optics. Part numbers and
   specs were written from memory and should be checked against datasheets.
+- Attributes record only what the module's interface type does not imply. A
+  `1000base-sx` or `10gbase-lr` interface already tells you the data rate,
+  medium and fiber mode, so those are omitted from `attribute_data`. Nothing
+  is required. `medium` and `data_rate_gbps` are still recorded for DAC, AOC
+  and other modules with generic interface types (`10gbase-x-sfpp`,
+  `100gbase-x-qsfp28`, `40gbase-x-qsfpp`). `reach_m`, `wavelength_nm` and
+  `connector_type` are kept because the interface type only implies them
+  nominally.
 - Known limitation: `wavelength_nm` is a single value, so BiDi and multi-lane
   optics record only one representative wavelength.
 

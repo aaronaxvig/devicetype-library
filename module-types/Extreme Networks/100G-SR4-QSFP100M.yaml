@@ -5,8 +5,6 @@ part_number: 100G-SR4-QSFP100M
 description: 100GBASE-SR4 QSFP28 transceiver, 100 m, multimode fiber, MPO
 profile: Transceiver
 attribute_data:
-  medium: fiber
-  fiber_mode: multimode
   reach_m: 100
   wavelength_nm: 850
   connector_type: mpo
