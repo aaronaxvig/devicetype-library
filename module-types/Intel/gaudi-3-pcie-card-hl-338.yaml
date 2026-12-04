@@ -2,6 +2,14 @@
 profile: Accelerator
 manufacturer: Intel
 model: Gaudi 3 PCIe Card HL-338
+module_bay_types: [PCIe x16]
 attribute_data:
+  memory_size_gb: 128
+  memory_type: HBM2e
+  memory_bandwidth_gbs: 3700
   pcie_generation: 5
+  pcie_lanes: 16
+  tdp_w: 600
+  cooling: passive
+  slot_width: 2
 comments: '[Intel Gaudi 3 AI Accelerators](https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html)'

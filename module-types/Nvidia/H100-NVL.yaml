@@ -7,10 +7,12 @@ attribute_data:
   memory_size_gb: 94
   memory_type: HBM3
   memory_bandwidth_gbs: 3900
-  interconnect: [nvlink]
+  fp16_tflops: 1671
+  int8_tops: 3341
+  interconnect: [nvlink-bridge]
   pcie_generation: 5
   pcie_lanes: 16
   tdp_w: 400
-  cooling: active
+  cooling: passive
   slot_width: 2
 comments: '[NVIDIA H100 GPU](https://www.nvidia.com/en-us/data-center/h100/) (TDP is configurable from 350 to 400 W.)'
