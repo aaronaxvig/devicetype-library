@@ -9,3 +9,4 @@ attribute_data:
   protocol: nvme
   size_gb: 3840
   interface_speed_gbps: 64
+  endurance_dwpd: 1

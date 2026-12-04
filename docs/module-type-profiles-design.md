@@ -295,7 +295,7 @@ style (`Line card`, `Route processor`). Module types reference a profile by
 - **Storage drive** (was Hard disk) — split `medium` + `protocol`; `form_factor` dropped (encoded
   by the drive bay type, e.g. `2.5in`/`m.2`/`u.2` — pending confirmation
   against the NetBox test build), `size_gb`, `rpm` (hdd only),
-  `transfer_rate_gbps`, `endurance_tbw` (ssd only).
+  `transfer_rate_gbps`, `endurance_dwpd` (ssd only).
 - **GPU** — PCIe interface split `pcie_generation` + `pcie_lanes` (pattern
   beats a small hardcoded enum), `memory_size_gb`, `memory_type`
   (HBM3/GDDR6...), `tdp_w`.
@@ -344,7 +344,7 @@ Legend: **R** = required.
 | `size` (integer GB, **R**) | `size_gb` (number, **R**) | Number allows fractional capacities; decimal GB as marketed. |
 | `speed` (integer, RPM) | `rpm` (integer) | Renamed for clarity. Schema rejects it on SSDs. |
 | none | `interface_speed_gbps` | Nominal host link rate (6 for SATA III, 12 for SAS-3), not sustained throughput. |
-| none | `endurance_tbw` | Schema rejects it on HDDs. |
+| none | `endurance_dwpd` | Drive writes per day, the figure enterprise datasheets quote. TBW is not recorded: converting needs the warranty length. Schema rejects it on HDDs. |
 | none | no form factor | Implied by the drive bay type (`2.5-inch drive bay`, `M.2 2280 M-key`, `U.2`, `E1.S`). |
 
 ### Power supply
