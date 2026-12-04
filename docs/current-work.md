@@ -103,6 +103,14 @@ while retaining manufacturer-qualified slugs for uniqueness.
   alphabetically by property key (YAML order is ignored). The detail page
   sorts by `title`. Pick key names with that in mind (e.g. `clock_base_mhz`
   and `clock_turbo_mhz` sit together).
+- **Supported property keywords:** the module type edit form builds fields
+  from a fixed set of per-property keywords: `type`, `title`, `description`,
+  `default`, `enum`, `minLength`, `maxLength`, `pattern`, `format`, `minimum`,
+  `maximum`, `multipleOf` and `items`. Any other keyword on a property (for
+  example `uniqueItems` or `exclusiveMinimum`) crashes the form with a
+  `TypeError`. Schema-level keywords (`required`, `allOf`,
+  `additionalProperties`) are fine. An array of enum values renders as a
+  multi-select.
 - **Property types:** use scalars, enums, or arrays of enum values. Arrays of
   objects cannot be edited in the UI. Use `integer` rather than `number` for
   whole-number quantities (clocks, power).
