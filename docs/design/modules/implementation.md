@@ -123,7 +123,7 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 - `README.md` / `CONTRIBUTING.md` prose for profiles as first-class objects,
   the blank-manufacturer bay-type rule, and the relaxed slug rule for
   manufacturer-less bay types.
-- Decide open questions 1–3.
+- Decide open question 2 (DAC/AOC representation). Questions 1 and 3 are settled.
 - Consider whether the ~1,800 profile-less module types should be backfilled
   (large, separate effort; the pilot only touches files that already had
   profiles or the Extreme/Juniper test cases).
@@ -136,6 +136,28 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 - Scraped reference data (e.g. Wikipedia CPU pages) is cached under the
   git-ignored `.idea/` folder.
 
+## NetBox import test
+
+Tested against a NetBox 4.7.5 instance (the maintainer's home instance) through the REST API.
+
+- **All 11 profiles import**, and the schemas match the library files exactly.
+- **Rename in place works.** `PATCH` on the shipped `GPU` profile with the `Accelerator` name and schema renames it
+  and keeps its ID. Likewise `Hard disk` became `Storage drive` and `SFP transceiver` became `Transceiver`. An
+  importer should look up the shipped profile by its old name and send the update by ID.
+- **Validation is enforced on module types.** An unknown key (`additionalProperties: false`), a bad enum value, a
+  non-integer for an `integer` field (`tdp_w: 12.5`) and a bad array item are all rejected with a 400. The valid
+  library examples (Quadro P400, H100 NVL and SXM, Lenovo 00MM860) are accepted.
+- **API field name:** NetBox calls the module type data `attributes`. The library YAML uses `attribute_data`, so an
+  importer must map one to the other.
+- **Updating a profile does not revalidate existing module types.** Existing modules keep their old data and fail
+  only when next edited. Check them against the new schema before updating a profile.
+- **Replacing `attributes` merges, not replaces.** `PATCH` and `PUT` deep-merge into the stored data, and a `null`
+  value does not remove a key, so stale keys remain and fail validation under `additionalProperties: false`. To
+  replace the data, first `PATCH` `{profile: null, attributes: null}`, then set the new profile and attributes.
+- **Migrated data:** four existing module types used keys from the old shipped schemas (`size`, `class`,
+  `data_rate`, `wavelength: '1310nm'`) and were rewritten to the library keys. The old data is the reason an
+  importer needs a migration step for existing instances.
+
 ## Open items
 
 - `number` vs `integer` review: done for `tdp_w`, `wavelength_nm` and
@@ -146,6 +168,7 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
   yet**, so their `number` fields (`buffer_mb`, `switching_capacity_gbps`,
   `memory_gb`, `storage_gb`) and the rest of their schemas are deliberately
   left alone. `airflow_cfm` (Fan) is also undecided.
+- Write the importer tool (profile rename by ID, `attribute_data` → `attributes`, module data replacement).
 - Decide when `attribute_data` becomes required for modules that set
   `profile`.
 - Confirm the Blackwell SXM socket name, and verify `OAM` and `MXM` before

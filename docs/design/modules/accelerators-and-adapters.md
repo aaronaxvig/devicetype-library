@@ -235,8 +235,10 @@ Decisions:
    adding them.
 4. **Done:** update profile documentation and options by hand; there is no generator for `docs/modules/type-profiles.md`.
 5. **Done:** stage new files before running the targeted definition tests; they validate staged or committed changes.
-6. **Pending:** check every property against NetBox's supported keyword list before importing, then re-import profiles.
-   Existing NetBox modules keep old `attribute_data` until re-imported.
+6. **Done:** import tested against a NetBox 4.7.5 instance (see
+   [NetBox import test](implementation.md#netbox-import-test)). All 11 profiles import, the schemas are accepted
+   as written, and invalid data is rejected. A formal check of every keyword against NetBox's supported list is
+   still worth doing before publishing, since the test only exercised the keywords these schemas use.
 
 ## How this was explored
 
