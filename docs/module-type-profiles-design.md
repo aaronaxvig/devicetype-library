@@ -284,7 +284,7 @@ style (`Line card`, `Route processor`). Module types reference a profile by
   (nameplate ranges like 100–240 VAC are the norm); keep `input_current`
   enum, `power_w`, `hot_swappable`; optional `efficiency_rating` enum
   (80 PLUS levels).
-- **Fan** — keep `rpm` (→ `rpm_max`?), add `cfm`, `hot_swappable`. No
+- **Fan** — keep `rpm`, add `cfm`, `hot_swappable`. No
   `airflow` (redundant).
 - **CPU** — `architecture` enum (`x86-64`, `ARM-64`, ...) and `core_count`
   are required; optional `thread_count`, `clock_base_mhz`,
@@ -360,7 +360,7 @@ Legend: **R** = required.
 
 | NetBox | Library | Note |
 |---|---|---|
-| `rpm` (integer) | `rpm_max` (integer) | Name states that it is a rated maximum, not an operating value. |
+| `rpm` (integer) | `rpm` (integer) | Same key as Hard disk. The title and description say it is the peak rated speed. |
 | none | `airflow_cfm`, `hot_swappable` | The module type's own airflow direction field stays where NetBox puts it. This is volume, not direction. |
 
 ### GPU
@@ -479,7 +479,7 @@ transceivers fail validation).
 
 Decisions baked into the schemas (beyond the design above):
 
-- **Fan**: `rpm` → `rpm_max` (peak rated).
+- **Fan**: `rpm` kept (peak rated; title and description say so). Briefly renamed `rpm_max`, then reverted to match Hard disk.
 - **Power supply**: `input_voltage` → required `input_voltage_max_v` +
   optional `input_voltage_min_v` (only when nameplate states a range); AC
   units carry both, DC carry `_max` (nominal magnitude).
@@ -533,7 +533,7 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 - **52 PSU** files: `input_voltage` → `input_voltage_max_v`; Extreme AC units
   gained `input_voltage_min: 100`; stale `input_voltage` comment sentences
   removed.
-- **3 Fan** files: `rpm` → `rpm_max`.
+- **3 Fan** files: `rpm` unchanged.
 - **5 Cisco transceivers**: `media/phy/data_rate/form_factor` →
   `medium/fiber_mode/reach_m/wavelength_nm/connector_type` (NetBox port-type
   slugs: `lc-upc`, `8p8c`, `mpo`).
