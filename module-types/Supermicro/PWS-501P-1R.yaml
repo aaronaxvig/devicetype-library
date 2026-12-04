@@ -9,7 +9,6 @@ attribute_data:
   power_w: 500
   hot_swappable: true
   input_current: AC
-  input_voltage_max_v: 240
 comments: See [Specification](https://store.supermicro.com/us_en/pub/media/wysiwyg/productspecs/PWS-501P-1R/PWS-501P-1R_quick_spec_07112018.pdf).
 power-ports:
   - name: PSU{module}
