@@ -30,6 +30,8 @@ schema:
       description: >
         Optional breakdown for heterogeneous designs (e.g. Intel
         performance/efficient cores). Counts should sum to core_count.
+        Per-flavor clocks are optional; the top-level clocks remain the
+        headline (highest) figures.
       items:
         type: object
         properties:
@@ -44,6 +46,14 @@ schema:
             type: integer
             title: Core count
             minimum: 1
+          base_speed_mhz:
+            type: number
+            title: Base clock for this core flavor (MHz)
+            minimum: 0
+          turbo_speed_mhz:
+            type: number
+            title: Maximum turbo clock for this core flavor (MHz)
+            minimum: 0
         required:
           - flavor
           - count
