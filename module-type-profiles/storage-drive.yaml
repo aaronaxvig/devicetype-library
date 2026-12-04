@@ -43,11 +43,13 @@ schema:
       description: >
         Nominal host link rate (e.g. 6 for SATA III, 12 for SAS-3, 32 for
         PCIe 4.0 x2), not sustained throughput.
-    endurance_tbw:
+    endurance_dwpd:
       type: number
-      title: Endurance (TB written)
+      title: Endurance (DWPD)
       minimum: 0.001
-      description: Total bytes written rating; only for ssd
+      description: >
+        Drive writes per day over the warranty period, as stated by the
+        manufacturer; only for ssd
   allOf:
     - if:
         properties:
@@ -64,4 +66,4 @@ schema:
       then:
         not:
           required:
-            - endurance_tbw
+            - endurance_dwpd
