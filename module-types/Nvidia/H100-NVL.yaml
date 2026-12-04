@@ -13,4 +13,4 @@ attribute_data:
   tdp_w: 400
   cooling: active
   slot_width: 2
-comments: '[NVIDIA H100 GPU](https://www.nvidia.com/en-us/data-center/h100/)'
+comments: '[NVIDIA H100 GPU](https://www.nvidia.com/en-us/data-center/h100/) (TDP is configurable from 350 to 400 W.)'

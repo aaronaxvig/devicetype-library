@@ -9,4 +9,4 @@ attribute_data:
   memory_bandwidth_gbs: 3350
   interconnect: [nvlink]
   tdp_w: 700
-comments: '[NVIDIA H100 GPU](https://www.nvidia.com/en-us/data-center/h100/)'
+comments: '[NVIDIA H100 GPU](https://www.nvidia.com/en-us/data-center/h100/) (TDP is configurable, up to 700 W.)'
