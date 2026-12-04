@@ -10,7 +10,6 @@ schema:
     input_voltage_range:
       type: array
       title: Input voltage range
-      uniqueItems: true
       description: >
         Nameplate input range(s). List every range the module accepts (e.g.
         100-127 VAC plus 200-240 VAC). Optional: omit if the datasheet does
