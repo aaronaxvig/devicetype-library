@@ -6,7 +6,7 @@ module_bay_types: [U.2]
 profile: Storage drive
 attribute_data:
   type: ssd
-  protocols: [nvme]
+  protocol: nvme
   size_gb: 3840
   interface_speed_gbps: 64
   endurance_dwpd: 1

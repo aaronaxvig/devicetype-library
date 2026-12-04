@@ -6,7 +6,7 @@ module_bay_types: [2.5-inch drive bay]
 profile: Storage drive
 attribute_data:
   type: hdd
-  protocols: [sas]
+  protocol: sas
   size_gb: 2400
   rpm: 10000
   interface_speed_gbps: 12

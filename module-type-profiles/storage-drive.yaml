@@ -6,7 +6,7 @@ schema:
   additionalProperties: false
   required:
     - type
-    - protocols
+    - protocol
     - size_gb
   properties:
     type:
@@ -16,21 +16,16 @@ schema:
         - hdd
         - ssd
         - hybrid
-    protocols:
-      type: array
-      title: Host protocols
-      description: >
-        Every host protocol the drive supports (e.g. sata plus sas for a
-        dual-protocol drive, or sata, sas and nvme for a tri-mode U.3 drive).
-      items:
-        type: string
-        enum:
-          - sata
-          - sas
-          - nvme
-          - pata
-          - scsi
-          - fc
+    protocol:
+      type: string
+      title: Host protocol
+      enum:
+        - sata
+        - sas
+        - nvme
+        - pata
+        - scsi
+        - fc
     size_gb:
       type: number
       title: Capacity (GB)
