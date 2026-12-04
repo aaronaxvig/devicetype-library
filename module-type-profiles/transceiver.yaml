@@ -1,10 +1,6 @@
 ---
 name: Transceiver
-description: >
-  Pluggable optical or copper transceiver modules. Library-curated schema
-  (Redfish-influenced); supersedes the NetBox example profile. Form factor
-  and PHY are intentionally absent: they are encoded by the module bay type
-  and the module interface types respectively.
+description: "Pluggable optical or copper transceivers. Form factor and PHY are absent: the module bay type and module interface types encode them."
 schema:
   type: object
   additionalProperties: false

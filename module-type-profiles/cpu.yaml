@@ -1,9 +1,6 @@
 ---
 name: CPU
-description: >
-  Field-replaceable processor modules. Library-curated schema (Redfish
-  Processor-influenced): architecture enum, unit-suffixed numbers. Socket/
-  slot type is intentionally absent: it is encoded by the module bay type.
+description: "Field-replaceable processor modules. Socket type is absent: the module bay type encodes it. Hybrid designs list per-flavor core detail in core_types."
 schema:
   type: object
   additionalProperties: false

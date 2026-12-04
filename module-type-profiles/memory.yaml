@@ -1,10 +1,6 @@
 ---
 name: Memory
-description: >
-  Field-replaceable memory modules. Library-curated schema (Redfish
-  Memory-influenced): unit-suffixed numbers. Memory type and form factor are
-  intentionally absent: they are encoded by the module bay type
-  (e.g. DDR4-RDIMM, DDR5-SODIMM).
+description: "Field-replaceable memory modules. Memory type and form factor are absent: the module bay type encodes them (e.g. DDR4-RDIMM)."
 schema:
   type: object
   additionalProperties: false
