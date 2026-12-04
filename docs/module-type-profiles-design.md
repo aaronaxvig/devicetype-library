@@ -93,7 +93,7 @@ devicetype-library/
 │   ├── expansion-card.yaml
 │   ├── fan.yaml
 │   ├── gpu.yaml
-│   ├── hard-disk.yaml
+│   ├── storage-drive.yaml
 │   ├── memory.yaml
 │   ├── power-supply.yaml
 │   ├── transceiver.yaml
@@ -243,7 +243,7 @@ Same lens applied elsewhere: **Fan**'s `airflow` is dropped (module types
 already have a top-level `airflow` field); **Power supply**'s `power_w` stays
 (PSU output capacity isn't modeled — `power-ports.maximum_draw` is *input*
 draw). In the NetBox test build, **Memory** bay types encode type + form
-factor together (e.g. `DDR4-RDIMM`), and **Hard disk** form factor rides the
+factor together (e.g. `DDR4-RDIMM`), and **Storage drive** form factor rides the
 drive bay type the same way — so both are dropped from those profiles. What
 survives in CPU/Memory/HDD schemas is only what no other object carries:
 capacities, speeds, ranks, protocols, endurance.
@@ -272,8 +272,7 @@ or eventually by the Device-Type-Library-Import tool.
 ### 4. Be inspired by NetBox's profile names
 
 Names are not a strict rule, but where NetBox's shipped profiles make sense
-the library reuses their names (`Transceiver`, `Power supply`, `Hard disk`,
-...) so replacement is straightforward. Library-authored profiles use the same
+the library reuses their names (`Transceiver`, `Power supply`, ...) so replacement is straightforward. Library-authored profiles use the same
 style (`Line card`, `Route processor`). Module types reference a profile by
 `name`.
 
@@ -293,7 +292,7 @@ style (`Line card`, `Route processor`). Module types reference a profile by
 - **Memory** — `memory_type` and `form_factor` dropped: the bay type
   encodes them (e.g. `DDR4-RDIMM`, `DDR5-SODIMM`); keep `speed_mts`,
   `size_gb`, `rank`, `ecc`.
-- **Hard disk** — split `medium` + `protocol`; `form_factor` dropped (encoded
+- **Storage drive** (was Hard disk) — split `medium` + `protocol`; `form_factor` dropped (encoded
   by the drive bay type, e.g. `2.5in`/`m.2`/`u.2` — pending confirmation
   against the NetBox test build), `size_gb`, `rpm` (hdd only),
   `transfer_rate_gbps`, `endurance_tbw` (ssd only).
@@ -336,15 +335,17 @@ Legend: **R** = required.
 | `ecc` (boolean) | `ecc` (boolean) | Unchanged. Means side-band ECC; on-die ECC is inherent to DDR5 and not recorded. |
 | none | `rank` (integer) | Matters for population rules and capacity. |
 
-### Hard disk
+### Storage drive (NetBox: Hard disk)
 
 | NetBox | Library | Note |
 |---|---|---|
-| `type` (enum HD/SSD/NVME, default SSD) | `medium` (enum hdd/ssd, **R**) + `protocol` (enum sata/sas/nvme) | NetBox mixes the storage medium with the interface. NVMe is a protocol, not a medium. `protocol` is required for SSDs. |
-| `size` (integer GB, **R**) | `size_gb` (number, **R**) | Number allows fractional capacities; unit in key. |
-| `speed` (integer, RPM) | `rpm` (integer) | Renamed for clarity, and only meaningful for HDDs. |
-| none | `transfer_rate_gbps`, `endurance_tbw` | The latter is SSD-only. |
-| none | no form factor | Implied by the drive bay type (`2.5in`, `m.2`, `u.2`). |
+| profile name `Hard disk` | `Storage drive` | Most drives in the library are SSDs, so "Hard disk" misleads. This is the one deliberate departure from principle 4: it means NetBox's `Hard disk` profile is not replaced and can coexist or be deleted by the user. |
+| `type` (enum HD/SSD/NVME, default SSD) | `medium` (enum hdd/ssd/hybrid, **R**) + `protocol` (enum sata/sas/nvme/pata/scsi/fc, **R**) | NetBox mixes the storage medium with the interface. NVMe is a protocol, not a medium. Protocol is required for every drive, because it is not implied by the bay (a 2.5-inch bay takes SATA, SAS or NVMe). |
+| `size` (integer GB, **R**) | `size_gb` (number, **R**) | Number allows fractional capacities; decimal GB as marketed. |
+| `speed` (integer, RPM) | `rpm` (integer) | Renamed for clarity. Schema rejects it on SSDs. |
+| none | `interface_speed_gbps` | Nominal host link rate (6 for SATA III, 12 for SAS-3), not sustained throughput. |
+| none | `endurance_tbw` | Schema rejects it on HDDs. |
+| none | no form factor | Implied by the drive bay type (`2.5-inch drive bay`, `M.2 2280 M-key`, `U.2`, `E1.S`). |
 
 ### Power supply
 
@@ -360,7 +361,7 @@ Legend: **R** = required.
 
 | NetBox | Library | Note |
 |---|---|---|
-| `rpm` (integer) | `rpm` (integer) | Same key as Hard disk. The title and description say it is the peak rated speed. |
+| `rpm` (integer) | `rpm` (integer) | Same key as Storage drive. The title and description say it is the peak rated speed. |
 | none | `airflow_cfm`, `hot_swappable` | The module type's own airflow direction field stays where NetBox puts it. This is volume, not direction. |
 
 ### GPU
@@ -458,7 +459,7 @@ Hybrid modules note their layout in `description` (e.g. "8P + 8E"), and
    Could go stricter (Redfish-style) with `medium: [fiber, copper]` + a
    separate construction field. Kept explicit for now because reach
    semantics differ (fixed assembly length).
-3. **Hard disk / Memory form factor**: confirmed dropped from both profiles —
+3. **Storage drive / Memory form factor**: confirmed dropped from both profiles —
    the module bay type encodes them (drive bay = `2.5in`/`m.2`/`u.2`; memory
    bay = `DDR4-RDIMM` etc.). Revisit against the home NetBox test build notes
    if the bay-type modeling differs.
@@ -470,22 +471,23 @@ Landed on `module-profile-reorg` as commit `b99b99798` (tests green:
 
 ### `module-type-profiles/` — 10 files created
 
-`cpu`, `expansion-card`, `fan`, `gpu`, `hard-disk`, `line-card`, `memory`,
-`power-supply`, `route-processor`, `transceiver`. First eight keep NetBox
-display names; `Line card` and `Route processor` are library-authored. All
+`cpu`, `expansion-card`, `fan`, `gpu`, `line-card`, `memory`,
+`power-supply`, `route-processor`, `storage-drive`, `transceiver`. Seven keep
+NetBox display names; `Line card`, `Route processor` and `Storage drive` are
+library-authored or renamed. All
 schemas set `additionalProperties: false` (enforces the clean break —
 old keys like `media`, `phy`, `form_factor`, `connector_type` on
 transceivers fail validation).
 
 Decisions baked into the schemas (beyond the design above):
 
-- **Fan**: `rpm` kept (peak rated; title and description say so). Briefly renamed `rpm_max`, then reverted to match Hard disk.
+- **Fan**: `rpm` kept (peak rated; title and description say so). Briefly renamed `rpm_max`, then reverted to match Storage drive.
 - **Power supply**: `input_voltage` → required `input_voltage_max_v` +
   optional `input_voltage_min_v` (only when nameplate states a range); AC
   units carry both, DC carry `_max` (nominal magnitude).
 - **CPU**: dropped `slot_type` (bay type encodes it) and `l3_cache_mb`;
   no per-core-flavor modeling (see "CPU core flavors" below).
-- **Memory / Hard disk**: dropped `memory_type`/`form_factor` and
+- **Memory / Storage drive**: dropped `memory_type`/`form_factor` and
   `form_factor` respectively (both encoded by bay type, per test build).
 - **GPU**: PCIe split into `pcie_generation` + `pcie_lanes`.
 

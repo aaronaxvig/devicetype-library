@@ -1,0 +1,67 @@
+---
+name: Storage drive
+description: "Field-replaceable storage drives (HDD, SSD, hybrid). Form factor is absent: the module bay type encodes it. Medium and host protocol are separate."
+schema:
+  type: object
+  additionalProperties: false
+  required:
+    - medium
+    - protocol
+    - size_gb
+  properties:
+    medium:
+      type: string
+      title: Storage medium
+      enum:
+        - hdd
+        - ssd
+        - hybrid
+    protocol:
+      type: string
+      title: Host protocol
+      enum:
+        - sata
+        - sas
+        - nvme
+        - pata
+        - scsi
+        - fc
+    size_gb:
+      type: number
+      title: Capacity (GB)
+      minimum: 0.001
+      description: Decimal gigabytes as marketed (1 TB = 1000 GB)
+    rpm:
+      type: integer
+      title: Spindle speed (RPM)
+      minimum: 1
+      description: Rotational speed; only for hdd and hybrid
+    interface_speed_gbps:
+      type: number
+      title: Interface speed (Gbps)
+      minimum: 0.001
+      description: >
+        Nominal host link rate (e.g. 6 for SATA III, 12 for SAS-3, 32 for
+        PCIe 4.0 x2), not sustained throughput.
+    endurance_tbw:
+      type: number
+      title: Endurance (TB written)
+      minimum: 0.001
+      description: Total bytes written rating; only for ssd
+  allOf:
+    - if:
+        properties:
+          medium:
+            const: ssd
+      then:
+        not:
+          required:
+            - rpm
+    - if:
+        properties:
+          medium:
+            const: hdd
+      then:
+        not:
+          required:
+            - endurance_tbw
