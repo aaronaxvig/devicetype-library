@@ -1,0 +1,11 @@
+---
+manufacturer: Samsung
+model: MZ7LH960HAJR-00005
+description: PM883 960GB enterprise SATA SSD, 2.5-inch
+module_bay_types: [2.5-inch drive bay]
+profile: Storage drive
+attribute_data:
+  medium: ssd
+  protocol: sata
+  size_gb: 960
+  interface_speed_gbps: 6

@@ -15,7 +15,7 @@ The main principles are:
 - Module type profiles are library-curated definitions under
   `module-type-profiles/`.
 - Module bay types are organized into profile-oriented directories such as
-  `cpu/`, `memory/`, `expansion-card/`, `hard-disk/`, and `transceiver/`.
+  `cpu/`, `memory/`, `expansion-card/`, `storage-drive/`, and `transceiver/`.
 - The directory structure is a soft organizational taxonomy. It does not
   impose a one-to-one relationship between a bay type and a module profile.
 - A bay type may be compatible with modules from multiple profiles. For
@@ -155,6 +155,25 @@ The Transceiver profile follows the same approach as Memory.
   only implies them nominally.
 - Known limitation: `wavelength_nm` is a single value, so BiDi and multi-lane
   optics record only one representative wavelength.
+
+## Storage drive profile and bay types
+
+The `Hard disk` profile is now `Storage drive` (`module-type-profiles/
+storage-drive.yaml`, bay types under `module-bay-types/storage-drive/`).
+
+- `medium` (hdd/ssd/hybrid), `protocol` (sata/sas/nvme/pata/scsi/fc) and
+  `size_gb` are required. Protocol is not implied by the bay: a 2.5-inch bay
+  accepts SATA, SAS or NVMe.
+- `rpm` is rejected on SSDs and `endurance_tbw` on HDDs.
+- `interface_speed_gbps` is the nominal host link rate, not throughput.
+- New bay types: 1.8-inch drive bay, U.2, U.3, E1.S, E1.L, E3.S, E3.L. M.2
+  and mSATA bays remain under `expansion-card/`.
+- Example modules: two Seagate Exos HDDs, a Samsung PM1733 NVMe SSD and a
+  Samsung PM883 SATA SSD. Part numbers and specs are from memory and need
+  checking against datasheets. Existing imported SSD modules were left
+  without `profile`.
+- Renaming leaves NetBox's shipped `Hard disk` profile untouched, so users
+  have both until they delete it.
 
 ## Unit suffixes in attribute keys
 
