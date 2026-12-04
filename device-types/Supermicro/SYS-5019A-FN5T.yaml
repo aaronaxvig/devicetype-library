@@ -34,41 +34,52 @@ interfaces:
   mgmt_only: false
 module-bays:
 - name: CPU1
+  position: CPU1
   module_bay_types:
   - BGA 1310
 - name: DIMMA1
+  position: DIMMA1
   module_bay_types:
   - DDR4 RDIMM 288-pin
   - DDR4 UDIMM 288-pin
 - name: DIMMA2
+  position: DIMMA2
   module_bay_types:
   - DDR4 RDIMM 288-pin
   - DDR4 UDIMM 288-pin
 - name: DIMMB1
+  position: DIMMB1
   module_bay_types:
   - DDR4 RDIMM 288-pin
   - DDR4 UDIMM 288-pin
 - name: DIMMB2
+  position: DIMMB2
   module_bay_types:
   - DDR4 RDIMM 288-pin
   - DDR4 UDIMM 288-pin
 - name: JMD1
+  position: '1'
   module_bay_types:
   - M.2 2280 B-key
   - M.2 3042 B-key
 - name: JMD2
+  position: '2'
   module_bay_types:
   - M.2 2242 M-key
   - M.2 2280 M-key
 - name: PCIe slot 6
+  position: '6'
   module_bay_types:
   - PCIe x8
 - name: PCIe slot 7
+  position: '7'
   module_bay_types:
   - PCIe x8
 - name: SATA bay 1
+  position: '1'
   module_bay_types:
   - 3.5-inch drive bay
 - name: SATA bay 2
+  position: '2'
   module_bay_types:
   - 2.5-inch drive bay
