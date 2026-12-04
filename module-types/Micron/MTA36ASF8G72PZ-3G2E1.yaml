@@ -1,0 +1,11 @@
+---
+manufacturer: Micron
+model: MTA36ASF8G72PZ-3G2E1
+description: 64GB DDR4-3200 ECC RDIMM, 2Rx4, 288-pin, 1.2V
+module_bay_types: [DDR4 RDIMM 288-pin]
+profile: Memory
+attribute_data:
+  size_gb: 64
+  speed_mhz: 3200
+  rank: 2
+  ecc: true

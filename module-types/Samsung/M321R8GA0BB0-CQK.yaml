@@ -1,0 +1,11 @@
+---
+manufacturer: Samsung
+model: M321R8GA0BB0-CQK
+description: 64GB DDR5-4800 ECC RDIMM, 2Rx4, 288-pin, 1.1V
+module_bay_types: [DDR5 RDIMM 288-pin]
+profile: Memory
+attribute_data:
+  size_gb: 64
+  speed_mhz: 4800
+  rank: 2
+  ecc: true
