@@ -3,7 +3,7 @@
 Status: **pilot implemented** on branch `module-profile-reorg` (based on
 `extreme-pr4578-pilot`). The directory reorg, profile files, and clean-break
 data migration are committed and `pytest tests/definitions_test.py` passes.
-See [Implementation notes](profiles-design/implementation.md) for what landed and what remains.
+See [Implementation notes](modules/implementation.md) for what landed and what remains.
 
 ## Background
 
@@ -43,7 +43,7 @@ This document sketches the devicetype-library stepping into that role:
 
 | Document | Covers |
 |---|---|
-| [Module bay types](profiles-design/bay-types.md) | Relationship model, compatibility and slug rules, directory layout, manufacturer convention, the Supermicro example |
-| [Profile schemas](profiles-design/profile-schemas.md) | Profile file format, design principles, NetBox form constraints, unit suffixes, profile adoption, the CPU core-flavor decision |
-| [Profile reference](profiles-design/profile-reference.md) | Per-profile notes and decisions, and the comparison with NetBox's in-box profiles |
-| [Implementation notes](profiles-design/implementation.md) | Tooling changes, open questions, pilot status, testing notes, open items |
+| [Module bay types](modules/bay-types.md) | Relationship model, compatibility and slug rules, directory layout, manufacturer convention, the Supermicro example |
+| [Profile schemas](modules/profile-schemas.md) | Profile file format, design principles, NetBox form constraints, unit suffixes, profile adoption, the CPU core-flavor decision |
+| [Profile reference](modules/profile-reference.md) | Per-profile notes and decisions, and the comparison with NetBox's in-box profiles |
+| [Implementation notes](modules/implementation.md) | Tooling changes, open questions, pilot status, testing notes, open items |
