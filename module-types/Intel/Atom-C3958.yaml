@@ -8,5 +8,5 @@ attribute_data:
   architecture: x86-64
   core_count: 16
   thread_count: 16
-  base_speed_mhz: 2000
+  clock_base_mhz: 2000
   tdp_w: 31

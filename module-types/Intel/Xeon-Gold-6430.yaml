@@ -8,6 +8,6 @@ attribute_data:
   architecture: x86-64
   core_count: 32
   thread_count: 64
-  base_speed_mhz: 2100
-  turbo_speed_mhz: 3400
+  clock_base_mhz: 2100
+  clock_turbo_mhz: 3400
   tdp_w: 270

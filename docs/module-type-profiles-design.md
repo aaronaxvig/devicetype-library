@@ -287,8 +287,8 @@ style (`Line card`, `Route processor`). Module types reference a profile by
 - **Fan** — keep `rpm` (→ `rpm_max`?), add `cfm`, `hot_swappable`. No
   `airflow` (redundant).
 - **CPU** — `architecture` enum (`x86-64`, `ARM-64`, ...) and `core_count`
-  are required; optional `thread_count`, `base_speed_mhz`,
-  `turbo_speed_mhz`, `tdp_w`. No `slot_type` (the bay type encodes it) and no
+  are required; optional `thread_count`, `clock_base_mhz`,
+  `clock_turbo_mhz`, `tdp_w`. No `slot_type` (the bay type encodes it) and no
   cache sizes.
 - **Memory** — `memory_type` and `form_factor` dropped: the bay type
   encodes them (e.g. `DDR4-RDIMM`, `DDR5-SODIMM`); keep `speed_mhz`,
@@ -335,7 +335,7 @@ per-flavor clocks) for hybrid CPUs. It was removed:
 Guideline: **profile properties should be scalars, enums, or arrays of enum
 values**, since those are the shapes NetBox's UI can edit and display.
 Hybrid modules note their layout in `description` (e.g. "8P + 8E"), and
-`base_speed_mhz` / `turbo_speed_mhz` are the highest figures.
+`clock_base_mhz` / `clock_turbo_mhz` are the highest figures.
 
 ## Open questions
 
