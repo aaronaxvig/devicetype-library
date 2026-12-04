@@ -6,8 +6,12 @@ rejected.
 
 The profiles live in `module-type-profiles/` as YAML files that import into NetBox directly. Profile names are unique in
 NetBox, so importing one with the same name as a shipped profile (such as `CPU` or `Fan`) fails with "already exists".
-Replace the shipped profile in that case. Renamed profiles such as `Accelerator` (NetBox: `GPU`) and `Storage drive`
-(NetBox: `Hard disk`) have distinct names and can coexist with the shipped profiles.
+To replace a shipped profile in place, add an `id:` field with the existing profile's NetBox ID to the YAML before
+importing. NetBox then updates that profile instead of creating a new one. This also works for the renamed profiles:
+import `Accelerator` with the `id` of the shipped `GPU` profile and it is renamed in place, keeping any modules that
+already use it. `Storage drive` (NetBox: `Hard disk`) works the same way. Profile IDs differ between NetBox instances, so
+the library files do not carry an `id`; add it only at import time. The importer tool should do this automatically,
+matching the shipped names to the renamed ones (later implementation).
 
 Conventions across all profiles:
 
