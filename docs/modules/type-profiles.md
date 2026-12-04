@@ -76,6 +76,8 @@ Add-in network and fabric adapters (NIC, HBA, HCA, DPU). Ports and speeds come f
 
 | Attribute | Type | Required | Notes |
 |---|---|---|---|
+| `kind` | choice |  | Adapter kind: `nic`, `hba`, `hca`, `dpu` |
+| `offloads` | list of choices |  | Hardware offloads: `rdma`, `roce`, `sr-iov`, `tcp-offload`, `iscsi-offload`, `fcoe`, `ipsec`, `tls`, `ptp` |
 | `pcie_generation` | integer |  | PCIe generation |
 | `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
 | `power_w` | number |  | Typical power (W) |

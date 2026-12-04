@@ -25,8 +25,8 @@ Per-profile notes and the comparison with NetBox's in-box profiles. Part of the 
 - **Accelerator** — renamed and widened from GPU. PCIe interface is split
   into `pcie_generation` + `pcie_lanes`; optional properties cover memory,
   dense compute, interconnect, cooling and slot width.
-- **Network adapter** — add-in NIC, HBA, HCA and DPU profile. Ports and
-  speeds remain in interfaces.
+- **Network adapter** — add-in NIC, HBA, HCA and DPU profile. `kind`
+  distinguishes adapter classes; ports and speeds remain in interfaces.
   `Expansion card` remains available for other cards. See
   [Accelerators and network adapters](accelerators-and-adapters.md).
 
@@ -198,6 +198,8 @@ each module definition.
 
 | NetBox | Library | Note |
 |---|---|---|
+| none | `kind` (enum: nic/hba/hca/dpu) | Adapter class is not reliably derivable from interface types. |
+| none | `offloads` (enum array) | Optional; record only when verified from product documentation. |
 | none | `pcie_generation`, `pcie_lanes`, `power_w` | Optional PCIe and typical-power details. Port counts and speeds remain on interfaces. |
 
 ### Transceiver

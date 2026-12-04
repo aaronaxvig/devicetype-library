@@ -125,6 +125,16 @@ schema:
   type: object
   additionalProperties: false
   properties:
+    kind:
+      type: string
+      title: Adapter kind
+      enum: [nic, hba, hca, dpu]
+    offloads:
+      type: array
+      title: Hardware offloads
+      items:
+        type: string
+        enum: [rdma, roce, sr-iov, tcp-offload, iscsi-offload, fcoe, ipsec, tls, ptp]
     pcie_generation:
       type: integer
       title: PCIe generation
@@ -141,10 +151,13 @@ schema:
 
 Notes on the choices:
 
-- **`device_class` is dropped.** Wherever it is set today it is derivable from the interfaces.
+- **`device_class` is dropped.** Wherever it is set today it is derivable from the interfaces. `kind` replaces it
+  because NIC versus HBA versus DPU is not something interface types show.
 - **No port count or speed fields.** Those come from `interfaces`. The earlier `bandwidth_gbps` was never used.
-- **No `kind` or `offloads` fields.** An adapter's class follows from its interfaces, and offload
-  lists are easy to mis-enter without a datasheet, so neither adds enough value to carry.
+- **`converged` is not in `kind`.** A prototype used it for a card with both InfiniBand and Ethernet ports, but that
+  was contrived. Add it back only for a real product.
+- **`offloads` is the part most likely to be incomplete or wrong** when entered from memory. See
+  [Open decisions](#open-decisions).
 
 ## Migration plan
 
@@ -154,9 +167,9 @@ An earlier summary said all 35 would become network adapters; that was too broad
 
 | Modules | From | To | Data changes |
 |---|---|---|---|
-| 25 Lenovo (Ethernet) | `Expansion card`, no attributes | `Network adapter` | migrated |
-| 5 Lenovo (Fibre Channel, 32GFC) | `Expansion card`, no attributes | `Network adapter` | migrated |
-| 2 Broadcom (BCM57810S) | `Expansion card` with `device_class: network`, `pcie_generation`, `pcie_lanes` | `Network adapter` | migrated; dropped `device_class`, kept PCIe fields |
+| 25 Lenovo (Ethernet) | `Expansion card`, no attributes | `Network adapter`, `kind: nic` | migrated |
+| 5 Lenovo (Fibre Channel, 32GFC) | `Expansion card`, no attributes | `Network adapter`, `kind: hba` | migrated |
+| 2 Broadcom (BCM57810S) | `Expansion card` with `device_class: network`, `pcie_generation`, `pcie_lanes` | `Network adapter`, `kind: nic` | migrated; dropped `device_class`, kept PCIe fields |
 | 3 RuggedCom (RMM2464, RMM2472, RMM2473) | `Expansion card`, `device_class: network` | `Line card` | migrated; dropped `attribute_data` |
 | 2 Nvidia Quadro (P400, P2000) | `GPU` | `Accelerator` | migrated; retained data |
 
@@ -194,15 +207,19 @@ Decisions:
 1. **Keep a minimal `Expansion card` or retire it.** After migration nothing uses it, and its fields (PCIe fields and
    power) duplicate `Network adapter`. Decision: keep both as they are. `Network adapter` stays a separate profile
    because the profile is the one first-class classifier NetBox lets you filter module types by, so it is how users
-   find network cards. Filtering on an attribute such as the removed `kind` is much weaker. `Expansion card` remains
-   as a cheap generic fallback for other cards (capture cards, RAID controllers). If finer filtering is needed later,
-   such as HBAs versus NICs, add a separate profile rather than reintroducing `kind`.
-2. **Power field naming.** `Network adapter` uses `power_w` ("typical power"), `Accelerator` uses `tdp_w`, and `Power supply`
+   find network cards. Filtering on an attribute is much weaker. `Expansion card` remains
+   as a cheap generic fallback for other cards (capture cards, RAID controllers). Within it, `kind` separates NICs, HBAs, HCAs and
+   DPUs, which matters in datacenters.
+2. **Is `kind` the right axis, and are those four values right?** It was removed briefly, then restored because the
+   distinction is useful in datacenters. The alternative is separate profiles for HBAs and DPUs.
+3. **Is `offloads` complete?** It is the field most likely to be wrong when entered without a datasheet, so record it
+   only when verified.
+4. **Power field naming.** `Network adapter` uses `power_w` ("typical power"), `Accelerator` uses `tdp_w`, and `Power supply`
    uses `power_w` for *output* power, so the same key means opposite things across profiles. Consider `tdp_w` for both
    consumers.
-3. **Whether to track compute figures at all.** They were kept for now. They go stale and are easy to mis-enter, whereas
+5. **Whether to track compute figures at all.** They were kept for now. They go stale and are easy to mis-enter, whereas
    memory size, type, bandwidth and TDP are stable.
-4. **Name collision with NetBox.** Renaming `GPU` leaves NetBox's shipped `GPU` profile untouched. Users will have both
+6. **Name collision with NetBox.** Renaming `GPU` leaves NetBox's shipped `GPU` profile untouched. Users will have both
    until they delete one.
 
 ## Implementation checklist
