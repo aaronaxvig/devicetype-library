@@ -9,7 +9,6 @@ attribute_data:
   power_w: 3000
   hot_swappable: true
   input_current: DC
-  input_voltage_max_v: 240
 power-ports:
   - name: '{module}'
     type: dc-terminal

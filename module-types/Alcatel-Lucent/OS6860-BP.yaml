@@ -9,7 +9,6 @@ profile: Power supply
 attribute_data:
   input_current: AC
   power_w: 150
-  input_voltage_max_v: 230
   hot_swappable: true
 power-ports:
   - name: PSU{module}

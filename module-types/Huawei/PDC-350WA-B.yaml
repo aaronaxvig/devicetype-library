@@ -11,5 +11,4 @@ attribute_data:
   power_w: 350
   hot_swappable: true
   input_current: DC
-  input_voltage_max_v: 48
 comments: See [Hardware Description](https://support.huawei.com/enterprise/en/doc/EDOC1000019246/34cd147a/350-w-dc-power-module-pdc-350wa).

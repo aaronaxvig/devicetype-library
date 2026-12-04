@@ -182,8 +182,16 @@ storage-drive.yaml`, bay types under `module-bay-types/storage-drive/`).
 Quantities carry their unit in the key (`_w`, `_v`, `_gb`, `_mhz`, `_mts`,
 `_gbps`, `_m`, `_nm`). Counts and dimensionless values (`rank`, `core_count`,
 `pcie_lanes`) have none. Power supply keys were brought in line:
-`wattage` is now `power_w`, and `input_voltage_min`/`_max` are now
-`input_voltage_min_v`/`input_voltage_max_v`.
+`wattage` is now `power_w`.
+
+## Power supply input voltage
+
+`input_voltage_range` is an optional array of enum values (e.g. `100-240 VAC`,
+`-48 VDC`). It replaced `input_voltage_min_v`/`input_voltage_max_v`, whose
+meaning differed between AC and DC and which was rarely filled in. Dual-input
+modules list several values. The range was migrated only where a module's own
+description or comments state it (34 modules); it was deleted from the other 20
+rather than guessed. A new range means adding an enum value to the profile.
 
 ## Testing notes
 

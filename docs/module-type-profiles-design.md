@@ -279,7 +279,7 @@ style (`Line card`, `Route processor`). Module types reference a profile by
 ## Per-profile revision notes (from the redundancy + Redfish pass)
 
 - **Transceiver** — see schema above.
-- **Power supply** — `input_voltage` (int) → `input_voltage_min_v`/`_max_v`
+- **Power supply** — `input_voltage` (int) → `input_voltage_range` (enum array)
   (nameplate ranges like 100–240 VAC are the norm); keep `input_current`
   enum, `power_w`, `hot_swappable`; optional `efficiency_rating` enum
   (80 PLUS levels).
@@ -352,7 +352,7 @@ Legend: **R** = required.
 | NetBox | Library | Note |
 |---|---|---|
 | `input_current` (enum AC/DC, default AC, **R**) | `input_current` (enum AC/DC, **R**) | No default: a silent AC default hides missing data. |
-| `input_voltage` (integer, default 120, **R**) | `input_voltage_min_v`, `input_voltage_max_v` (numbers; max **R**) | Nameplates give ranges (100-240 VAC). A single integer cannot express them, and the 120 default is wrong for most of the world. |
+| `input_voltage` (integer, default 120, **R**) | `input_voltage_range` (array of enum values, optional) | Nameplates give ranges (100-240 VAC), often several for dual-voltage or AC/HVDC units. A single integer cannot express them, and the 120 default is wrong for most of the world. An enum keeps values consistent and filterable. Omitted when the datasheet does not state the range. |
 | `wattage` (integer) | `power_w` (integer, **R**) | Renamed to `power_w` for the unit suffix. Required: a PSU without a rating is not useful. |
 | `hot_swappable` (boolean, default false) | `hot_swappable` (boolean, **R**) | Required instead of defaulted. |
 | none | `efficiency_rating` (enum, 80 PLUS levels) | Optional. |
@@ -482,9 +482,10 @@ transceivers fail validation).
 Decisions baked into the schemas (beyond the design above):
 
 - **Fan**: `rpm` kept (peak rated; title and description say so). Briefly renamed `rpm_max`, then reverted to match Storage drive.
-- **Power supply**: `input_voltage` → required `input_voltage_max_v` +
-  optional `input_voltage_min_v` (only when nameplate states a range); AC
-  units carry both, DC carry `_max` (nominal magnitude).
+- **Power supply**: `input_voltage` → optional `input_voltage_range` (enum
+  array). An earlier revision used `input_voltage_max_v` plus an optional
+  `input_voltage_min_v`; it was dropped because the value meant different
+  things for AC and DC and was rarely filled in.
 - **CPU**: dropped `slot_type` (bay type encodes it) and `l3_cache_mb`;
   no per-core-flavor modeling (see "CPU core flavors" below).
 - **Memory / Storage drive**: dropped `memory_type`/`form_factor` and
@@ -532,9 +533,9 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 
 ### Data migration (clean break)
 
-- **52 PSU** files: `input_voltage` → `input_voltage_max_v`; Extreme AC units
-  gained `input_voltage_min: 100`; stale `input_voltage` comment sentences
-  removed.
+- **52 PSU** files: `input_voltage` → `input_voltage_range` where the module
+  itself states it (34 files); removed from the other 20; stale `input_voltage`
+  comment sentences removed.
 - **3 Fan** files: `rpm` unchanged.
 - **5 Cisco transceivers**: `media/phy/data_rate/form_factor` →
   `medium/fiber_mode/reach_m/wavelength_nm/connector_type` (NetBox port-type
