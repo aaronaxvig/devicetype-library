@@ -111,6 +111,10 @@ while retaining manufacturer-qualified slugs for uniqueness.
   `TypeError`. Schema-level keywords (`required`, `allOf`,
   `additionalProperties`) are fine. An array of enum values renders as a
   multi-select.
+- **Never require a boolean.** The form renders a required boolean as a
+  checkbox that must be ticked, so `false` cannot be saved. An unticked box on
+  an optional boolean is stored as `false`, so "unknown" and "no" are not
+  distinguishable in the UI.
 - **Property types:** use scalars, enums, or arrays of enum values. Arrays of
   objects cannot be edited in the UI. Use `integer` rather than `number` for
   whole-number quantities (clocks, power).

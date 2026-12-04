@@ -51,4 +51,3 @@ schema:
         - 80plus-titanium
   required:
     - power_w
-    - hot_swappable
