@@ -287,7 +287,7 @@ style (`Line card`, `Route processor`). Module types reference a profile by
 - **Fan** — keep `rpm` (→ `rpm_max`?), add `cfm`, `hot_swappable`. No
   `airflow` (redundant).
 - **CPU** — `architecture` enum (`x86-64`, `ARM-64`, ...) and `core_count`
-  are required; optional `core_types`, `thread_count`, `base_speed_mhz`,
+  are required; optional `thread_count`, `base_speed_mhz`,
   `turbo_speed_mhz`, `tdp_w`. No `slot_type` (the bay type encodes it) and no
   cache sizes.
 - **Memory** — `memory_type` and `form_factor` dropped: the bay type
@@ -315,6 +315,27 @@ style (`Line card`, `Route processor`). Module types reference a profile by
 | `tests/definitions_test.py` | glob `module-bay-types/**/*.y*ml` (profile root files + one subdir level); bay-type reference resolution changed from "manufacturer or Generic" to "manufacturer or blank"; `attribute_data` validated against the profile file's JSON Schema (`jsonschema` already in requirements) |
 | `scripts/` | one-time move script (reorg + strip `manufacturer: Generic`, reslug); `fix-slugs.py` / `align-filenames-models.py` updated for the extra directory depth and optional manufacturer (no profile export script: NetBox imports the YAML directly) |
 | `README.md` / `CONTRIBUTING.md` | document profiles as first-class library objects |
+
+## Decision: CPU core flavors are not modeled
+
+An earlier draft had an optional `core_types` array (`{flavor, count}` plus
+per-flavor clocks) for hybrid CPUs. It was removed:
+
+- NetBox builds the `attribute_data` edit form from top-level schema
+  properties. An array of objects renders as a comma-split text box that
+  cannot hold objects, so the UI cannot edit it, and the module type page
+  shows raw dicts.
+- Filtering on values inside an array of objects is expected to be weak.
+- Server CPUs are almost all one core type per SKU. Hybrid designs (Intel
+  P/E cores, Meteor Lake's three flavors) are mainly desktop, mobile and
+  edge parts, and capacity planning uses total cores and threads.
+- Flattening to `performance_core_count`-style fields would be blank on
+  nearly every server CPU and grow with each new flavor.
+
+Guideline: **profile properties should be scalars, enums, or arrays of enum
+values**, since those are the shapes NetBox's UI can edit and display.
+Hybrid modules note their layout in `description` (e.g. "8P + 8E"), and
+`base_speed_mhz` / `turbo_speed_mhz` are the highest figures.
 
 ## Open questions
 
@@ -352,7 +373,7 @@ Decisions baked into the schemas (beyond the design above):
   optional `input_voltage_min` (only when nameplate states a range); AC
   units carry both, DC carry `_max` (nominal magnitude).
 - **CPU**: dropped `slot_type` (bay type encodes it) and `l3_cache_mb`;
-  added optional `core_types` array (`{flavor, count}`) for hybrid designs.
+  no per-core-flavor modeling (see "CPU core flavors" below).
 - **Memory / Hard disk**: dropped `memory_type`/`form_factor` and
   `form_factor` respectively (both encoded by bay type, per test build).
 - **GPU**: PCIe split into `pcie_generation` + `pcie_lanes`.

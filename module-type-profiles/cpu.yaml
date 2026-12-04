@@ -1,6 +1,6 @@
 ---
 name: CPU
-description: "Field-replaceable processor modules. Socket type is absent: the module bay type encodes it. Hybrid designs list per-flavor core detail in core_types."
+description: "Field-replaceable processor modules. Socket type is absent: the module bay type encodes it. Totals only; core flavors are not modeled."
 schema:
   type: object
   additionalProperties: false
@@ -21,40 +21,6 @@ schema:
       type: integer
       title: Total cores
       minimum: 1
-    core_types:
-      type: array
-      title: Core topology
-      description: >
-        Optional breakdown for heterogeneous designs (e.g. Intel
-        performance/efficient cores). Counts should sum to core_count.
-        Per-flavor clocks are optional; the top-level clocks remain the
-        headline (highest) figures.
-      items:
-        type: object
-        properties:
-          flavor:
-            type: string
-            title: Core flavor
-            enum:
-              - performance
-              - efficient
-              - other
-          count:
-            type: integer
-            title: Core count
-            minimum: 1
-          base_speed_mhz:
-            type: number
-            title: Base clock for this core flavor (MHz)
-            minimum: 0
-          turbo_speed_mhz:
-            type: number
-            title: Maximum turbo clock for this core flavor (MHz)
-            minimum: 0
-        required:
-          - flavor
-          - count
-        additionalProperties: false
     thread_count:
       type: integer
       title: Threads
