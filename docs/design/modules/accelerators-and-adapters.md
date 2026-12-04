@@ -143,9 +143,9 @@ schema:
       type: integer
       title: PCIe lane width
       enum: [1, 2, 4, 8, 16, 32]
-    power_w:
+    tdp_w:
       type: number
-      title: Typical power (W)
+      title: TDP (W)
       minimum: 0
 ```
 
@@ -202,6 +202,12 @@ Decisions:
   `oam`), and filenames equal the slug.
 - **Be specific.** Each SXM generation is its own bay type, because the sockets are not interchangeable.
 
+## Decisions
+
+- **Power naming:** consumers (`Accelerator`, `Network adapter`) use `tdp_w`. `Power supply` keeps `power_w` for
+  output power, so the same key never means opposite things.
+- **Compute figures:** `fp16_tflops` and `int8_tops` stay on `Accelerator`, entered dense and only from datasheets.
+
 ## Open decisions
 
 1. **Keep a minimal `Expansion card` or retire it.** After migration nothing uses it, and its fields (PCIe fields and
@@ -214,13 +220,9 @@ Decisions:
    distinction is useful in datacenters. The alternative is separate profiles for HBAs and DPUs.
 3. **Is `offloads` complete?** It is the field most likely to be wrong when entered without a datasheet, so record it
    only when verified.
-4. **Power field naming.** `Network adapter` uses `power_w` ("typical power"), `Accelerator` uses `tdp_w`, and `Power supply`
-   uses `power_w` for *output* power, so the same key means opposite things across profiles. Consider `tdp_w` for both
-   consumers.
-5. **Whether to track compute figures at all.** They were kept for now. They go stale and are easy to mis-enter, whereas
-   memory size, type, bandwidth and TDP are stable.
-6. **Name collision with NetBox.** Renaming `GPU` leaves NetBox's shipped `GPU` profile untouched. Users will have both
-   until they delete one.
+4. **Name collision with NetBox.** Renaming `GPU` leaves NetBox's shipped `GPU` profile untouched, so users who add
+   profiles by hand will have both. They should import the library profiles over the top of it rather than keep
+   both. The importer tool should do that automatically (later implementation).
 
 ## Implementation checklist
 
