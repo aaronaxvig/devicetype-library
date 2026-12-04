@@ -6,7 +6,7 @@ module_bay_types: [3.5-inch drive bay]
 profile: Storage drive
 attribute_data:
   type: hdd
-  protocols: [sata]
+  protocol: sata
   size_gb: 18000
   rpm: 7200
   interface_speed_gbps: 6
