@@ -305,6 +305,117 @@ style (`Line card`, `Route processor`). Module types reference a profile by
   dedicated `Network interface` profile (this is what netbox#19571 actually
   wanted).
 
+## Comparison with NetBox's in-box profiles
+
+NetBox ships eight profiles (`netbox/dcim/migrations/initial_data/
+module_type_profiles/`). The library replaces all eight and adds two
+(`Line card`, `Route processor`). Because the library applies a clean break
+(see principle 3), no key is shared as-is except where noted. "Implied" below
+means the module bay type or the module's interface types already carry the
+information (see principle 1).
+
+Legend: **R** = required.
+
+### CPU
+
+| NetBox | Library | Note |
+|---|---|---|
+| `architecture` (free string) | `architecture` (enum, **R**) | Enum prevents `x86_64` / `x86-64` / `amd64` variants. |
+| `cores` (integer) | `core_count` (integer, **R**) | Renamed; required because a CPU module without a core count is not useful. |
+| `speed` (number, GHz) | `clock_base_mhz`, `clock_turbo_mhz` (integers) | The unit lives in the key. Integer MHz is exact and avoids floats. Base and turbo are distinct values. |
+| none | `thread_count`, `tdp_w` | Hyperthreading and TDP are what capacity planning actually asks for. |
+| none | no socket property | Implied by the bay type (`LGA 1200`, `SP5`, ...). |
+
+### Memory
+
+| NetBox | Library | Note |
+|---|---|---|
+| `class` (enum DDR3/4/5, **R**) | none | Implied by the bay type, which also covers older generations and form factors the enum could never list. |
+| `size` (integer GB, **R**) | `size_gb` (number, **R**) | Number so sub-1 GB modules can be entered (`0.512`). |
+| `data_rate` (integer, MT/s) | `speed_mhz` (integer) | Key states the unit. Note the library keeps the MHz wording used on module labels, even though DDR is rated in MT/s. |
+| `ecc` (boolean) | `ecc` (boolean) | Unchanged. Means side-band ECC; on-die ECC is inherent to DDR5 and not recorded. |
+| none | `rank` (integer) | Matters for population rules and capacity. |
+
+### Hard disk
+
+| NetBox | Library | Note |
+|---|---|---|
+| `type` (enum HD/SSD/NVME, default SSD) | `medium` (enum hdd/ssd, **R**) + `protocol` (enum sata/sas/nvme) | NetBox mixes the storage medium with the interface. NVMe is a protocol, not a medium. `protocol` is required for SSDs. |
+| `size` (integer GB, **R**) | `size_gb` (number, **R**) | Number allows fractional capacities; unit in key. |
+| `speed` (integer, RPM) | `rpm` (integer) | Renamed for clarity, and only meaningful for HDDs. |
+| none | `transfer_rate_gbps`, `endurance_tbw` | The latter is SSD-only. |
+| none | no form factor | Implied by the drive bay type (`2.5in`, `m.2`, `u.2`). |
+
+### Power supply
+
+| NetBox | Library | Note |
+|---|---|---|
+| `input_current` (enum AC/DC, default AC, **R**) | `input_current` (enum AC/DC, **R**) | No default: a silent AC default hides missing data. |
+| `input_voltage` (integer, default 120, **R**) | `input_voltage_min`, `input_voltage_max` (numbers; max **R**) | Nameplates give ranges (100-240 VAC). A single integer cannot express them, and the 120 default is wrong for most of the world. |
+| `wattage` (integer) | `wattage` (integer, **R**) | Required: a PSU without a rating is not useful. |
+| `hot_swappable` (boolean, default false) | `hot_swappable` (boolean, **R**) | Required instead of defaulted. |
+| none | `efficiency_rating` (enum, 80 PLUS levels) | Optional. |
+
+### Fan
+
+| NetBox | Library | Note |
+|---|---|---|
+| `rpm` (integer) | `rpm_max` (integer) | Name states that it is a rated maximum, not an operating value. |
+| none | `airflow_cfm`, `hot_swappable` | The module type's own airflow direction field stays where NetBox puts it. This is volume, not direction. |
+
+### GPU
+
+| NetBox | Library | Note |
+|---|---|---|
+| `interface` (enum of four PCIe strings) | `pcie_generation` (integer) + `pcie_lanes` (enum 1-32) | A fixed list of strings cannot cover PCIe 3.0 x16 or 5.0 x8. Two independent fields can. |
+| `gpu` (free string) | none | Redundant with the module's model and part number. |
+| `memory` (integer GB, **R**) | `memory_size_gb` (number, **R**) | Unit in key. |
+| none | `memory_type`, `tdp_w` | HBM3 vs GDDR6 matters more than size alone. |
+
+### Expansion card
+
+| NetBox | Library | Note |
+|---|---|---|
+| `connector_type` (free string, e.g. "PCIe x4") | `pcie_generation`, `pcie_lanes` | Split into filterable numbers. The physical slot is also carried by the bay type. |
+| `bandwidth` (integer, unit unspecified) | `bandwidth_gbps` (number) | Unit stated in key. |
+| none | `device_class` (enum) | Distinguishes NIC, HBA, FPGA, accelerator, etc. This profile remains the weakest. A separate Network interface profile is an open item. |
+
+### Transceiver
+
+| NetBox | Library | Note |
+|---|---|---|
+| `form_factor` (free string) | none | Implied by the bay type. |
+| `phy` (free string) | none | Implied by the module's interface type. |
+| `media` (free string) | `medium` (enum fiber/copper/dac/aoc) + `fiber_mode` (enum) | Enums replace free text. Both optional: usually implied by the interface type. Needed for DAC/AOC, whose interface types are generic. |
+| `data_rate` (string, e.g. "10G") | `data_rate_gbps` (number) | Numeric with a unit. Optional: usually implied by the interface type. |
+| `reach` (number, m) | `reach_m` (number) | Renamed to state the unit. Kept because the interface type implies only a nominal reach. |
+| `connector_type` (free string, e.g. "LC/UPC") | `connector_type` (string, NetBox port-type slug) | Machine-readable and checkable against NetBox's port-type list. |
+| none | `wavelength_nm`, `bidi`, `dmi` | Only the module carries these. |
+| no required fields | no required fields | Same in both. The library dropped its former `medium` requirement because the interface type usually implies it. |
+
+### Library-only profiles
+
+| Profile | Fields | Note |
+|---|---|---|
+| Line card | `switching_capacity_gbps`, `packet_lossless`, `mac_table_size`, `buffer_mb` | NetBox has no profile for chassis line cards. |
+| Route processor | `role`, `memory_gb`, `storage_gb`, `management_ports` | NetBox has no profile for control-plane modules. |
+
+### Cross-cutting differences
+
+- **Units in keys.** NetBox leaves units to the `description` text; the
+  library puts them in the key (`_mhz`, `_gb`, `_w`, `_gbps`, `_m`, `_nm`).
+- **Enums over free text** wherever the value set is small and closed.
+- **No redundancy.** A property is dropped if the bay type, interface type,
+  model or part number already carries it.
+- **No defaults.** NetBox sets defaults (`SSD`, `AC`, `120`, `DDR5`); the
+  library leaves data absent rather than guessed.
+- **`additionalProperties: false`** on every library profile, so a typo
+  in `attribute_data` fails validation. NetBox's shipped schemas do not
+  restrict extra keys.
+- **Replacement, not coexistence.** Profile names are unique in NetBox, so
+  importing a library profile with the same name as a shipped one fails with
+  "already exists". The shipped profile must be replaced.
+
 ## Tooling changes (implementation phase)
 
 | Area | Change |
