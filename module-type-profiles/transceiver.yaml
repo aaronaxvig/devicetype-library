@@ -1,8 +1,5 @@
 ---
 name: Transceiver
-slug: transceiver
-version: 1
-netbox_compatible: false
 description: >
   Pluggable optical or copper transceiver modules. Library-curated schema
   (Redfish-influenced); supersedes the NetBox example profile. Form factor

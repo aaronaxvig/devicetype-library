@@ -1,8 +1,5 @@
 ---
 name: CPU
-slug: cpu
-version: 1
-netbox_compatible: false
 description: >
   Field-replaceable processor modules. Library-curated schema (Redfish
   Processor-influenced): architecture enum, unit-suffixed numbers. Socket/
