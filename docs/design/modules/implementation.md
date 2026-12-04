@@ -110,7 +110,7 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 - **4 Extreme transceivers**: added `attribute_data` (previously profile-only).
 - **2 Nvidia Quadros**: `GPU` → `Accelerator`, retaining their existing data.
 - **30 Lenovo adapters** + **2 Broadcom NICs**: `Expansion card` →
-  `Network adapter`; added `kind`, retained Broadcom PCIe fields.
+  `Network adapter`; retained Broadcom PCIe fields.
 - **3 RuggedCom line modules**: `Expansion card` → `Line card`; dropped
   `attribute_data`, since `Line card` has no required fields.
 - **1 orphan** (`Juniper/EX4500-PWR1-AC-FB.yml`): added the missing
