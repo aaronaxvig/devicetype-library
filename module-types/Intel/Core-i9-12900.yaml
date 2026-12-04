@@ -7,15 +7,6 @@ profile: CPU
 attribute_data:
   architecture: x86-64
   core_count: 16
-  core_types:
-    - flavor: performance
-      count: 8
-      base_speed_mhz: 2400
-      turbo_speed_mhz: 5100
-    - flavor: efficient
-      count: 8
-      base_speed_mhz: 1800
-      turbo_speed_mhz: 3800
   thread_count: 24
   base_speed_mhz: 2400
   turbo_speed_mhz: 5100
