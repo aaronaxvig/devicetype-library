@@ -114,7 +114,7 @@ while retaining manufacturer-qualified slugs for uniqueness.
 
 The Memory profile (`module-type-profiles/memory.yaml`) is considered done.
 
-- Fields: `size_gb` (required), `speed_mhz`, `rank`, `ecc`.
+- Fields: `size_gb` (required), `speed_mts`, `rank`, `ecc`.
 - `size_gb` is a `number` in GB, so sub-1 GB modules of older generations can
   be entered as decimals (e.g. `0.512`) instead of awkward MB counts.
 - `ecc` is a plain boolean. On-die ECC (inherent to DDR5) is not modeled, and
@@ -167,7 +167,7 @@ The Transceiver profile follows the same approach as Memory.
 - Review other profiles for `number` fields that should be `integer`
   (`gpu.yaml` `tdp_w`, `transceiver.yaml` `wavelength_nm` and `reach_m`, and
   the `memory_gb`/`storage_gb` fields). Keep `number` for genuinely
-  fractional fields. `memory.yaml` is done: `speed_mhz` is an integer and
+  fractional fields. `memory.yaml` is done: `speed_mts` is an integer and
   `size_gb` stays `number` on purpose (see Memory profile below).
 - Decide when `attribute_data` becomes required for modules that set
   `profile`.

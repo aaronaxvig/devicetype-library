@@ -250,7 +250,7 @@ capacities, speeds, ranks, protocols, endurance.
 
 ### 2. Redfish-influenced conventions (DMTF)
 
-- **Units in key names**: `data_rate_gbps`, `speed_mhz`, `wavelength_nm`,
+- **Units in key names**: `data_rate_gbps`, `speed_mts`, `wavelength_nm`,
   `size_gb`, `wattage` — numbers stay bare numbers; no parsing `"400G"`.
 - **Enums over free text**: NetBox's examples are all free-text strings, which
   kills grouping. Use existing vocabularies first: NetBox port-type slugs,
@@ -291,7 +291,7 @@ style (`Line card`, `Route processor`). Module types reference a profile by
   `clock_turbo_mhz`, `tdp_w`. No `slot_type` (the bay type encodes it) and no
   cache sizes.
 - **Memory** — `memory_type` and `form_factor` dropped: the bay type
-  encodes them (e.g. `DDR4-RDIMM`, `DDR5-SODIMM`); keep `speed_mhz`,
+  encodes them (e.g. `DDR4-RDIMM`, `DDR5-SODIMM`); keep `speed_mts`,
   `size_gb`, `rank`, `ecc`.
 - **Hard disk** — split `medium` + `protocol`; `form_factor` dropped (encoded
   by the drive bay type, e.g. `2.5in`/`m.2`/`u.2` — pending confirmation
@@ -332,7 +332,7 @@ Legend: **R** = required.
 |---|---|---|
 | `class` (enum DDR3/4/5, **R**) | none | Implied by the bay type, which also covers older generations and form factors the enum could never list. |
 | `size` (integer GB, **R**) | `size_gb` (number, **R**) | Number so sub-1 GB modules can be entered (`0.512`). |
-| `data_rate` (integer, MT/s) | `speed_mhz` (integer) | Key states the unit. Note the library keeps the MHz wording used on module labels, even though DDR is rated in MT/s. |
+| `data_rate` (integer, MT/s) | `speed_mts` (integer) | Same unit (DDR is rated in MT/s, not MHz); renamed so the key states it. |
 | `ecc` (boolean) | `ecc` (boolean) | Unchanged. Means side-band ECC; on-die ECC is inherent to DDR5 and not recorded. |
 | none | `rank` (integer) | Matters for population rules and capacity. |
 

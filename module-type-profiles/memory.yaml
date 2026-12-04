@@ -11,9 +11,9 @@ schema:
       type: number
       title: Capacity (GB)
       minimum: 0.001
-    speed_mhz:
+    speed_mts:
       type: integer
-      title: Rated speed (MHz)
+      title: Data rate (MT/s)
       minimum: 1
     rank:
       type: integer
