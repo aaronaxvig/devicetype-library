@@ -26,9 +26,10 @@ Per-profile notes and the comparison with NetBox's in-box profiles. Part of the 
   beats a small hardcoded enum), `memory_size_gb`, `memory_type`
   (HBM3/GDDR6...), `tdp_w`.
 - **Expansion card** — weakest profile; a grab-bag. `bandwidth_gbps`,
-  `device_class` enum, port count/speeds. Candidate follow-up: split a
-  dedicated `Network interface` profile (this is what netbox#19571 actually
-  wanted).
+  `device_class` enum, port count/speeds. Planned: replace it with a
+  `Network adapter` profile (this is what netbox#19571 actually wanted) and
+  rename `GPU` to `Accelerator`. See
+  [Accelerators and network adapters](accelerators-and-adapters.md).
 
 ## Per-profile decisions
 
@@ -81,7 +82,7 @@ modules were written from memory and should be checked against datasheets.
 ### Storage drive
 
 The profile was renamed from `Hard disk` (`module-type-profiles/storage-drive.yaml`,
-bay types under `module-bay-types/storage-drive/`).
+bay types under `module-bay-types/drives/`).
 
 - `type` (hdd/ssd/hybrid), `protocol` (sata/sas/nvme/pata/scsi/fc) and
   `size_gb` are required. Protocol is only partly implied by the bay: a plain
@@ -185,7 +186,7 @@ Legend: **R** = required.
 |---|---|---|
 | `connector_type` (free string, e.g. "PCIe x4") | `pcie_generation`, `pcie_lanes` | Split into filterable numbers. The physical slot is also carried by the bay type. |
 | `bandwidth` (integer, unit unspecified) | `bandwidth_gbps` (number) | Unit stated in key. |
-| none | `device_class` (enum) | Distinguishes NIC, HBA, FPGA, accelerator, etc. This profile remains the weakest. A separate Network interface profile is an open item. |
+| none | `device_class` (enum) | Distinguishes NIC, HBA, FPGA, accelerator, etc. This profile remains the weakest. A separate `Network adapter` profile is planned; see [Accelerators and network adapters](accelerators-and-adapters.md). |
 
 ### Transceiver
 
