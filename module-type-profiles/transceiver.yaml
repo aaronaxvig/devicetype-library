@@ -37,7 +37,7 @@ schema:
     data_rate_gbps:
       type: number
       title: Data rate (Gbps)
-      minimum: 1
+      minimum: 0.001
       description: >
         Nominal module capacity. Optional: usually derivable from the module
         interface types; record only when not obvious (multi-rate/breakout).
