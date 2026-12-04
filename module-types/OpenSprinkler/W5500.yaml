@@ -1,0 +1,7 @@
+---
+manufacturer: OpenSprinkler
+model: W5500
+module_bay_types: [Ether-cable]
+interfaces:
+  - name: eth0
+    type: 1000base-t

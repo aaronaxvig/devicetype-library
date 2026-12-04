@@ -1,0 +1,5 @@
+---
+manufacturer: Intel
+model: Atom C3958
+description: Intel Atom C3958 16-core processor
+module_bay_types: [BGA 1310]

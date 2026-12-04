@@ -1,0 +1,5 @@
+---
+manufacturer: Intel
+model: Atom C3758R
+description: 8-core/8-thread, 2.40GHz, 26W, BGA 1310, soldered
+module_bay_types: [BGA 1310]

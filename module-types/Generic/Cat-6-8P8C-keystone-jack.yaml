@@ -1,0 +1,18 @@
+---
+manufacturer: Generic Manufacturer
+model: Cat 6 8P8C keystone jack
+description: Cat 6 8P8C keystone jack with lacing cap termination, icon compatible
+module_bay_types: [Keystone]
+front-ports:
+  - name: Front port {module}
+    type: 8p8c
+    positions: 1
+rear-ports:
+  - name: Rear port {module}
+    type: 110-punch
+    positions: 1
+port-mappings:
+  - front_port: Front port {module}
+    front_port_position: 1
+    rear_port: Rear port {module}
+    rear_port_position: 1
