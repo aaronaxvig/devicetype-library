@@ -1,0 +1,18 @@
+---
+manufacturer: Ortronics
+model: KT2J6-99
+description: KT2J6 CAT6 KT2J Keystone Jack, lacing cap termination, icon compatible, Wiremold Ivory housing
+module_bay_types: [Keystone]
+front-ports:
+  - name: '{module}-RJ45'
+    type: 8p8c
+    positions: 1
+rear-ports:
+  - name: '{module}-RJ45'
+    type: 8p8c
+    positions: 1
+port-mappings:
+  - front_port: '{module}-RJ45'
+    front_port_position: 1
+    rear_port: '{module}-RJ45'
+    rear_port_position: 1

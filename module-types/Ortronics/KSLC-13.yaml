@@ -1,0 +1,18 @@
+---
+manufacturer: Ortronics
+model: KSLC-13
+description: 1-LC (2 fibers) fiber Keystone module, beige adapter, ivory housing
+module_bay_types: [Keystone]
+front-ports:
+  - name: '{module}-LC'
+    type: lc
+    positions: 1
+rear-ports:
+  - name: '{module}-LC'
+    type: lc
+    positions: 1
+port-mappings:
+  - front_port: '{module}-LC'
+    front_port_position: 1
+    rear_port: '{module}-LC'
+    rear_port_position: 1
