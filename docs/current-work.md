@@ -130,6 +130,22 @@ The Memory profile (`module-type-profiles/memory.yaml`) is considered done.
   `profile: Memory` and `attribute_data`. Part numbers and specs were written
   from memory and should be checked against datasheets.
 
+## Transceiver profile and bay types
+
+The Transceiver profile follows the same approach as Memory.
+
+- `data_rate_gbps` has a minimum of 0.001 so 100 Mbps optics (`0.1`) are
+  allowed. `reach_m` and `wavelength_nm` stay `number` on purpose: DAC lengths
+  such as 0.5 m and DWDM wavelengths such as 1552.52 nm are fractional.
+- Bay types cover current and legacy form factors, including fixed-mount ones
+  (SFF, 1x9, 300-pin MSA). `CPAK` is Cisco-specific, so it carries a
+  manufacturer (`cisco-cpak`, under `module-bay-types/transceiver/Cisco/`).
+- Every example module sets `module_bay_types`. The Cisco examples cover DAC,
+  AOC, BiDi, single-mode, multimode and 100 Mbps optics. Part numbers and
+  specs were written from memory and should be checked against datasheets.
+- Known limitation: `wavelength_nm` is a single value, so BiDi and multi-lane
+  optics record only one representative wavelength.
+
 ## Testing notes
 
 - `tests/definitions_test.py` only checks files that differ from upstream
