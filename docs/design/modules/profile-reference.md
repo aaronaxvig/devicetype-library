@@ -200,7 +200,7 @@ each module definition.
 |---|---|---|
 | none | `kind` (enum: nic/hba/hca/dpu) | Adapter class is not reliably derivable from interface types. |
 | none | `offloads` (enum array) | Optional; record only when verified from product documentation. |
-| none | `pcie_generation`, `pcie_lanes`, `power_w` | Optional PCIe and typical-power details. Port counts and speeds remain on interfaces. |
+| none | `pcie_generation`, `pcie_lanes`, `tdp_w` | Optional PCIe and power details. Port counts and speeds remain on interfaces. |
 
 ### Transceiver
 

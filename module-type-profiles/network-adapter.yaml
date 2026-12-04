@@ -42,7 +42,7 @@ schema:
         - 8
         - 16
         - 32
-    power_w:
+    tdp_w:
       type: number
-      title: Typical power (W)
+      title: TDP (W)
       minimum: 0
