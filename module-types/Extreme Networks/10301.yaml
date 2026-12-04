@@ -6,7 +6,6 @@ description: 10GBASE-SR SFP+ transceiver, 850 nm, multimode fiber, duplex LC
 profile: Transceiver
 attribute_data:
   wavelength_nm: 850
-  connector_type: lc
 module_bay_types: [SFP+]
 comments: '[Extreme Networks optics specifications](https://www.extremenetworks.com/support/policies)'
 interfaces:

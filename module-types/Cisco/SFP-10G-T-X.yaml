@@ -8,7 +8,6 @@ module_bay_types: [SFP+]
 profile: Transceiver
 attribute_data:
   reach_m: 100
-  connector_type: 8p8c
 comments: '[Cisco 10GBASE SFP+ modules data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html)'
 interfaces:
   - name: '{module}'

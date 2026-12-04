@@ -38,7 +38,10 @@ schema:
     connector_type:
       type: string
       title: Connector type
-      description: NetBox port type slug (e.g. lc, mpo-12, rj-45)
+      description: >
+        NetBox port type slug (e.g. lc, mpo-12, rj-45). Optional: usually
+        implied by the module interface type. Record when the PHY allows
+        several connectors (e.g. 100BASE-FX) or the polish matters.
     data_rate_gbps:
       type: number
       title: Data rate (Gbps)
