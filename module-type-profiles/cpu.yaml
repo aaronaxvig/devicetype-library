@@ -6,6 +6,10 @@ description: >
   slot type is intentionally absent: it is encoded by the module bay type.
 schema:
   type: object
+  additionalProperties: false
+  required:
+    - architecture
+    - core_count
   properties:
     architecture:
       type: string

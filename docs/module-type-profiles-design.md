@@ -286,9 +286,10 @@ style (`Line card`, `Route processor`). Module types reference a profile by
   (80 PLUS levels).
 - **Fan** — keep `rpm` (→ `rpm_max`?), add `cfm`, `hot_swappable`. No
   `airflow` (redundant).
-- **CPU** — `architecture` enum (`x86-64`, `ARM-64`, ...), `slot_type`,
-  `core_count`, `thread_count`, `base_speed_mhz`, `max_turbo_speed_mhz`,
-  cache sizes in `_mb`, `tdp_w`.
+- **CPU** — `architecture` enum (`x86-64`, `ARM-64`, ...) and `core_count`
+  are required; optional `core_types`, `thread_count`, `base_speed_mhz`,
+  `turbo_speed_mhz`, `tdp_w`. No `slot_type` (the bay type encodes it) and no
+  cache sizes.
 - **Memory** — `memory_type` and `form_factor` dropped: the bay type
   encodes them (e.g. `DDR4-RDIMM`, `DDR5-SODIMM`); keep `speed_mhz`,
   `size_gb`, `rank`, `ecc`.
