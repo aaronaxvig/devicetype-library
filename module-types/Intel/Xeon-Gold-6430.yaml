@@ -1,0 +1,13 @@
+---
+manufacturer: Intel
+model: Xeon Gold 6430
+description: 32-core/64-thread, 2.1GHz base, 3.4GHz turbo, 270W, LGA 4677
+module_bay_types: [LGA 4677]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 32
+  thread_count: 64
+  base_speed_mhz: 2100
+  turbo_speed_mhz: 3400
+  tdp_w: 270

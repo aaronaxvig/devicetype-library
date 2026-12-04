@@ -1,0 +1,18 @@
+---
+manufacturer: Intel
+model: Core i9-12900
+description: 16-core (8P + 8E)/24-thread, 2.4GHz P-core base, 5.1GHz turbo, 65W, LGA 1700
+module_bay_types: [LGA 1700]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 16
+  core_types:
+    - flavor: performance
+      count: 8
+    - flavor: efficient
+      count: 8
+  thread_count: 24
+  base_speed_mhz: 2400
+  turbo_speed_mhz: 5100
+  tdp_w: 65

@@ -3,3 +3,10 @@ manufacturer: Intel
 model: Atom C3958
 description: Intel Atom C3958 16-core processor
 module_bay_types: [BGA 1310]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 16
+  thread_count: 16
+  base_speed_mhz: 2000
+  tdp_w: 31
