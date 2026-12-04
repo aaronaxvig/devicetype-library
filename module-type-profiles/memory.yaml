@@ -4,21 +4,21 @@ description: "Field-replaceable memory modules. Memory type and form factor are 
 schema:
   type: object
   additionalProperties: false
+  required:
+    - size_gb
   properties:
-    speed_mhz:
-      type: number
-      title: Operating speed (MHz)
-      minimum: 0
     size_gb:
       type: number
       title: Capacity (GB)
-      minimum: 0
+      minimum: 0.001
+    speed_mhz:
+      type: integer
+      title: Rated speed (MHz)
+      minimum: 1
     rank:
       type: integer
-      title: Rank
+      title: Ranks
       minimum: 1
     ecc:
       type: boolean
       title: ECC
-  required:
-    - size_gb

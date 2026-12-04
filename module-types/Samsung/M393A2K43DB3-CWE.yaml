@@ -1,0 +1,11 @@
+---
+manufacturer: Samsung
+model: M393A2K43DB3-CWE
+description: 16GB DDR4-3200 ECC RDIMM, 1Rx4, 288-pin, 1.2V
+module_bay_types: [DDR4 RDIMM 288-pin]
+profile: Memory
+attribute_data:
+  size_gb: 16
+  speed_mhz: 3200
+  rank: 1
+  ecc: true

@@ -1,0 +1,11 @@
+---
+manufacturer: Samsung
+model: M393A4K40EB3-CWE
+description: 32GB DDR4-3200 ECC RDIMM, 2Rx8, 288-pin, 1.2V
+module_bay_types: [DDR4 RDIMM 288-pin]
+profile: Memory
+attribute_data:
+  size_gb: 32
+  speed_mhz: 3200
+  rank: 2
+  ecc: true
