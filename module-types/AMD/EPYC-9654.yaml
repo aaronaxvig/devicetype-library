@@ -1,0 +1,13 @@
+---
+manufacturer: AMD
+model: EPYC 9654
+description: 96-core/192-thread, 2.4GHz base, 3.7GHz boost, 360W, SP5
+module_bay_types: [SP5]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 96
+  thread_count: 192
+  base_speed_mhz: 2400
+  turbo_speed_mhz: 3700
+  tdp_w: 360
