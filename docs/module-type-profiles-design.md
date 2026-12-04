@@ -43,9 +43,7 @@ This document sketches the devicetype-library stepping into that role:
 
 | Document | Covers |
 |---|---|
-| [Module bay types](profiles-design/bay-types.md) | Relationship model, compatibility and slug rules, directory layout, manufacturer convention |
-| [Profile schemas](profiles-design/profile-schemas.md) | Profile file format, design principles, the CPU core-flavor decision |
-| [Profile reference](profiles-design/profile-reference.md) | Per-profile notes and the comparison with NetBox's in-box profiles |
-| [Implementation notes](profiles-design/implementation.md) | Tooling changes, open questions, pilot status |
-
-Current working notes live in [`current-work.md`](current-work.md).
+| [Module bay types](profiles-design/bay-types.md) | Relationship model, compatibility and slug rules, directory layout, manufacturer convention, the Supermicro example |
+| [Profile schemas](profiles-design/profile-schemas.md) | Profile file format, design principles, NetBox form constraints, unit suffixes, profile adoption, the CPU core-flavor decision |
+| [Profile reference](profiles-design/profile-reference.md) | Per-profile notes and decisions, and the comparison with NetBox's in-box profiles |
+| [Implementation notes](profiles-design/implementation.md) | Tooling changes, open questions, pilot status, testing notes, open items |

@@ -149,3 +149,44 @@ or classes we haven't authored a profile for yet — go in
 state what class of module the bay accepts, making `other/` a light work
 queue for new profiles (e.g. `MX304-RE` → candidate `route-processor`
 profile). We deliberately do **not** create "mixed"/"unknown" profiles.
+
+### Who the manufacturer describes
+
+A bay type's `manufacturer` describes ownership of a proprietary bay
+designation; it does not describe the manufacturer of a device containing the
+bay or the manufacturer of a module installed into it.
+
+Industry-standard form factors should normally be manufacturer-less. Examples
+include:
+
+- CPU sockets and packages such as `LGA 1200`, `AM4`, `SP5`, and `BGA 1310`
+- Memory slots such as DDR4 RDIMM, UDIMM, LRDIMM and SO-DIMM variants
+- M.2 and PCIe slots
+- Standard SFP and QSFP cages
+- Standard drive bays
+
+A Supermicro device can therefore reference a manufacturer-less `LGA 1200`
+or `BGA 1310` bay type while accepting an Intel CPU module. The manufacturer
+of the device, the module, and a proprietary bay designation are separate
+concepts.
+
+Proprietary bay types should carry a manufacturer, such as a vendor-specific
+fan, power-supply, line-card, or route-processor bay.
+
+## Supermicro SYS-5019A-FN5T example
+
+`device-types/Supermicro/SYS-5019A-FN5T.yaml` is a future-oriented example
+that uses detailed, reusable bay compatibility. Its module-bay `position`
+values matter because NetBox substitutes `{module}` in installed module
+component names with the bay position.
+
+The current position choices include:
+
+- CPU and DIMM board designators: `CPU1`, `DIMMA1`, `DIMMA2`, `DIMMB1`, and
+  `DIMMB2`
+- M.2 positions: `1` and `2`
+- PCIe positions: `6` and `7`
+- SATA positions: `1` and `2`
+
+The descriptive `name` and substitution-oriented `position` may intentionally
+differ.
