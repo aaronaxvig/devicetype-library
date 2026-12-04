@@ -28,13 +28,15 @@ class DeviceType:
         return None
 
     def _slugify_model(self):
-        slugified = self.model.casefold().replace(" ", "-").replace("sfp+", "sfpp").replace("poe+", "poep").replace("-+", "-plus").replace("+", "-plus-").replace("_", "-").replace("&", "-and-").replace("!", "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-").replace("(", "").replace(")", "").replace(";", "").replace(".", "-")
+        slugified = self.model.casefold().replace(" ", "-").replace("sfp+", "sfpp").replace("poe+", "poep").replace("-+", "-plus").replace("+", "-plus-").replace("_", "-").replace("&",
+                                                                                                                                                                                    "-and-").replace("!", "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-").replace("(", "").replace(")", "").replace(";", "").replace(".", "-")
         if slugified.endswith("-"):
             slugified = slugified[:-1]
         return slugified
 
     def _slugify_part_number(self):
-        slugified = self.part_number.casefold().replace(" ", "-").replace("-+", "-plus").replace("+", "-plus-").replace("_", "-").replace("&", "-and-").replace("!", "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-").replace("(", "").replace(")", "").replace(";", "").replace(".", "-")
+        slugified = self.part_number.casefold().replace(" ", "-").replace("-+", "-plus").replace("+", "-plus-").replace("_", "-").replace("&", "-and-").replace("!",
+                                                                                                                                                                "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-").replace("(", "").replace(")", "").replace(";", "").replace(".", "-")
         if slugified.endswith("-"):
             slugified = slugified[:-1]
         return slugified
@@ -44,7 +46,8 @@ class DeviceType:
 
     def verify_slug(self, KNOWN_SLUGS):
         # Verify the slug is unique, and not already known
-        known_slug_list_intersect = [(slug, file_path) for slug, file_path in KNOWN_SLUGS if slug == self.slug]
+        known_slug_list_intersect = [
+            (slug, file_path) for slug, file_path in KNOWN_SLUGS if slug == self.slug]
 
         if len(known_slug_list_intersect) == 0:
             pass
@@ -71,6 +74,7 @@ class DeviceType:
         # Add the slug to the list of known slugs
         KNOWN_SLUGS.add((self.slug, self.file_path))
         return True
+
     def validate_child_u_height(self):
         subdevice_role = self.definition.get('subdevice_role')
         u_height = self.definition.get('u_height', None)
@@ -79,6 +83,7 @@ class DeviceType:
             self.failureMessage = f'{self.file_path} is a child device but has u_height={u_height}. Must be 0.'
             return False
         return True
+
     def validate_power(self):
         CUSTOM_POWER_SOURCE_PROPERTY = '_is_power_source'
 
@@ -101,14 +106,16 @@ class DeviceType:
         console_ports = self.definition.get('console-ports', False)
         if console_ports:
             for console_port in console_ports:
-                power_source = console_port.get(CUSTOM_POWER_SOURCE_PROPERTY, False)
+                power_source = console_port.get(
+                    CUSTOM_POWER_SOURCE_PROPERTY, False)
                 if power_source:
                     return True
 
         rear_ports = self.definition.get('rear-ports', False)
         if rear_ports:
             for rear_port in rear_ports:
-                power_source = rear_port.get(CUSTOM_POWER_SOURCE_PROPERTY, False)
+                power_source = rear_port.get(
+                    CUSTOM_POWER_SOURCE_PROPERTY, False)
                 if power_source:
                     return True
 
@@ -124,7 +131,8 @@ class DeviceType:
             return True
 
         # As the very last case, check if is_powered is defined and is False. Otherwise assume the device is powered
-        if not self.definition.get('is_powered', True): # is_powered defaults to True
+        # is_powered defaults to True
+        if not self.definition.get('is_powered', True):
             # Arriving here means is_powered is set to False, so verify that there are no power-outlets defined
             if self.definition.get('power-outlets', False):
                 self.failureMessage = f'{self.file_path} has is_powered set to False, but "power-outlets" are defined.'
@@ -156,6 +164,7 @@ class DeviceType:
 
         return True
 
+
 class ModuleType:
     def __new__(cls, *args, **kwargs):
         return super().__new__(cls)
@@ -175,16 +184,19 @@ class ModuleType:
         return self.file_path
 
     def _slugify_model(self):
-        slugified = self.model.casefold().replace(" ", "-").replace("sfp+", "sfpp").replace("poe+", "poep").replace("-+", "-plus").replace("+", "-plus-").replace("_", "-").replace("&", "-and-").replace("!", "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-")
+        slugified = self.model.casefold().replace(" ", "-").replace("sfp+", "sfpp").replace("poe+", "poep").replace("-+", "-plus").replace("+",
+                                                                                                                                           "-plus-").replace("_", "-").replace("&", "-and-").replace("!", "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-")
         if slugified.endswith("-"):
             slugified = slugified[:-1]
         return slugified
 
     def _slugify_part_number(self):
-        slugified = self.part_number.casefold().replace(" ", "-").replace("-+", "-plus").replace("+", "-plus-").replace("_", "-").replace("&", "-and-").replace("!", "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-")
+        slugified = self.part_number.casefold().replace(" ", "-").replace("-+", "-plus").replace("+", "-plus-").replace("_",
+                                                                                                                        "-").replace("&", "-and-").replace("!", "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-")
         if slugified.endswith("-"):
             slugified = slugified[:-1]
         return slugified
+
 
 class RackType:
     def __new__(cls, *args, **kwargs):
@@ -203,10 +215,12 @@ class RackType:
         return self.file_path
 
     def _slugify_model(self):
-        slugified = self.model.casefold().replace(" ", "-").replace("sfp+", "sfpp").replace("poe+", "poep").replace("-+", "-plus").replace("+", "-plus-").replace("_", "-").replace("&", "-and-").replace("!", "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-")
+        slugified = self.model.casefold().replace(" ", "-").replace("sfp+", "sfpp").replace("poe+", "poep").replace("-+", "-plus").replace("+",
+                                                                                                                                           "-plus-").replace("_", "-").replace("&", "-and-").replace("!", "").replace("/", "-").replace(",", "").replace("'", "").replace("*", "-")
         if slugified.endswith("-"):
             slugified = slugified[:-1]
         return slugified
+
 
 class ModuleBayType:
     def __new__(cls, *args, **kwargs):
@@ -224,6 +238,7 @@ class ModuleBayType:
     def get_filepath(self):
         return self.file_path
 
+
 def validate_component_names(component_names: (set or None)):
     if len(component_names) > 1:
         verify_name = list(component_names[0])
@@ -231,25 +246,35 @@ def validate_component_names(component_names: (set or None)):
             if index == 0:
                 continue
 
-            intersection = sorted(set(verify_name) & set(list(name)), key = verify_name.index)
+            intersection = sorted(set(verify_name) & set(
+                list(name)), key=verify_name.index)
 
             intersection_len = len(intersection)
             verify_subset = verify_name[:intersection_len]
             name_subset = list(name)[:intersection_len]
-            subset_match = sorted(set(verify_subset) & set(name_subset), key = name_subset.index)
+            subset_match = sorted(set(verify_subset) & set(
+                name_subset), key=name_subset.index)
 
             if len(intersection) > 2 and len(subset_match) == len(intersection):
                 return False
     return True
 
+
 def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayType), KNOWN_MODULES: (set or None)):
     head, tail = os.path.split(device.get_filepath())
     filename = tail.rsplit(".", 1)[0].casefold()
 
-    # Check if file is ModuleBayType
+    # Check if file is ModuleBayType. Manufacturer-scoped bay types follow the
+    # same convention as device and module types: the filename is the local
+    # bay slug, while the manufacturer-qualified slug provides uniqueness.
     if "module-bay-types" in device.file_path:
-        if not filename == device.name.casefold():
-            device.failureMessage = f'{device.file_path} file name is invalid. Must be the name "{device.name}"'
+        expected = device.slug.casefold()
+        if device.manufacturer:
+            manufacturer = device.manufacturer.casefold().replace(" ", "-")
+            if expected.startswith(f"{manufacturer}-"):
+                expected = expected[len(manufacturer) + 1:]
+        if not filename == expected:
+            device.failureMessage = f'{device.file_path} file name is invalid. Must be the local slug "{expected}"'
             return False
         return True
 
@@ -265,18 +290,21 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
         return False
 
     if not device.isDevice:
-        matches = [file_name for file_name, file_path in KNOWN_MODULES if file_name.casefold() == filename.casefold()]
+        matches = [file_name for file_name,
+                   file_path in KNOWN_MODULES if file_name.casefold() == filename.casefold()]
         if len(matches) > 1:
             device.failureMessage = f'{device.file_path} appears to be duplicated. Found {len(matches)} matches: {", ".join(matches)}'
             return False
 
     return True
 
+
 def validate_components(component_types, device_or_module):
     for component_type in component_types:
         known_names = set()
         known_components = []
-        defined_components = device_or_module.definition.get(component_type, [])
+        defined_components = device_or_module.definition.get(
+            component_type, [])
         if not isinstance(defined_components, list):
             device_or_module.failureMessage = f'{device_or_module.file_path} has an invalid definition for {component_type}.'
             return False
@@ -297,8 +325,10 @@ def validate_components(component_types, device_or_module):
             known_names.add(name)
             # Bi-directional POE validation for interfaces
             if component_type == "interfaces":
-                poe_mode_present = "poe_mode" in component and bool(component["poe_mode"])
-                poe_type_present = "poe_type" in component and bool(component["poe_type"])
+                poe_mode_present = "poe_mode" in component and bool(
+                    component["poe_mode"])
+                poe_type_present = "poe_type" in component and bool(
+                    component["poe_type"])
 
                 if poe_mode_present and not poe_type_present:
                     device_or_module.failureMessage = f'{device_or_module.file_path} has "poe_mode" defined in an interface without a matching "poe_type".'
@@ -316,19 +346,22 @@ def validate_components(component_types, device_or_module):
             if position is not None:
                 match = []
                 if len(position_set) > 0:
-                    match = [key for key,val in position_set.items() if key == position]
+                    match = [key for key, val in position_set.items()
+                             if key == position]
                 if len(match) == 0:
                     if len(position_set) == 0:
                         position_set = {position: {known_components[index]}}
                     else:
-                        position_set.update({position: {known_components[index]}})
+                        position_set.update(
+                            {position: {known_components[index]}})
                 else:
                     position_set[position].add(known_components[index])
             index = index + 1
 
         for position in position_set:
             if len(position_set[position]) > 1:
-                component_names = [name for name,pos in position_set[position]]
+                component_names = [name for name,
+                                   pos in position_set[position]]
                 if not validate_component_names(component_names):
                     device_or_module.failureMessage = f'{device_or_module.file_path} has duplicated positions within {component_type} ({position}).'
                     return False
