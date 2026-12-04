@@ -6,6 +6,6 @@ module_bay_types: [DDR5 RDIMM 288-pin]
 profile: Memory
 attribute_data:
   size_gb: 32
-  speed_mhz: 4800
+  speed_mts: 4800
   rank: 2
   ecc: true

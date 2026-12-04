@@ -6,6 +6,6 @@ module_bay_types: [DDR4 RDIMM 288-pin]
 profile: Memory
 attribute_data:
   size_gb: 32
-  speed_mhz: 3200
+  speed_mts: 3200
   rank: 2
   ecc: true
