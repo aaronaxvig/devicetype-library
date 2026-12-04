@@ -1,0 +1,12 @@
+---
+profile: Accelerator
+manufacturer: Nvidia
+model: H100 SXM
+module_bay_types: [SXM5]
+attribute_data:
+  memory_size_gb: 80
+  memory_type: HBM3
+  memory_bandwidth_gbs: 3350
+  interconnect: [nvlink]
+  tdp_w: 700
+comments: '[NVIDIA H100 GPU](https://www.nvidia.com/en-us/data-center/h100/)'

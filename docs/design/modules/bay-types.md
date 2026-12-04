@@ -16,7 +16,8 @@ erDiagram
 NetBox's `ModuleBayType` model (name/slug/manufacturer/color) has **no profile
 link**, and the library deliberately does not invent a hard one either:
 the bay-type ↔ profile relationship is **many-to-many**. A `PCIe x16` bay
-type accepts `GPU` modules and `Expansion card` modules alike; an M.2 bay
+type accepts `Accelerator` modules, `Network adapter` modules and other
+expansion cards alike; an M.2 bay
 type accepts storage or network modules. The NetBox UI does not group bay
 types by any such taxonomy in the first place.
 
@@ -29,7 +30,7 @@ no validation rules:
   genuinely multi-purpose bay types (`pcie-x16`, `m2-slot`) go wherever
   maintainers find most legible, or `other/`.
 - Placement is never cross-checked against module-type `profile:`
-  declarations. A `profile: GPU` module may reference bay types from any
+  declarations. A `profile: Accelerator` module may reference bay types from any
   folder.
 - Combo cages remain expressed as multiple bay types on one module bay
   (e.g. `module_bay_types: [SFP, SFP+]`), which works regardless of
@@ -55,7 +56,8 @@ devicetype-library/
 │   ├── cpu.yaml
 │   ├── expansion-card.yaml
 │   ├── fan.yaml
-│   ├── gpu.yaml
+│   ├── accelerator.yaml
+│   ├── network-adapter.yaml
 │   ├── storage-drive.yaml
 │   ├── memory.yaml
 │   ├── power-supply.yaml
@@ -72,9 +74,13 @@ devicetype-library/
 │   │   ├── qsfp-plus.yaml
 │   │   ├── qsfp28.yaml
 │   │   └── qsfp-dd.yaml
-│   ├── expansion-card/              # PCIe/M.2 serving GPU/expansion/etc.
-│   │   ├── pcie-x16.yaml
-│   │   └── m2-slot.yaml
+│   ├── expansion-card/              # PCIe/M.2 serving accelerators/adapters/etc.
+│   ├── accelerator/                 # SXM accelerator sockets
+│   │   ├── sxm.yaml
+│   │   ├── sxm2.yaml
+│   │   ├── sxm3.yaml
+│   │   ├── sxm4.yaml
+│   │   └── sxm5.yaml
 │   ├── power-supply/                # vendor-proprietary: manufacturer subdirs
 │   │   ├── Extreme Networks/xn-pwr-800w.yaml
 │   │   └── Juniper/mx304-psu.yaml

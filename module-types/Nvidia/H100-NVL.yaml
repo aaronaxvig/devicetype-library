@@ -1,0 +1,16 @@
+---
+profile: Accelerator
+manufacturer: Nvidia
+model: H100 NVL
+module_bay_types: [PCIe x16]
+attribute_data:
+  memory_size_gb: 94
+  memory_type: HBM3
+  memory_bandwidth_gbs: 3900
+  interconnect: [nvlink]
+  pcie_generation: 5
+  pcie_lanes: 16
+  tdp_w: 400
+  cooling: active
+  slot_width: 2
+comments: '[NVIDIA H100 GPU](https://www.nvidia.com/en-us/data-center/h100/)'

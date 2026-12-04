@@ -15,10 +15,10 @@ Tooling changes, open questions and what landed in the pilot. Part of the [modul
 
 ## Open questions
 
-1. **`Network adapter` and `Accelerator` profiles**: decided in outline, not
-   yet implemented. See
-   [Accelerators and network adapters](accelerators-and-adapters.md) for the
-   schemas, migration plan and remaining decisions.
+1. **`Network adapter` and `Accelerator` profiles**: implemented with the
+   module migrations and verified SXM bay types. See
+   [Accelerators and network adapters](accelerators-and-adapters.md) for
+   remaining bay-name checks and open design decisions.
 2. **DAC/AOC representation**: `medium` enum is `fiber, copper, dac, aoc`.
    Could go stricter (Redfish-style) with `medium: [fiber, copper]` + a
    separate construction field. Kept explicit for now because reach
@@ -33,10 +33,10 @@ Tooling changes, open questions and what landed in the pilot. Part of the [modul
 Landed on `module-profile-reorg` as commit `b99b99798` (tests green:
 96 passed, 2 skipped).
 
-### `module-type-profiles/` — 10 files created
+### `module-type-profiles/` — 11 files present
 
-`cpu`, `expansion-card`, `fan`, `gpu`, `line-card`, `memory`,
-`power-supply`, `route-processor`, `storage-drive`, `transceiver`. Seven keep
+`accelerator`, `cpu`, `expansion-card`, `fan`, `line-card`, `memory`,
+`network-adapter`, `power-supply`, `route-processor`, `storage-drive`, `transceiver`. Seven keep
 NetBox display names; `Line card`, `Route processor` and `Storage drive` are
 library-authored or renamed. All
 schemas set `additionalProperties: false` (enforces the clean break —
@@ -54,7 +54,8 @@ Decisions baked into the schemas (beyond the design in [Profile schemas](profile
   no per-core-flavor modeling (see [Decision: CPU core flavors](profile-schemas.md#decision-cpu-core-flavors-are-not-modeled)).
 - **Memory / Storage drive**: dropped `memory_type`/`form_factor` and
   `form_factor` respectively (both encoded by bay type, per test build).
-- **GPU**: PCIe split into `pcie_generation` + `pcie_lanes`.
+- **Accelerator**: PCIe split into `pcie_generation` + `pcie_lanes`; expanded
+  for memory, compute, interconnect and cooling properties.
 
 ### `module-bay-types/` — reorganized by profile
 
@@ -73,6 +74,8 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
   slug (`sfp-plus.yaml`), since NetBox slugs cannot contain `+`.
 - No `other/` folder was needed — every current bay type had a home (LMIC and
   RE drove the two new profiles).
+- Manufacturer-less SXM through SXM5 accelerator bay types were added;
+  SXM6, OAM and MXM remain unverified and are not included.
 
 ### Schemas
 
@@ -105,10 +108,11 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
   `medium/fiber_mode/reach_m/wavelength_nm/connector_type` (NetBox port-type
   slugs: `lc-upc`, `8p8c`, `mpo`).
 - **4 Extreme transceivers**: added `attribute_data` (previously profile-only).
-- **2 Nvidia Quadros**: `Expansion card` → `GPU` with structured fields.
-- **2 Broadcom NICs** + **3 RuggedCom media modules**: `Expansion card`
-  `connector_type` free-text → `device_class: network` (+ PCIe fields for
-  Broadcom; RuggedCom dropped the port-count string, interfaces carry it).
+- **2 Nvidia Quadros**: `GPU` → `Accelerator`, retaining their existing data.
+- **30 Lenovo adapters** + **2 Broadcom NICs**: `Expansion card` →
+  `Network adapter`; added `kind`, retained Broadcom PCIe fields.
+- **3 RuggedCom line modules**: `Expansion card` → `Line card`; dropped
+  `attribute_data`, since `Line card` has no required fields.
 - **1 orphan** (`Juniper/EX4500-PWR1-AC-FB.yml`): added the missing
   `profile: Power supply`.
 
@@ -135,12 +139,13 @@ transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at 
 ## Open items
 
 - Review other profiles for `number` fields that should be `integer`
-  (`gpu.yaml` `tdp_w`, `transceiver.yaml` `wavelength_nm` and `reach_m`, and
+  (`accelerator.yaml` `tdp_w`, `transceiver.yaml` `wavelength_nm` and `reach_m`, and
   the `memory_gb`/`storage_gb` fields). Keep `number` for genuinely
   fractional fields. `memory.yaml` is done: `speed_mts` is an integer and
   `size_gb` stays `number` on purpose (see [Per-profile decisions](profile-reference.md#memory)).
 - Decide when `attribute_data` becomes required for modules that set
   `profile`.
-- Implement the `Accelerator` and `Network adapter` profiles. See
+- Confirm the Blackwell SXM socket name, and verify `OAM` and `MXM` before
+  adding those bay types. See
   [Accelerators and network adapters](accelerators-and-adapters.md).
 - Supermicro `{module}` position uniqueness checks are deferred.

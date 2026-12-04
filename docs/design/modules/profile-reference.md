@@ -22,13 +22,12 @@ Per-profile notes and the comparison with NetBox's in-box profiles. Part of the 
   by the drive bay type, e.g. `2.5in`/`m.2`/`u.2` — pending confirmation
   against the NetBox test build), `size_gb`, `rpm` (hdd only),
   `transfer_rate_gbps`, `endurance_dwpd` (ssd only).
-- **GPU** — PCIe interface split `pcie_generation` + `pcie_lanes` (pattern
-  beats a small hardcoded enum), `memory_size_gb`, `memory_type`
-  (HBM3/GDDR6...), `tdp_w`.
-- **Expansion card** — weakest profile; a grab-bag. `bandwidth_gbps`,
-  `device_class` enum, port count/speeds. Planned: replace it with a
-  `Network adapter` profile (this is what netbox#19571 actually wanted) and
-  rename `GPU` to `Accelerator`. See
+- **Accelerator** — renamed and widened from GPU. PCIe interface is split
+  into `pcie_generation` + `pcie_lanes`; optional properties cover memory,
+  dense compute, interconnect, cooling and slot width.
+- **Network adapter** — add-in NIC, HBA, HCA and DPU profile. `kind`
+  distinguishes adapter classes; ports and speeds remain in interfaces.
+  `Expansion card` remains available for other cards. See
   [Accelerators and network adapters](accelerators-and-adapters.md).
 
 ## Per-profile decisions
@@ -114,8 +113,11 @@ field was redundant.
 ## Comparison with NetBox's in-box profiles
 
 NetBox ships eight profiles (`netbox/dcim/migrations/initial_data/
-module_type_profiles/`). The library replaces all eight and adds two
-(`Line card`, `Route processor`). Because the library applies a clean break
+module_type_profiles/`). The library replaces six by name and adds five
+(`Accelerator`, `Network adapter`, `Line card`, `Route processor`, and
+`Storage drive`). `Accelerator` is the library's spiritual successor to NetBox's
+`GPU`, and `Storage drive` to NetBox's `Hard disk`; those renamed profiles can
+coexist with the shipped profiles. Because the library applies a clean break
 (see [principle 3](profile-schemas.md#3-clean-break)), no key is shared as-is except where noted. "Implied" below
 means the module bay type or the module's interface types already carry the
 information (see principle 1).
@@ -171,14 +173,18 @@ Legend: **R** = required.
 | `rpm` (integer) | `rpm` (integer) | Same key as Storage drive. The title and description say it is the peak rated speed. |
 | none | `airflow_cfm`, `hot_swappable` | The module type's own airflow direction field stays where NetBox puts it. This is volume, not direction. |
 
-### GPU
+### Accelerator (NetBox: GPU)
 
 | NetBox | Library | Note |
 |---|---|---|
 | `interface` (enum of four PCIe strings) | `pcie_generation` (integer) + `pcie_lanes` (enum 1-32) | A fixed list of strings cannot cover PCIe 3.0 x16 or 5.0 x8. Two independent fields can. |
 | `gpu` (free string) | none | Redundant with the module's model and part number. |
-| `memory` (integer GB, **R**) | `memory_size_gb` (number, **R**) | Unit in key. |
-| none | `memory_type`, `tdp_w` | HBM3 vs GDDR6 matters more than size alone. |
+| `memory` (integer GB, **R**) | `memory_size_gb` (number) | Unit in key; optional to support edge accelerators without on-board memory. |
+| none | `memory_type`, `memory_bandwidth_gbs`, `fp16_tflops`, `int8_tops`, `interconnect`, `tdp_w`, `cooling`, `slot_width` | All optional; compute figures are dense-only. |
+
+Examples include NVIDIA H100 SXM and H100 NVL GPUs, plus Intel's Gaudi 3 PCIe
+AI accelerator. Product-specific values are linked to manufacturer pages in
+each module definition.
 
 ### Expansion card
 
@@ -186,7 +192,15 @@ Legend: **R** = required.
 |---|---|---|
 | `connector_type` (free string, e.g. "PCIe x4") | `pcie_generation`, `pcie_lanes` | Split into filterable numbers. The physical slot is also carried by the bay type. |
 | `bandwidth` (integer, unit unspecified) | `bandwidth_gbps` (number) | Unit stated in key. |
-| none | `device_class` (enum) | Distinguishes NIC, HBA, FPGA, accelerator, etc. This profile remains the weakest. A separate `Network adapter` profile is planned; see [Accelerators and network adapters](accelerators-and-adapters.md). |
+| none | `device_class` (enum) | The legacy field remains in the profile for compatibility; migrated NICs and HBAs use the dedicated Network adapter profile. |
+
+### Network adapter
+
+| NetBox | Library | Note |
+|---|---|---|
+| none | `kind` (enum: nic/hba/hca/dpu) | Adapter class is not reliably derivable from interface types. |
+| none | `offloads` (enum array) | Optional; record only when verified from product documentation. |
+| none | `pcie_generation`, `pcie_lanes`, `power_w` | Optional PCIe and typical-power details. Port counts and speeds remain on interfaces. |
 
 ### Transceiver
 
@@ -220,6 +234,7 @@ Legend: **R** = required.
 - **`additionalProperties: false`** on every library profile, so a typo
   in `attribute_data` fails validation. NetBox's shipped schemas do not
   restrict extra keys.
-- **Replacement, not coexistence.** Profile names are unique in NetBox, so
-  importing a library profile with the same name as a shipped one fails with
-  "already exists". The shipped profile must be replaced.
+- **Name collision or coexistence.** Importing a library profile with the same
+  name as a shipped profile fails with "already exists", so replace those
+  profiles. Renamed profiles (`Accelerator` and `Storage drive`) can coexist
+  with NetBox's `GPU` and `Hard disk` profiles.

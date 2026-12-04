@@ -5,8 +5,9 @@ name, and put its data under `attribute_data`. The data is validated against the
 rejected.
 
 The profiles live in `module-type-profiles/` as YAML files that import into NetBox directly. Profile names are unique in
-NetBox, so importing one with the same name as a profile NetBox ships (`CPU`, `Fan`, `GPU`, and so on) fails with
-"already exists". Replace the shipped profile instead.
+NetBox, so importing one with the same name as a shipped profile (such as `CPU` or `Fan`) fails with "already exists".
+Replace the shipped profile in that case. Renamed profiles such as `Accelerator` (NetBox: `GPU`) and `Storage drive`
+(NetBox: `Hard disk`) have distinct names and can coexist with the shipped profiles.
 
 Conventions across all profiles:
 
@@ -30,7 +31,7 @@ Field-replaceable processor modules. Socket type is absent: the module bay type 
 
 ## Expansion card
 
-General-purpose expansion/adapter cards (PCIe and similar). Deliberately minimal: specialized classes should use a dedicated profile (GPU, Network interface, Storage controller) as they are authored.
+General-purpose expansion/adapter cards (PCIe and similar). Specialized accelerators and network adapters use their dedicated profiles; this profile remains available for other cards.
 
 | Attribute | Type | Required | Notes |
 |---|---|---|---|
@@ -49,17 +50,39 @@ Field-replaceable fan tray modules. Airflow direction is intentionally absent: i
 | `airflow_cfm` | number |  | Airflow (CFM). Rated airflow volume |
 | `hot_swappable` | boolean |  | Hot-swappable |
 
-## GPU
+## Accelerator
 
-Field-replaceable graphics/accelerator modules. PCIe interface is split into generation + lane width instead of a small hardcoded enum.
+Graphics, compute and AI accelerators (GPU, NPU, ASIC). Slot type comes from the bay type. Compute figures are dense (no sparsity).
 
 | Attribute | Type | Required | Notes |
 |---|---|---|---|
+| `memory_size_gb` | number |  | On-board memory (GB) |
+| `memory_type` | choice |  | Memory type: `GDDR5`, `GDDR5X`, `GDDR6`, `GDDR6X`, `GDDR7`, `HBM2`, `HBM2e`, `HBM3`, `HBM3e`, `LPDDR5`, `LPDDR5X`, `SRAM` |
+| `memory_bandwidth_gbs` | number |  | Memory bandwidth (GB/s) |
+| `fp16_tflops` | number |  | Dense FP16/BF16 compute (TFLOPS); do not enter vendor sparse figures |
+| `int8_tops` | number |  | Dense INT8 compute (TOPS) |
+| `interconnect` | list of choices |  | GPU-to-GPU interconnect: `nvlink`, `nvlink-bridge`, `infinity-fabric` |
 | `pcie_generation` | integer |  | PCIe generation |
 | `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
-| `memory_size_gb` | number | yes | On-board memory (GB) |
-| `memory_type` | string |  | Memory type. e.g. HBM3, GDDR6, GDDR6X |
 | `tdp_w` | number |  | TDP (W) |
+| `cooling` | choice |  | Cooling design: `active`, `passive`, `liquid` |
+| `slot_width` | number |  | PCIe card slot width; omit for SXM/OAM modules |
+
+No attributes are required: some edge accelerators have no on-board memory.
+
+## Network adapter
+
+Add-in network and fabric adapters (NIC, HBA, HCA, DPU). Ports and speeds come from the module's interfaces; slot type comes from the bay type.
+
+| Attribute | Type | Required | Notes |
+|---|---|---|---|
+| `kind` | choice |  | Adapter kind: `nic`, `hba`, `hca`, `dpu` |
+| `offloads` | list of choices |  | Hardware offloads: `rdma`, `roce`, `sr-iov`, `tcp-offload`, `iscsi-offload`, `fcoe`, `ipsec`, `tls`, `ptp` |
+| `pcie_generation` | integer |  | PCIe generation |
+| `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
+| `power_w` | number |  | Typical power (W) |
+
+No attributes are required. Port count and speed are represented by module interfaces, not duplicated here.
 
 ## Line card
 

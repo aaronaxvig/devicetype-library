@@ -46,5 +46,5 @@ This document sketches the devicetype-library stepping into that role:
 | [Module bay types](bay-types.md) | Relationship model, compatibility and slug rules, directory layout, manufacturer convention, the Supermicro example |
 | [Profile schemas](profile-schemas.md) | Profile file format, design principles, NetBox form constraints, unit suffixes, profile adoption, the CPU core-flavor decision |
 | [Profile reference](profile-reference.md) | Per-profile notes and decisions, and the comparison with NetBox's in-box profiles |
-| [Accelerators and network adapters](accelerators-and-adapters.md) | Planned split of `GPU` into `Accelerator` and `Network adapter`, with schemas and a migration plan |
+| [Accelerators and network adapters](accelerators-and-adapters.md) | `Accelerator` and `Network adapter` profiles, module migration and accelerator bay types |
 | [Implementation notes](implementation.md) | Tooling changes, open questions, pilot status, testing notes, open items |
