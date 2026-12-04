@@ -9,7 +9,7 @@
     },
     "description": {
       "type": "string",
-      "maxLength": 1000
+      "maxLength": 200
     },
     "comments": {
       "type": "string"

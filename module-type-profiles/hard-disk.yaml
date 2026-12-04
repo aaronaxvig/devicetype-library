@@ -1,11 +1,6 @@
 ---
 name: Hard disk
-description: >
-  Field-replaceable storage drives. Library-curated schema (Redfish
-  Drive-influenced): the conflated disk_type axis is split into medium
-  (what it is) and protocol (how it attaches). Form factor is intentionally
-  absent: like a transceiver's, it is encoded by the module bay type
-  (e.g. 2.5in, 3.5in, m.2, u.2).
+description: "Field-replaceable storage drives. Medium (hdd/ssd) and protocol (sata/sas/nvme) are separate. Form factor is absent: the module bay type encodes it."
 schema:
   type: object
   additionalProperties: false
