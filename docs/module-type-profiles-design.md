@@ -354,7 +354,7 @@ Legend: **R** = required.
 | `input_current` (enum AC/DC, default AC, **R**) | none | Implied by `input_voltage_range`, whose values say VAC or VDC. Modules with no stated range carry no AC/DC attribute. |
 | `input_voltage` (integer, default 120, **R**) | `input_voltage_range` (array of enum values, optional) | Nameplates give ranges (100-240 VAC), often several for dual-voltage or AC/HVDC units. A single integer cannot express them, and the 120 default is wrong for most of the world. An enum keeps values consistent and filterable. Omitted when the datasheet does not state the range. |
 | `wattage` (integer) | `power_w` (integer, **R**) | Renamed to `power_w` for the unit suffix. Required: a PSU without a rating is not useful. |
-| `hot_swappable` (boolean, default false) | `hot_swappable` (boolean, **R**) | Required instead of defaulted. |
+| `hot_swappable` (boolean, default false) | `hot_swappable` (boolean) | Optional. NetBox's form makes a required boolean a checkbox that must be ticked, so a non-hot-swappable module could not be saved. |
 | none | `efficiency_rating` (enum, 80 PLUS levels) | Optional. |
 
 ### Fan
