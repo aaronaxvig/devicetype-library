@@ -6,6 +6,7 @@ import decimal
 import glob
 import json
 import os
+import re
 import tempfile
 import psutil
 from urllib.request import urlopen
@@ -16,6 +17,7 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 from git import Git, Repo
 
+
 def _get_definition_files():
     """
     Return a list of all definition files within the specified path.
@@ -25,7 +27,8 @@ def _get_definition_files():
     for path, schema in SCHEMAS:
         # Initialize the schema
         with open(f"schema/{schema}") as schema_file:
-            schema = json.loads(schema_file.read(), parse_float=decimal.Decimal)
+            schema = json.loads(schema_file.read(),
+                                parse_float=decimal.Decimal)
 
         # Validate that the schema exists
         assert schema, f"Schema definition for {path} is empty!"
@@ -46,6 +49,7 @@ def _get_definition_files():
 
     return file_list
 
+
 def _generate_schema_registry():
     """
     Return a list of all definition files within the specified path.
@@ -55,10 +59,12 @@ def _generate_schema_registry():
     for schema_f in os.listdir(SCHEMAS_BASEPATH):
         # Initialize the schema
         with open(f"schema/{schema_f}") as schema_file:
-            resource = Resource.from_contents(json.loads(schema_file.read(), parse_float=decimal.Decimal))
+            resource = Resource.from_contents(json.loads(
+                schema_file.read(), parse_float=decimal.Decimal))
             registry = resource @ registry
 
     return registry
+
 
 def _in_schema_dir(file_path, path):
     """
@@ -71,6 +77,7 @@ def _in_schema_dir(file_path, path):
         return False
     prefix = path.rstrip(os.path.sep) + os.path.sep
     return file_path.startswith(prefix)
+
 
 def _get_diff_from_upstream():
     file_list = []
@@ -89,7 +96,8 @@ def _get_diff_from_upstream():
     for path, schema in SCHEMAS:
         # Initialize the schema
         with open(f"schema/{schema}") as schema_file:
-            schema = json.loads(schema_file.read(), parse_float=decimal.Decimal)
+            schema = json.loads(schema_file.read(),
+                                parse_float=decimal.Decimal)
 
         # Validate that the schema exists
         assert schema, f"Schema definition for {path} is empty!"
@@ -104,7 +112,8 @@ def _get_diff_from_upstream():
                 # Rename endpoints flip between commit.diff (new path on b_path) and
                 # index.diff (new path on a_path), so pick the side that exists on disk.
                 if 'R' in file.change_type:
-                    existing = file.b_path if os.path.exists(file.b_path) else file.a_path
+                    existing = file.b_path if os.path.exists(
+                        file.b_path) else file.a_path
                     if _in_schema_dir(existing, path) and os.path.exists(existing):
                         file_list.append((existing, schema, file.change_type))
                 elif _in_schema_dir(file.a_path, path) and os.path.exists(file.a_path):
@@ -113,6 +122,7 @@ def _get_diff_from_upstream():
                     file_list.append((file.b_path, schema, file.change_type))
 
     return file_list
+
 
 def _get_image_files():
     """
@@ -123,18 +133,21 @@ def _get_image_files():
     # Map each image file to its manufacturer
     for file in sorted(glob.glob(f"elevation-images{os.path.sep}*{os.path.sep}*", recursive=True)):
         # Validate that the file extension is valid
-        assert file.split(os.path.sep)[2].split('.')[-1] in IMAGE_FILETYPES, f"Invalid file extension: {file}"
+        assert file.split(os.path.sep)[2].split(
+            '.')[-1] in IMAGE_FILETYPES, f"Invalid file extension: {file}"
 
         # Map each image file to its manufacturer as a tuple (manufacturer, file)
         file_list.append((file.split(os.path.sep)[1], file))
 
     return file_list
 
+
 def _get_all_module_image_files():
     """
     Return a list of all module-image files in the repository.
     """
     return [f for f in glob.glob('module-images/*/*') if os.path.isfile(f)]
+
 
 def _get_module_image_files():
     """
@@ -167,13 +180,16 @@ def _get_module_image_files():
 
     return file_list
 
+
 def _decimal_file_handler(uri):
     """
     Handler to work with floating decimals that fail normal validation.
     """
     with urlopen(uri) as url:
-        result = json.loads(url.read().decode("utf-8"), parse_float=decimal.Decimal)
+        result = json.loads(url.read().decode("utf-8"),
+                            parse_float=decimal.Decimal)
     return result
+
 
 def test_environment():
     """
@@ -182,6 +198,7 @@ def test_environment():
     # Validate that definition files exist
     if definition_files:
         pytest.skip("No changes to definition files found.")
+
 
 EVALUATE_ALL = False
 if any(x in PRECOMMIT_ALL_SWITCHES for x in psutil.Process(os.getppid()).cmdline()):
@@ -199,9 +216,12 @@ else:
     module_image_files = _get_all_module_image_files()
 
 if USE_LOCAL_KNOWN_SLUGS:
-    KNOWN_SLUGS = cache_operations.read_known_data(f'{ROOT_DIR}/tests/known-slugs.json')
-    KNOWN_MODULES = cache_operations.read_known_data(f'{ROOT_DIR}/tests/known-modules.json')
-    KNOWN_RACKS = cache_operations.read_known_data(f'{ROOT_DIR}/tests/known-racks.json')
+    KNOWN_SLUGS = cache_operations.read_known_data(
+        f'{ROOT_DIR}/tests/known-slugs.json')
+    KNOWN_MODULES = cache_operations.read_known_data(
+        f'{ROOT_DIR}/tests/known-modules.json')
+    KNOWN_RACKS = cache_operations.read_known_data(
+        f'{ROOT_DIR}/tests/known-racks.json')
 else:
     clone_kwargs = {
         'depth': 1,
@@ -211,12 +231,14 @@ else:
         # partial clone
         clone_kwargs['filter'] = 'blob:none'
     with tempfile.TemporaryDirectory() as temp_dir, \
-         Repo.clone_from(url=NETBOX_DT_LIBRARY_URL, to_path=temp_dir, **clone_kwargs) as repo \
-    :
+            Repo.clone_from(url=NETBOX_DT_LIBRARY_URL, to_path=temp_dir, **clone_kwargs) as repo:
         repo.git.checkout('HEAD', 'tests/*.json')
-        KNOWN_SLUGS = cache_operations.read_known_data(f'{repo.working_dir}/tests/known-slugs.json')
-        KNOWN_MODULES = cache_operations.read_known_data(f'{repo.working_dir}/tests/known-modules.json')
-        KNOWN_RACKS = cache_operations.read_known_data(f'{repo.working_dir}/tests/known-racks.json')
+        KNOWN_SLUGS = cache_operations.read_known_data(
+            f'{repo.working_dir}/tests/known-slugs.json')
+        KNOWN_MODULES = cache_operations.read_known_data(
+            f'{repo.working_dir}/tests/known-modules.json')
+        KNOWN_RACKS = cache_operations.read_known_data(
+            f'{repo.working_dir}/tests/known-racks.json')
 
 SCHEMA_REGISTRY = _generate_schema_registry()
 
@@ -226,14 +248,20 @@ SCHEMA_REGISTRY = _generate_schema_registry()
 KNOWN_MODULE_BAY_TYPES = set()
 MODULE_BAY_TYPE_SLUGS = {}
 for bay_type_file in sorted(
-    glob.glob('module-bay-types/*/*.y*ml') + glob.glob('module-bay-types/*/*/*.y*ml')
+    glob.glob('module-bay-types/*/*.y*ml') +
+    glob.glob('module-bay-types/*/*/*.y*ml')
 ):
     with open(bay_type_file) as f:
         bay_type = yaml.safe_load(f)
     # A missing manufacturer is significant: the NetBox UI importer resolves
     # bay types under the device type's manufacturer, then blank.
-    KNOWN_MODULE_BAY_TYPES.add((bay_type.get('manufacturer'), bay_type['name']))
-    MODULE_BAY_TYPE_SLUGS.setdefault(bay_type['slug'], []).append(bay_type_file)
+    KNOWN_MODULE_BAY_TYPES.add(
+        (bay_type.get('manufacturer'), bay_type['name']))
+    # NetBox enforces uniqueness on (manufacturer, slug); a blank manufacturer
+    # is its own namespace.
+    MODULE_BAY_TYPE_SLUGS.setdefault(
+        (bay_type.get('manufacturer'), bay_type['slug']), []
+    ).append(bay_type_file)
 
 # Module type profiles are the canonical definitions (netbox#20070). Their
 # embedded JSON Schemas validate each module type's attribute_data, replacing
@@ -244,13 +272,15 @@ for profile_file in sorted(glob.glob('module-type-profiles/*.y*ml')):
         profile = yaml.safe_load(f)
     MODULE_TYPE_PROFILES[profile['name']] = profile['schema']
 
+
 @pytest.mark.parametrize(('file_path', 'schema', 'change_type'), definition_files)
 def test_definitions(file_path, schema, change_type):
     """
     Validate each definition file using the provided JSON schema and check for duplicate entries.
     """
     # Check file extension. Only .yml or .yaml files are supported.
-    assert file_path.split('.')[-1] in ('yaml', 'yml'), f"Invalid file extension: {file_path}"
+    assert file_path.split('.')[-1] in ('yaml',
+                                        'yml'), f"Invalid file extension: {file_path}"
 
     # Read file
     with open(file_path) as definition_file:
@@ -283,9 +313,11 @@ def test_definitions(file_path, schema, change_type):
     # whole validation, and they carry no manufacturer/model to assert on.
     if "module-type-profiles" in file_path:
         filename = os.path.basename(file_path).rsplit('.', 1)[0]
-        if filename != definition['slug']:
+        expected = re.sub(r'[^a-z0-9]+', '-',
+                          definition['name'].lower()).strip('-')
+        if filename != expected:
             pytest.fail(
-                f"{file_path} file name is invalid. Must be the slug \"{definition['slug']}\"",
+                f"{file_path} file name is invalid. Must be the slugified name \"{expected}\"",
                 pytrace=False
             )
         return
@@ -319,14 +351,16 @@ def test_definitions(file_path, schema, change_type):
             attribute_data = definition.get("attribute_data")
             if attribute_data is not None:
                 try:
-                    Draft202012Validator(MODULE_TYPE_PROFILES[profile]).validate(attribute_data)
+                    Draft202012Validator(
+                        MODULE_TYPE_PROFILES[profile]).validate(attribute_data)
                 except ValidationError as e:
                     pytest.fail(
                         f"{file_path}: attribute_data does not match profile '{profile}': {e.message}",
                         pytrace=False
                     )
         elif definition.get("attribute_data") is not None:
-            pytest.fail(f"{file_path}: attribute_data set without a profile", pytrace=False)
+            pytest.fail(
+                f"{file_path}: attribute_data set without a profile", pytrace=False)
 
     # Validate that front-ports reference existing rear-ports
     if any(x in file_path for x in ("device-types", "module-types")):
@@ -462,17 +496,23 @@ def test_definitions(file_path, schema, change_type):
 
     # Verify the slug is valid, only if the definition type is a Device
     if this_device.isDevice:
-        assert this_device.verify_slug(KNOWN_SLUGS), pytest.fail(this_device.failureMessage, False)
+        assert this_device.verify_slug(KNOWN_SLUGS), pytest.fail(
+            this_device.failureMessage, False)
 
-    if isinstance(this_device, ModuleBayType) and len(MODULE_BAY_TYPE_SLUGS[this_device.slug]) > 1:
-        duplicates = ", ".join(sorted(MODULE_BAY_TYPE_SLUGS[this_device.slug]))
-        pytest.fail(f'{file_path} has a duplicate slug "{this_device.slug}": {duplicates}', False)
+    bay_slug_key = (this_device.manufacturer, this_device.slug) if isinstance(
+        this_device, ModuleBayType) else None
+    if bay_slug_key and len(MODULE_BAY_TYPE_SLUGS[bay_slug_key]) > 1:
+        duplicates = ", ".join(sorted(MODULE_BAY_TYPE_SLUGS[bay_slug_key]))
+        pytest.fail(
+            f'{file_path} has a duplicate slug "{this_device.slug}": {duplicates}', False)
 
     # Verify the filename is valid. Must either be the model or part_number.
-    assert verify_filename(this_device, (KNOWN_MODULES if not this_device.isDevice else None)), pytest.fail(this_device.failureMessage, False)
+    assert verify_filename(this_device, (KNOWN_MODULES if not this_device.isDevice else None)), pytest.fail(
+        this_device.failureMessage, False)
 
     # Check for duplicate components within the definition
-    assert validate_components(COMPONENT_TYPES, this_device), pytest.fail(this_device.failureMessage, False)
+    assert validate_components(COMPONENT_TYPES, this_device), pytest.fail(
+        this_device.failureMessage, False)
 
     # Check for empty quotes and fail if found
     def iterdict(var):
@@ -482,7 +522,7 @@ def test_definitions(file_path, schema, change_type):
             if isinstance(dict_value, list):
                 iterlist(dict_value)
             else:
-                if(isinstance(dict_value, str) and not dict_value):
+                if (isinstance(dict_value, str) and not dict_value):
                     pytest.fail(f'{file_path} has empty quotes', False)
 
     def iterlist(var):
@@ -494,33 +534,44 @@ def test_definitions(file_path, schema, change_type):
 
     # Check for valid power definitions
     if this_device.isDevice:
-        assert this_device.validate_power(), pytest.fail(this_device.failureMessage, False)
-        assert this_device.ensure_no_vga(), pytest.fail(this_device.failureMessage, False)
-        assert this_device.validate_child_u_height(), pytest.fail(this_device.failureMessage, False)
+        assert this_device.validate_power(), pytest.fail(
+            this_device.failureMessage, False)
+        assert this_device.ensure_no_vga(), pytest.fail(
+            this_device.failureMessage, False)
+        assert this_device.validate_child_u_height(), pytest.fail(
+            this_device.failureMessage, False)
 
     # Check for images if front_image or rear_image is True
     if (definition.get('front_image') or definition.get('rear_image')):
         # Find images for given manufacturer, with matching device slug (exact match including case)
-        manufacturer_images = [image[1] for image in image_files if image[0] == file_path.split(os.path.sep)[1] and os.path.basename(image[1]).split('.')[0] == this_device.get_slug()]
+        manufacturer_images = [image[1] for image in image_files if image[0] == file_path.split(
+            os.path.sep)[1] and os.path.basename(image[1]).split('.')[0] == this_device.get_slug()]
         if not manufacturer_images:
-            pytest.fail(f'{file_path} has Front or Rear Image set to True but no images found for manufacturer/device (slug={this_device.get_slug()})', False)
-        elif len(manufacturer_images)>2:
-            pytest.fail(f'More than 2 images found for device with slug {this_device.get_slug()}: {manufacturer_images}', False)
+            pytest.fail(
+                f'{file_path} has Front or Rear Image set to True but no images found for manufacturer/device (slug={this_device.get_slug()})', False)
+        elif len(manufacturer_images) > 2:
+            pytest.fail(
+                f'More than 2 images found for device with slug {this_device.get_slug()}: {manufacturer_images}', False)
 
         # If front_image is True, verify that a front image exists
-        if(definition.get('front_image')):
-            front_image = [image_path.split('/')[2] for image_path in manufacturer_images if os.path.basename(image_path).split('.')[1] == 'front']
+        if (definition.get('front_image')):
+            front_image = [image_path.split(
+                '/')[2] for image_path in manufacturer_images if os.path.basename(image_path).split('.')[1] == 'front']
 
             if not front_image:
-                pytest.fail(f'{file_path} has front_image set to True but no matching image found (looking for \'elevation-images{os.path.sep}{file_path.split(os.path.sep)[1]}{os.path.sep}{this_device.get_slug()}.front.ext\' but only found {manufacturer_images})', False)
+                pytest.fail(
+                    f'{file_path} has front_image set to True but no matching image found (looking for \'elevation-images{os.path.sep}{file_path.split(os.path.sep)[1]}{os.path.sep}{this_device.get_slug()}.front.ext\' but only found {manufacturer_images})', False)
 
         # If rear_image is True, verify that a rear image exists
-        if(definition.get('rear_image')):
-            rear_image = [image_path.split('/')[2] for image_path in manufacturer_images if os.path.basename(image_path).split('.')[1] == 'rear']
+        if (definition.get('rear_image')):
+            rear_image = [image_path.split(
+                '/')[2] for image_path in manufacturer_images if os.path.basename(image_path).split('.')[1] == 'rear']
 
             if not rear_image:
-                pytest.fail(f'{file_path} has rear_image set to True but no matching image found (looking for \'elevation-images{os.path.sep}{file_path.split(os.path.sep)[1]}{os.path.sep}{this_device.get_slug()}.rear.ext\' but only found {manufacturer_images})', False)
+                pytest.fail(
+                    f'{file_path} has rear_image set to True but no matching image found (looking for \'elevation-images{os.path.sep}{file_path.split(os.path.sep)[1]}{os.path.sep}{this_device.get_slug()}.rear.ext\' but only found {manufacturer_images})', False)
     iterdict(definition)
+
 
 @pytest.mark.parametrize('file_path', module_image_files)
 def test_module_images(file_path):
@@ -544,7 +595,8 @@ def test_module_images(file_path):
     # Valid image extension
     ext = image_file.rsplit('.', 1)[-1].lower()
     if ext not in IMAGE_FILETYPES:
-        pytest.fail(f"Invalid image file extension in {file_path}", pytrace=False)
+        pytest.fail(
+            f"Invalid image file extension in {file_path}", pytrace=False)
 
     # Filename must follow <module-name>.(front|rear).<ext> pattern
     match = re.match(r'^(.+)\.(front|rear)\.[^.]+$', image_file, re.IGNORECASE)
@@ -556,7 +608,8 @@ def test_module_images(file_path):
     module_name = match.group(1)
 
     # Corresponding module-type YAML must exist
-    yaml_path = os.path.join('module-types', manufacturer, f'{module_name}.yaml')
+    yaml_path = os.path.join(
+        'module-types', manufacturer, f'{module_name}.yaml')
     yml_path = os.path.join('module-types', manufacturer, f'{module_name}.yml')
     if not (os.path.isfile(yaml_path) or os.path.isfile(yml_path)):
         pytest.fail(
@@ -567,7 +620,8 @@ def test_module_images(file_path):
     # Maximum 2 images per module (one front, one rear)
     vendor_dir = os.path.join('module-images', manufacturer)
     if os.path.isdir(vendor_dir):
-        images = [f for f in os.listdir(vendor_dir) if f.startswith(module_name + '.')]
+        images = [f for f in os.listdir(
+            vendor_dir) if f.startswith(module_name + '.')]
         if len(images) > 2:
             pytest.fail(
                 f"Maximum 2 images per module type. "
