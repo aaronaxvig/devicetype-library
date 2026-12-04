@@ -5,6 +5,29 @@ schema:
   type: object
   additionalProperties: false
   properties:
+    kind:
+      type: string
+      title: Adapter kind
+      enum:
+        - nic
+        - hba
+        - hca
+        - dpu
+    offloads:
+      type: array
+      title: Hardware offloads
+      items:
+        type: string
+        enum:
+          - rdma
+          - roce
+          - sr-iov
+          - tcp-offload
+          - iscsi-offload
+          - fcoe
+          - ipsec
+          - tls
+          - ptp
     pcie_generation:
       type: integer
       title: PCIe generation
