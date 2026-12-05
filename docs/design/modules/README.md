@@ -33,8 +33,8 @@ This document sketches the devicetype-library stepping into that role:
 
 1. A new `module-type-profiles/` directory holding **canonical, library-curated
    profiles** as first-class objects.
-2. Reorganizing `module-bay-types/` **by profile**, so bay compatibility and
-   module classification share one vocabulary.
+2. Dropping the `Generic` manufacturer from `module-bay-types/`:
+   industry-standard bay types have no manufacturer and sit at the root.
 3. Replacing the hardcoded profile enum and duplicated `$defs` in
    `schema/moduletype.json` with **dynamic validation against the profile
    files themselves**.

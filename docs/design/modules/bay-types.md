@@ -21,20 +21,28 @@ expansion cards alike; an M.2 bay
 type accepts storage or network modules. The NetBox UI does not group bay
 types by any such taxonomy in the first place.
 
-Therefore the profile directories under `module-bay-types/` are a **soft,
-human-facing organizational taxonomy only** — they carry no schema field and
-no validation rules:
+### Decision: no profile folders under `module-bay-types/`
 
-- Each bay type file lives in the directory of its **dominant/obvious**
-  profile (transceiver cages → `transceiver/`, PSU cages → `power-supply/`);
-  genuinely multi-purpose bay types (`pcie-x16`, `m2-slot`) go wherever
-  maintainers find most legible, or `other/`.
-- Placement is never cross-checked against module-type `profile:`
-  declarations. A `profile: Accelerator` module may reference bay types from any
-  folder.
-- Combo cages remain expressed as multiple bay types on one module bay
-  (e.g. `module_bay_types: [SFP, SFP+]`), which works regardless of
-  folder taxonomy.
+`module-bay-types/` is flat: manufacturer-less bay types at the root and
+proprietary ones under a manufacturer folder, matching `module-types/`.
+
+An earlier revision grouped bay types into folders named after profiles
+(`cpu/`, `transceiver/`, `power-supply/`, …) as a soft taxonomy. It was
+dropped because:
+
+- The folders read as a relationship to `module-type-profiles/` that does not
+  exist, which is exactly the confusion the many-to-many model avoids.
+- One folder per file cannot express many-to-many. M.2 keys sat under
+  `expansion-card/` though M.2 M-key bays mostly hold drives; U.2 sat under
+  `drives/` though U.2 slots also take NVMe accelerators.
+- A manufacturer's bay types were scattered across profile folders (Juniper's
+  four lived under `fan/`, `power-supply/`, `line-card/` and
+  `route-processor/`).
+- Names already group themselves when sorted (`lga-*`, `ddr4-*`, `m2-*`,
+  `pcie-*`, `sxm*`, `sfp*`).
+
+Combo cages remain expressed as multiple bay types on one module bay
+(e.g. `module_bay_types: [SFP, SFP+]`).
 
 ## Compatibility and slug rules
 
@@ -64,43 +72,29 @@ devicetype-library/
 │   ├── transceiver.yaml
 │   └── <new profiles as needed>.yaml
 │
-├── module-bay-types/                # REORG: <profile>/[<manufacturer>/]<bay-type>.yaml
-│   │                                #   soft taxonomy, no schema field/validation
-│   │                                #   YAML at a profile root = manufacturer unset
-│   ├── transceiver/                 # industry-standard cages: all manufacturer-less
-│   │   ├── sfp.yaml
-│   │   ├── sfp-plus.yaml
-│   │   ├── sfp28.yaml
-│   │   ├── qsfp-plus.yaml
-│   │   ├── qsfp28.yaml
-│   │   └── qsfp-dd.yaml
-│   ├── expansion-card/              # PCIe/M.2 serving accelerators/adapters/etc.
-│   ├── accelerator/                 # SXM accelerator sockets
-│   │   ├── sxm.yaml
-│   │   ├── sxm2.yaml
-│   │   ├── sxm3.yaml
-│   │   ├── sxm4.yaml
-│   │   └── sxm5.yaml
-│   ├── power-supply/                # vendor-proprietary: manufacturer subdirs
-│   │   ├── Extreme Networks/xn-pwr-800w.yaml
-│   │   └── Juniper/mx304-psu.yaml
-│   ├── fan/
-│   │   ├── Extreme Networks/xn-fan-001.yaml
-│   │   └── Juniper/mx304-fan.yaml
-│   ├── line-card/                   # library-authored profile (candidate)
-│   │   └── Juniper/mx304-lmic.yaml
-│   └── other/                       # no obvious dominant profile
-│       └── Juniper/mx304-re.yaml    #   description notes the candidate profile
+├── module-bay-types/                # [<manufacturer>/]<bay-type>.yaml
+│   ├── sfp.yaml                     # industry-standard: manufacturer unset, at root
+│   ├── sfp-plus.yaml
+│   ├── qsfp28.yaml
+│   ├── pcie-x16.yaml
+│   ├── sxm5.yaml
+│   ├── …
+│   ├── Extreme Networks/            # proprietary: manufacturer folder
+│   │   ├── xn-fan-001.yaml
+│   │   └── xn-pwr-800w.yaml
+│   └── Juniper/
+│       ├── mx304-fan.yaml
+│       ├── mx304-lmic.yaml
+│       ├── mx304-psu.yaml
+│       └── mx304-re.yaml
 │
 ├── module-types/                    # profile: + attribute_data (already exist)
 └── device-types/                    # module-bays[].module_bay_types: [names] (unchanged)
 ```
 
-Each profile directory holds **both** manufacturer subdirectories and
-manufacturer-less YAML files at its own root — there is no `Generic/`
-subdirectory. Industry-standard form factors (transceiver cages, PCIe/M.2
-slots, DIMM slots) are inherently vendor-neutral, so they belong at the
-profile root rather than duplicated under a `Generic/` folder.
+There is no `Generic/` folder. Industry-standard form factors (transceiver
+cages, PCIe/M.2 slots, DIMM slots) are inherently vendor-neutral, so they sit
+at the root with no manufacturer.
 
 Device types reference bay types **by name**, not path, so the reorg is
 non-breaking for existing consumers.
@@ -111,12 +105,12 @@ Proprietary slot designations carry a `manufacturer`; industry-standard ones
 leave it **unset**:
 
 ```yaml
-# module-bay-types/transceiver/qsfp28.yaml   — no manufacturer
+# module-bay-types/qsfp28.yaml   — no manufacturer
 name: QSFP28
 slug: qsfp28
 description: QSFP28 pluggable transceiver form factor
 
-# module-bay-types/power-supply/Extreme Networks/xn-pwr-800w.yaml
+# module-bay-types/Extreme Networks/xn-pwr-800w.yaml
 name: XN-PWR-800W
 slug: xn-pwr-800w
 manufacturer: Extreme Networks
@@ -146,15 +140,6 @@ Consequences to handle during implementation:
   NetBox's `(manufacturer, slug)` constraint being null-friendly.
 - `tests/definitions_test.py`: bay-type resolution changes from
   "manufacturer **or Generic**" to "manufacturer **or blank**".
-
-### The `other/` bucket
-
-Bay types with no obvious dominant profile — genuinely multi-purpose cages,
-or classes we haven't authored a profile for yet — go in
-`module-bay-types/other/`. For the latter, each entry's `description` should
-state what class of module the bay accepts, making `other/` a light work
-queue for new profiles (e.g. `MX304-RE` → candidate `route-processor`
-profile). We deliberately do **not** create "mixed"/"unknown" profiles.
 
 ### Who the manufacturer describes
 

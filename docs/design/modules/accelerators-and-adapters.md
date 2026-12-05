@@ -198,7 +198,7 @@ Decisions:
 - **Manufacturer-less.** SXM is Nvidia's design, but system vendors (Supermicro, Dell and others) build servers around
   Nvidia HGX boards. Bay types resolve against the **device's own manufacturer or blank**, so a bay type scoped to
   Nvidia could not be referenced from those devices. OAM is an open standard.
-- **Folder:** a new `module-bay-types/accelerator/` (the folder taxonomy is soft). Slugs have no prefix (`sxm5`,
+- **Location:** the `module-bay-types/` root, since they have no manufacturer. Slugs have no prefix (`sxm5`,
   `oam`), and filenames equal the slug.
 - **Be specific.** Each SXM generation is its own bay type, because the sockets are not interchangeable.
 
@@ -231,7 +231,7 @@ Decisions:
 1. **Done:** add `module-type-profiles/accelerator.yaml` and `network-adapter.yaml`; remove `gpu.yaml`. The
    `expansion-card.yaml` profile remains while the retirement decision is open.
 2. **Done:** migrate the existing modules per the table. The two Quadros retain their data.
-3. **Partial:** add verified SXM through SXM5 under `module-bay-types/accelerator/`; verify SXM6, OAM and MXM before
+3. **Partial:** add verified SXM through SXM5 at the `module-bay-types/` root; verify SXM6, OAM and MXM before
    adding them.
 4. **Done:** update profile documentation and options by hand; there is no generator for `docs/modules/type-profiles.md`.
 5. **Done:** stage new files before running the targeted definition tests; they validate staged or committed changes.

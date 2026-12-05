@@ -8,12 +8,13 @@ keeps the vocabulary consistent: every `module_bay_types` reference must resolve
 ## Where definitions live
 
 ```text
-module-bay-types/<group>/<bay-type>.yaml                  # no manufacturer
-module-bay-types/<group>/<Manufacturer>/<bay-type>.yaml   # proprietary bay
+module-bay-types/<bay-type>.yaml                  # no manufacturer
+module-bay-types/<Manufacturer>/<bay-type>.yaml   # proprietary bay
 ```
 
-The `<group>` folders (`cpu`, `memory`, `transceiver`, and so on) are only a way of organizing files. They do not affect
-validation, and a bay type may suit modules from several profiles. A PCIe bay accepts accelerators, network adapters and other expansion cards alike.
+Bay types are not grouped by profile. A bay type may suit modules from several profiles: a PCIe bay accepts
+accelerators, network adapters and other expansion cards alike. The tests check that a file at the root has no
+`manufacturer` and that a file in a manufacturer folder names that manufacturer.
 
 ## Fields
 

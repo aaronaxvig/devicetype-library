@@ -61,7 +61,7 @@ modules were written from memory and should be checked against datasheets.
   such as 0.5 m and DWDM wavelengths such as 1552.52 nm are fractional.
 - Bay types cover current and legacy form factors, including fixed-mount ones
   (SFF, 1x9, 300-pin MSA). `CPAK` is Cisco-specific, so it carries a
-  manufacturer (`cisco-cpak`, under `module-bay-types/transceiver/Cisco/`).
+  manufacturer (`cisco-cpak`, under `module-bay-types/Cisco/`).
 - Every example module sets `module_bay_types`. The Cisco examples cover DAC,
   AOC, BiDi, single-mode, multimode and 100 Mbps optics. Part numbers and
   specs were written from memory and should be checked against datasheets.
@@ -80,8 +80,7 @@ modules were written from memory and should be checked against datasheets.
 
 ### Storage drive
 
-The profile was renamed from `Hard disk` (`module-type-profiles/storage-drive.yaml`,
-bay types under `module-bay-types/drives/`).
+The profile was renamed from `Hard disk` (`module-type-profiles/storage-drive.yaml`).
 
 - `type` (hdd/ssd/hybrid), `protocol` (sata/sas/nvme/pata/scsi/fc) and
   `size_gb` are required. Protocol is only partly implied by the bay: a plain

@@ -269,6 +269,16 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
     # same convention as device and module types: the filename is the local
     # bay slug, while the manufacturer-qualified slug provides uniqueness.
     if "module-bay-types" in device.file_path:
+        # Root files are manufacturer-less; a manufacturer folder must match
+        # the file's manufacturer.
+        folder = os.path.basename(head)
+        expected_folder = device.manufacturer or "module-bay-types"
+        if folder != expected_folder:
+            if device.manufacturer:
+                device.failureMessage = f'{device.file_path} must be in the "module-bay-types/{device.manufacturer}/" folder'
+            else:
+                device.failureMessage = f'{device.file_path} has no manufacturer, so it must be at the module-bay-types root'
+            return False
         expected = device.slug.casefold()
         if device.manufacturer:
             manufacturer = re.sub(r"[^a-z0-9]+", "-",

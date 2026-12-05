@@ -9,7 +9,7 @@ Tooling changes, open questions and what landed in the pilot. Part of the [modul
 | `schema/modulebaytype.json` | no `profile` field (folders are taxonomy only, not modeled); `manufacturer` moved out of `required` (blank = industry-standard, per #5035); optionally add `color` to match NetBox's `ModuleBayType` |
 | `schema/moduletypeprofile.json` | new; wired into `tests/test_configuration.py` mapping |
 | `schema/moduletype.json` | delete hardcoded `profile` enum + duplicated `$defs`; profile names validated dynamically against `module-type-profiles/` |
-| `tests/definitions_test.py` | glob `module-bay-types/**/*.y*ml` (profile root files + one subdir level); bay-type reference resolution changed from "manufacturer or Generic" to "manufacturer or blank"; `attribute_data` validated against the profile file's JSON Schema (`jsonschema` already in requirements) |
+| `tests/definitions_test.py` | glob `module-bay-types/*.y*ml` and `module-bay-types/*/*.y*ml` (root files + manufacturer folders); bay-type reference resolution changed from "manufacturer or Generic" to "manufacturer or blank"; `attribute_data` validated against the profile file's JSON Schema (`jsonschema` already in requirements) |
 | `scripts/` | one-time move script (reorg + strip `manufacturer: Generic`, reslug); `fix-slugs.py` / `align-filenames-models.py` updated for the extra directory depth and optional manufacturer (no profile export script: NetBox imports the YAML directly) |
 | `README.md` / `CONTRIBUTING.md` | document profiles as first-class library objects |
 
@@ -57,23 +57,20 @@ Decisions baked into the schemas (beyond the design in [Profile schemas](profile
 - **Accelerator**: PCIe split into `pcie_generation` + `pcie_lanes`; expanded
   for memory, compute, interconnect and cooling properties.
 
-### `module-bay-types/` — reorganized by profile
+### `module-bay-types/` — flat, manufacturer folders for proprietary bays
 
-```text
-fan/Extreme Networks/xn-fan-001.yaml
-fan/Juniper/mx304-fan.yaml
-line-card/Juniper/mx304-lmic.yaml        (was Juniper/, → Line card profile)
-power-supply/Extreme Networks/xn-pwr-800w.yaml
-power-supply/Juniper/mx304-psu.yaml
-route-processor/Juniper/mx304-re.yaml    (was Juniper/, → Route processor profile)
-transceiver/{sfp,sfp+,sfp28,qsfp+,qsfp28,qsfp-dd}.yaml   (manufacturer-less, at root)
-```
+Industry-standard bay types sit at the root with no manufacturer; proprietary
+ones (Cisco, Dell, Extreme Networks, Juniper, OpenSprinkler, Panduit) sit under
+a manufacturer folder. The pilot first grouped them into profile folders; that
+was dropped (see [the decision](bay-types.md#decision-no-profile-folders-under-module-bay-types)).
+The tests check that a root file has no `manufacturer` and that a manufacturer
+folder matches the file's `manufacturer`.
 
 - The six transceiver cages lost `manufacturer: Generic` and their
   `generic-` slug prefix (now `sfp`, `sfp-plus`, …). Filenames equal the
   slug (`sfp-plus.yaml`), since NetBox slugs cannot contain `+`.
-- No `other/` folder was needed — every current bay type had a home (LMIC and
-  RE drove the two new profiles).
+- `sTRX4.yaml` and `sWRX8.yaml` were renamed to `strx4.yaml` and `swrx8.yaml`
+  to match their slugs.
 - Manufacturer-less SXM through SXM5 accelerator bay types were added;
   SXM6, OAM and MXM remain unverified and are not included.
 

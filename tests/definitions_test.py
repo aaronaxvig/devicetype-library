@@ -34,11 +34,12 @@ def _get_definition_files():
         assert schema, f"Schema definition for {path} is empty!"
 
         # Map each definition file to its schema as a tuple (file, schema)
-        # module-bay-types nests one extra level deep (profile folders may
-        # contain manufacturer subdirectories); module-type-profiles are flat.
+        # module-bay-types holds manufacturer-less bay types at its root and
+        # proprietary ones under manufacturer folders; module-type-profiles
+        # are flat.
         if path == 'module-bay-types':
             files = sorted(
-                glob.glob(f"{path}/*/*.y*ml") + glob.glob(f"{path}/*/*/*.y*ml")
+                glob.glob(f"{path}/*.y*ml") + glob.glob(f"{path}/*/*.y*ml")
             )
         elif path == 'module-type-profiles':
             files = sorted(glob.glob(f"{path}/*.y*ml"))
@@ -242,14 +243,14 @@ else:
 
 SCHEMA_REGISTRY = _generate_schema_registry()
 
-# module-bay-types nest by profile folder: bay types at the profile root carry
-# no manufacturer (industry-standard slots, see devicetype-library#5035), while
-# vendor-proprietary slots live one level deeper under a manufacturer folder.
+# Bay types at the module-bay-types root carry no manufacturer (industry-standard
+# slots, see devicetype-library#5035); vendor-proprietary slots live under a
+# manufacturer folder.
 KNOWN_MODULE_BAY_TYPES = set()
 MODULE_BAY_TYPE_SLUGS = {}
 for bay_type_file in sorted(
-    glob.glob('module-bay-types/*/*.y*ml') +
-    glob.glob('module-bay-types/*/*/*.y*ml')
+    glob.glob('module-bay-types/*.y*ml') +
+    glob.glob('module-bay-types/*/*.y*ml')
 ):
     with open(bay_type_file) as f:
         bay_type = yaml.safe_load(f)
