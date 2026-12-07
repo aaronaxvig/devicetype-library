@@ -11,4 +11,3 @@ attribute_data:
   clock_base_mhz: 4200
   clock_turbo_mhz: 5700
   tdp_w: 120
-comments: '[List of AMD Epyc processors](https://en.wikipedia.org/wiki/List_of_AMD_Epyc_processors)'

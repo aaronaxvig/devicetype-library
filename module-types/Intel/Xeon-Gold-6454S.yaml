@@ -11,4 +11,3 @@ attribute_data:
   clock_base_mhz: 2200
   clock_turbo_mhz: 3400
   tdp_w: 270
-comments: '[Sapphire Rapids](https://en.wikipedia.org/wiki/Sapphire_Rapids)'
