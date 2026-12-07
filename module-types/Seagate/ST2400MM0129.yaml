@@ -2,7 +2,7 @@
 manufacturer: Seagate
 model: ST2400MM0129
 description: Exos 10E2400 2.4TB 10K RPM SAS 12Gb/s 2.5-inch enterprise HDD
-module_bay_types: [2.5-inch drive bay]
+module_bay_types: [2.5-inch SAS]
 profile: Storage drive
 attribute_data:
   type: hdd

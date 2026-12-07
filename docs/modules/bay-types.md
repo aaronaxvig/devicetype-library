@@ -56,7 +56,22 @@ The name is looked up first under the device or module's own manufacturer, then 
 There is no fallback to a `Generic` manufacturer.
 
 Be as specific as the hardware is. Electrically incompatible variants are separate bay types (for example `DDR4 RDIMM
-288-pin` and `DDR4 UDIMM 288-pin`), and a bay should list only what it genuinely accepts. A plain `2.5-inch drive bay`
-takes SATA or SAS drives, while NVMe drives need a bay such as `U.2` or `M.2 2280 M-key`.
+288-pin` and `DDR4 UDIMM 288-pin`), and a bay should list only what it genuinely accepts.
+
+Where a smaller part fits a larger slot, the bay lists every type it accepts:
+
+- **PCIe**: bay types combine connector size and bracket height (`PCIe x8` is full-height, `PCIe x8 LP` low-profile). A
+  slot lists every connector size up to its own, at its own height: a full-height x16 slot lists `[PCIe x1, PCIe x4,
+  PCIe x8, PCIe x16]`. A card lists its own connector size at each bracket height it ships with: a low-profile x8 NIC
+  with both brackets lists `[PCIe x8, PCIe x8 LP]`.
+- **Drives**: bay types name the drive (`2.5-inch SATA`, `2.5-inch SAS`, `3.5-inch SATA`, `3.5-inch SAS`, `U.2`, `U.3`),
+  and a drive lists exactly one. A bay lists the drives that fit and that the device can connect: for a hot-swap bay,
+  what the backplane accepts (a SAS backplane lists `[2.5-inch SATA, 2.5-inch SAS]`); for a cabled mount, what the
+  onboard ports support. If unknown, list every drive type of that size.
+- **Size adapters** are module types with their own module bays. A 2.5-inch to 3.5-inch converter or bracket lists the
+  3.5-inch drive types it fits (`[3.5-inch SATA, 3.5-inch SAS]`), and its inner bay lists the 2.5-inch drive types it
+  holds. Drive sleds and caddies that do not change the drive size are not modeled.
+- **Front bays**: `3.5-inch front bay` and `5.25-inch front bay` are front-accessible mounts for optical, tape and floppy
+  drives, card readers, panels and adapters. `1.8-inch drive bay` and `5.25-inch drive bay` are internal mounts.
 
 For the design reasoning, see the [bay type design notes](../design/modules/bay-types.md).

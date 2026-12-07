@@ -1,0 +1,17 @@
+---
+manufacturer: StarTech
+model: BRACKETFDBK
+part_number: BRACKETFDBK
+description: 3.5-inch to 5.25-inch front bay mounting bracket for floppy drives, card readers and panels
+module_bay_types: [5.25-inch front bay]
+weight: 68
+weight_unit: g
+module-bays:
+  - name: '{module} 3.5-inch front bay'
+    position: '1'
+    module_bay_types:
+      - 3.5-inch front bay
+comments: >-
+  Passive bracket. The manufacturer states it is not compatible with 3.5-inch
+  hard drives.
+  [StarTech BRACKETFDBK datasheet](https://media.startech.com/cms/pdfs/bracketfdbk_datasheet.pdf)

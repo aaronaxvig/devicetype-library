@@ -1,0 +1,15 @@
+---
+manufacturer: Micro Connectors
+model: L02-HD2535
+part_number: L02-HD2535
+description: 2.5-inch to 3.5-inch SATA HDD/SSD converter
+module_bay_types: [3.5-inch SATA]
+module-bays:
+  - name: '{module} 2.5-inch drive'
+    position: '1'
+    module_bay_types:
+      - 2.5-inch SATA
+comments: >-
+  Plastic open-frame converter that presents a 2.5-inch SATA drive with
+  standard 3.5-inch dimensions. SATA up to 6 Gbps, drives 7 or 9.5 mm high.
+  [Micro Connectors L02-HD2535](https://www.microconnectors.com/2-5-to-3-5-hdd-ssd-converter/)

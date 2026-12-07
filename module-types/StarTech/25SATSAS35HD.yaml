@@ -1,0 +1,19 @@
+---
+manufacturer: StarTech
+model: 25SATSAS35HD
+part_number: 25SATSAS35HD
+description: 2.5-inch to 3.5-inch SATA/SAS drive adapter; relocates the connector for 3.5-inch hot-swap bays
+module_bay_types: [3.5-inch SATA, 3.5-inch SAS]
+weight: 224
+weight_unit: g
+module-bays:
+  - name: '{module} 2.5-inch drive'
+    position: '1'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+comments: >-
+  Presents a 2.5-inch drive as a 3.5-inch drive: SATA host connector at the
+  standard 3.5-inch position, SFF-8482 drive connector inside. SATA and SAS up
+  to 6 Gbps, drives 7 to 15 mm high, hot-swap capable.
+  [StarTech 25SATSAS35HD datasheet](https://media.startech.com/cms/pdfs/25satsas35hd_datasheet.pdf)

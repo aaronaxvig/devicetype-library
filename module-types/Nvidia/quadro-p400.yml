@@ -2,10 +2,10 @@
 profile: Accelerator
 manufacturer: Nvidia
 model: Quadro P400
-module_bay_types: [PCIe x16]
+module_bay_types: [PCIe x16, PCIe x16 LP]
 attribute_data:
   cooling: active
-  slot_width: 1
+  slots_occupied: 1
   pcie_generation: 3
   pcie_lanes: 16
   memory_size_gb: 2

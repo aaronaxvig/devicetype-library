@@ -3,4 +3,4 @@ manufacturer: Samsung
 model: PM883 3.84TB
 part_number: MZ7LH3T8HMLT-00005
 description: 3.84TB enterprise SATA SSD, 2.5-inch
-module_bay_types: [2.5-inch drive bay]
+module_bay_types: [2.5-inch SATA]

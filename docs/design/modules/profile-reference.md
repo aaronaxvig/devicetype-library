@@ -24,7 +24,7 @@ Per-profile notes and the comparison with NetBox's in-box profiles. Part of the 
   `transfer_rate_gbps`, `endurance_dwpd` (ssd only).
 - **Accelerator** — renamed and widened from GPU. PCIe interface is split
   into `pcie_generation` + `pcie_lanes`; optional properties cover memory,
-  dense compute, interconnect, cooling and slot width.
+  dense compute, interconnect, cooling and slots occupied.
 - **Network adapter** — add-in NIC, HBA, HCA and DPU profile. `kind`
   distinguishes adapter classes; ports and speeds remain in interfaces.
   `Expansion card` remains available for other cards. See
@@ -83,13 +83,14 @@ modules were written from memory and should be checked against datasheets.
 The profile was renamed from `Hard disk` (`module-type-profiles/storage-drive.yaml`).
 
 - `type` (hdd/ssd/hybrid), `protocol` (sata/sas/nvme/pata/scsi/fc) and
-  `size_gb` are required. Protocol is only partly implied by the bay: a plain
-  2.5-inch bay holds SATA or SAS drives (SAS backplanes take SATA too), while
-  NVMe can go in M.2, U.2, etc. `U.3` bays are tri-mode and accept all three.
+  `size_gb` are required. Protocol is also carried by the drive's bay type for
+  2.5- and 3.5-inch drives (`2.5-inch SATA`, `3.5-inch SAS`, `U.2`, …), but not
+  for M.2 or EDSFF, so the attribute stays. See the
+  [drive bay decision](bay-types.md#decision-drive-bay-types-are-named-after-the-drive).
 - `rpm` is rejected on SSDs and `endurance_dwpd` on HDDs.
   Endurance is DWPD because the library leans toward enterprise drives.
 - `interface_speed_gbps` is the nominal host link rate, not throughput.
-- New bay types: 1.8-inch drive bay, U.2, U.3, E1.S, E1.L, E3.S, E3.L. M.2
+- New bay types: 2.5-inch SATA/SAS, 3.5-inch SATA/SAS, 1.8-inch drive bay, U.2, U.3, E1.S, E1.L, E3.S, E3.L. M.2
   and mSATA bays remain under `expansion-card/`.
 - Example modules: two Seagate Exos HDDs, a Samsung PM1733 NVMe SSD and a
   Samsung PM883 SATA SSD. Part numbers and specs are from memory and need
@@ -133,7 +134,7 @@ Legend: **R** = required.
 | none | `thread_count`, `tdp_w` | Hyperthreading and TDP are what capacity planning actually asks for. |
 | none | no socket property | Implied by the bay type (`LGA 1200`, `SP5`, ...). |
 
-### Memory
+### Memory (NetBox comparison)
 
 | NetBox | Library | Note |
 |---|---|---|
@@ -148,14 +149,14 @@ Legend: **R** = required.
 | NetBox | Library | Note |
 |---|---|---|
 | profile name `Hard disk` | `Storage drive` | Most drives in the library are SSDs, so "Hard disk" misleads. This is the one deliberate departure from principle 4: it means NetBox's `Hard disk` profile is not replaced and can coexist or be deleted by the user. |
-| `type` (enum HD/SSD/NVME, default SSD) | `type` (enum hdd/ssd/hybrid, **R**) + `protocol` (enum sata/sas/nvme/pata/scsi/fc, **R**) | NetBox mixes the storage medium with the interface. NVMe is a protocol, not a medium. Protocol is required for every drive. The bay only partly implies it: a plain 2.5-inch bay holds SATA or SAS drives, NVMe can go in M.2, U.2, etc., and `U.3` accepts all three. |
+| `type` (enum HD/SSD/NVME, default SSD) | `type` (enum hdd/ssd/hybrid, **R**) + `protocol` (enum sata/sas/nvme/pata/scsi/fc, **R**) | NetBox mixes the storage medium with the interface. NVMe is a protocol, not a medium. Protocol is required for every drive. The bay type implies it for 2.5- and 3.5-inch drives (`2.5-inch SATA`, `U.2`, …) but not for M.2 or EDSFF. |
 | `size` (integer GB, **R**) | `size_gb` (number, **R**) | Number allows fractional capacities; decimal GB as marketed. |
 | `speed` (integer, RPM) | `rpm` (integer) | Renamed for clarity. Schema rejects it on SSDs. |
 | none | `interface_speed_gbps` | Nominal host link rate (6 for SATA III, 12 for SAS-3), not sustained throughput. |
 | none | `endurance_dwpd` | Drive writes per day, the figure enterprise datasheets quote. TBW is not recorded: converting needs the warranty length. Schema rejects it on HDDs. |
-| none | no form factor | Implied by the drive bay type (`2.5-inch drive bay`, `M.2 2280 M-key`, `U.2`, `E1.S`). |
+| none | no form factor | Implied by the drive bay type (`2.5-inch SATA`, `M.2 2280 M-key`, `U.2`, `E1.S`). |
 
-### Power supply
+### Power supply (NetBox comparison)
 
 | NetBox | Library | Note |
 |---|---|---|
@@ -179,7 +180,7 @@ Legend: **R** = required.
 | `interface` (enum of four PCIe strings) | `pcie_generation` (integer) + `pcie_lanes` (enum 1-32) | A fixed list of strings cannot cover PCIe 3.0 x16 or 5.0 x8. Two independent fields can. |
 | `gpu` (free string) | none | Redundant with the module's model and part number. |
 | `memory` (integer GB, **R**) | `memory_size_gb` (number) | Unit in key; optional to support edge accelerators without on-board memory. |
-| none | `memory_type`, `memory_bandwidth_gbs`, `fp16_tflops`, `int8_tops`, `interconnect`, `tdp_w`, `cooling`, `slot_width` | All optional; compute figures are dense-only. |
+| none | `memory_type`, `memory_bandwidth_gbs`, `fp16_tflops`, `int8_tops`, `interconnect`, `tdp_w`, `cooling`, `slots_occupied` | All optional; compute figures are dense-only. |
 
 Examples include NVIDIA H100 SXM and H100 NVL GPUs, plus Intel's Gaudi 3 PCIe
 AI accelerator. Product-specific values are linked to manufacturer pages in
@@ -201,7 +202,7 @@ each module definition.
 | none | `offloads` (enum array) | Optional; record only when verified from product documentation. |
 | none | `pcie_generation`, `pcie_lanes`, `tdp_w` | Optional PCIe and power details. Port counts and speeds remain on interfaces. |
 
-### Transceiver
+### Transceiver (NetBox comparison)
 
 | NetBox | Library | Note |
 |---|---|---|

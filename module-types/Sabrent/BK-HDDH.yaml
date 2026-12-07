@@ -1,0 +1,27 @@
+---
+manufacturer: Sabrent
+model: BK-HDDH
+part_number: BK-HDDH
+description: 2.5-inch to 3.5-inch steel mounting bracket for two 2.5-inch drives
+module_bay_types: [3.5-inch SATA, 3.5-inch SAS]
+weight: 3.2
+weight_unit: oz
+module-bays:
+  - name: '{module} 2.5-inch drive 1'
+    position: '1'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+      - U.2
+      - U.3
+  - name: '{module} 2.5-inch drive 2'
+    position: '2'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+      - U.2
+      - U.3
+comments: >-
+  Passive SECC steel bracket; drives are cabled directly, so the inner bays
+  accept any 2.5-inch drive. Fits screw-on or tool-less 3.5-inch bays.
+  [Sabrent BK-HDDH](https://sabrent.com/products/bk-hddh)

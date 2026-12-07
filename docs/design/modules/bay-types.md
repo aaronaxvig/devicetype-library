@@ -44,6 +44,86 @@ dropped because:
 Combo cages remain expressed as multiple bay types on one module bay
 (e.g. `module_bay_types: [SFP, SFP+]`).
 
+### Decision: PCIe bay types encode connector size and bracket height
+
+PCIe fit has two physical dimensions: the connector (a card fits a slot of
+its size or larger) and the bracket (full-height or low-profile). NetBox
+matches a module to a bay when their bay type lists share any entry, which
+cannot express "this size or smaller", so the lists carry it:
+
+- Bay types are `PCIe x1`, `PCIe x4`, `PCIe x8` and `PCIe x16` (full-height
+  bracket) plus `PCIe x1 LP` … `PCIe x16 LP` (low-profile bracket). There is
+  no x32 type: the connector is in the spec but did not ship in practice.
+- **The slot lists every connector size it accepts** at its own height. A
+  full-height x16 slot lists `[PCIe x1, PCIe x4, PCIe x8, PCIe x16]`.
+- **The card lists the heights it ships brackets for** at its own connector
+  size. A low-profile x8 NIC shipped with both brackets lists
+  `[PCIe x8, PCIe x8 LP]`; a full-height x16 GPU lists `[PCIe x16]`. A card
+  without a given bracket cannot be secured in that slot, so it omits it.
+- Electrical lane width (an x16 slot wired x8) does not affect fit and is not
+  in the bay type; record it in the bay's name or description. Card length
+  and thickness are also left out to avoid multiplying types; the
+  Accelerator profile carries thickness as `slots_occupied`.
+
+### Decision: drive bay types are named after the drive
+
+Drive bay types name the drive's size and interface, and each drive lists
+exactly one: `2.5-inch SATA`, `2.5-inch SAS`, `3.5-inch SATA`,
+`3.5-inch SAS`, `U.2`, `U.3`, plus the EDSFF types (`E1.S`, `E3.S`, …).
+All expansion happens on the bay: a drive has one connector and cannot know
+which devices will connect it, while the device's backplane or ports are what
+limit the choice.
+
+**A drive bay lists the drive types that physically fit and that the device
+can connect:**
+
+- A **hot-swap bay** has its connector in the bay, so the backplane decides.
+  A SATA-only backplane lists `[2.5-inch SATA]`; a SAS backplane lists
+  `[2.5-inch SATA, 2.5-inch SAS]`; a tri-mode backplane adds `U.3` (and `U.2`
+  where the platform supports it).
+- A **cabled mount** has no connector; the cable can run to any port. It
+  lists what the device's onboard ports and controllers connect: a board with
+  only SATA ports lists `[2.5-inch SATA]`, one with a SAS controller adds
+  `2.5-inch SAS`, one with SFF-8639 connectors adds `U.2`. Where storage
+  controllers are build-to-order, list what the documented options support.
+  If unknown, list every drive type of that size.
+- Add-in HBAs are not anticipated. A user who fits one edits the bay in
+  their own NetBox; the library describes the device as shipped.
+- 2.5-inch drives in 3.5-inch bays need an adapter and are not listed on
+  the bay; the adapter is modeled instead (below). Drive height (7, 9.5,
+  15 mm) is not encoded.
+
+The former mount-only `2.5-inch drive bay` and `3.5-inch drive bay` types
+were removed: keeping them would have made every drive list both a mount type
+and an interface type. `1.8-inch drive bay` and `5.25-inch drive bay` remain
+mount-only, as they rarely carry a connector and hold few modeled modules.
+`5.25-inch drive bay` is the internal mount for 5.25-inch hard drives
+(such as the Quantum Bigfoot); front-facing 5.25-inch bays for optical and
+tape drives, adapters and panels use `5.25-inch front bay`, alongside
+`3.5-inch front bay` for floppy drives, card readers and panels.
+
+**Drive sleds are not modeled as modules.** A sled carries no signal, OEM
+drives are sold with their sled as one part, and nesting a sled module
+between bay and drive would double every install and complicate `{module}`
+naming.
+
+**Size adapters are modeled as modules** with their own module bays, because
+unlike a sled they change what fits:
+
+- A **converter** that relocates the connector to the 3.5-inch position
+  (StarTech `25SATSAS35HD`, Micro Connectors `L02-HD2535`) lists the 3.5-inch
+  types its host connector carries, and its inner bay lists the 2.5-inch
+  types it accepts.
+- A **passive bracket** (Sabrent `BK-HDDH`) has no connector. It lists the
+  3.5-inch drive types so it fits any 3.5-inch bay, and its inner bays list
+  every 2.5-inch drive type, since the drive is cabled to whatever the host
+  provides. NetBox will also accept a bracket in a hot-swap bay, where it
+  cannot connect; that imprecision is accepted rather than adding mount-only
+  types.
+- A **front bay adapter** for peripherals (StarTech `BRACKETFDBK`, 3.5-inch
+  to 5.25-inch) lists `5.25-inch front bay` and holds a `3.5-inch front bay`
+  for floppy drives, card readers and panels.
+
 ## Compatibility and slug rules
 
 - Bay types are the compatibility contract. A module installs into any bay
