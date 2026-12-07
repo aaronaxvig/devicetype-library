@@ -94,7 +94,10 @@ can connect:**
 - Add-in HBAs are not anticipated. A user who fits one edits the bay in
   their own NetBox; the library describes the device as shipped.
 - 2.5-inch drives in 3.5-inch bays need an adapter and are not listed on
-  the bay; the adapter is modeled instead (below). Drive height (7, 9.5,
+  the bay; the adapter is modeled instead (below). The exception is a hot-swap bay whose
+  vendor tray carries a 2.5-inch drive at the backplane connector (Supermicro
+  `SYS-620BT-CHASSIS`): the tray is a sled, so the bay lists the 2.5-inch types
+  it supports, such as `U.2` for NVMe, which has no 3.5-inch drive. Drive height (7, 9.5,
   15 mm) is not encoded.
 
 The former mount-only `2.5-inch drive bay` and `3.5-inch drive bay` types

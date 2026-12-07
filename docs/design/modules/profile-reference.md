@@ -48,6 +48,11 @@ modules were written from memory and should be checked against datasheets.
   RDIMM and LRDIMM for DDR2 to DDR5, plus MRDIMM, CUDIMM, CSODIMM, CAMM2 and
   LPCAMM2 where they exist. Legacy formats (SIMM, RIMM, SDRAM SO-DIMM) are
   included too: rarity is not a reason to omit a real bay type.
+- Intel Optane persistent memory uses the DDR4 288-pin slot but its own DDR-T
+  protocol and works only with specific Xeon generations, so it gets its own
+  bay type (`Optane PMem 200`). Slots reserved for PMem list only that type.
+  It is manufacturer-less like the CPU sockets, so that any board vendor's
+  device can reference it.
 - The old generic `DDR* DIMM` bay types were removed. Use the specific
   variant.
 - Example modules (Samsung and Micron server RDIMMs and an LRDIMM) set
