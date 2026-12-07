@@ -14,5 +14,5 @@ attribute_data:
   pcie_lanes: 16
   tdp_w: 400
   cooling: passive
-  slot_width: 2
+  slots_occupied: 2
 comments: '[NVIDIA H100 GPU](https://www.nvidia.com/en-us/data-center/h100/) (TDP is configurable from 350 to 400 W.)'

@@ -70,7 +70,7 @@ Graphics, compute and AI accelerators (GPU, NPU, ASIC). Slot type comes from the
 | `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
 | `tdp_w` | integer |  | TDP (W) |
 | `cooling` | choice |  | Cooling design: `active`, `passive`, `liquid` |
-| `slot_width` | number |  | PCIe card slot width; omit for SXM/OAM modules |
+| `slots_occupied` | number |  | Expansion slots the card physically occupies (1 single-slot, 2 dual-slot); omit for SXM/OAM modules |
 
 No attributes are required: some edge accelerators have no on-board memory.
 

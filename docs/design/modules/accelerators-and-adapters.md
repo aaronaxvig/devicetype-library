@@ -94,9 +94,9 @@ schema:
       type: string
       title: Cooling design
       enum: [active, passive, liquid]
-    slot_width:
+    slots_occupied:
       type: number
-      title: Slot width
+      title: Slots occupied
       minimum: 1
 ```
 
@@ -108,7 +108,7 @@ Notes on the choices:
   memory, H100 SXM FP16 is about 989 dense against about 1,979 sparse). The title and description say so, but this
   is a convention that depends on whoever enters the data. Compute figures are also easy to get wrong and go stale, so
   check them against a datasheet.
-- **`slot_width`** is a number so 1.5 and 2.5 are possible. It is only meaningful for PCIe cards. SXM and OAM modules
+- **`slots_occupied`** is a number so 1.5 and 2.5 are possible. It is only meaningful for PCIe cards. SXM and OAM modules
   leave it out, along with the PCIe fields.
 - **`interconnect`** is a multi-select. NetBox renders an array of enum values as a multi-select, which worked well for
   power supply input voltage.

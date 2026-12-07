@@ -11,5 +11,5 @@ attribute_data:
   pcie_lanes: 16
   tdp_w: 600
   cooling: passive
-  slot_width: 2
+  slots_occupied: 2
 comments: '[Intel Gaudi 3 AI Accelerators](https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html)'
