@@ -20,7 +20,7 @@ is no longer replaced, and can coexist or be deleted by the user.
 ## Where things stand today
 
 | Item | State |
-|---|---|
+| --- | --- |
 | Migrated former `Expansion card` modules | 35: 25 Lenovo NICs, 5 Lenovo HBAs, 2 Broadcom NICs, 3 RuggedCom line modules. |
 | Migrated former `GPU` modules | 2 Nvidia Quadros (P400 and P2000), now using `Accelerator`. Their pre-existing attribute values were retained. |
 | Unprofiled add-in NICs and HBAs | Roughly 150 (Dell, HPE, Intel, Cisco, Broadcom and others), counted with a keyword heuristic, so treat it as an estimate. Intel E810 and Nvidia ConnectX cards are typical: interfaces only. |
@@ -166,7 +166,7 @@ for an RSG2488 chassis (their descriptions say "RSG2488 Slot 1 - 6"), not PCIe a
 An earlier summary said all 35 would become network adapters; that was too broad.
 
 | Modules | From | To | Data changes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 25 Lenovo (Ethernet) | `Expansion card`, no attributes | `Network adapter`, `kind: nic` | migrated |
 | 5 Lenovo (Fibre Channel, 32GFC) | `Expansion card`, no attributes | `Network adapter`, `kind: hba` | migrated |
 | 2 Broadcom (BCM57810S) | `Expansion card` with `device_class: network`, `pcie_generation`, `pcie_lanes` | `Network adapter`, `kind: nic` | migrated; dropped `device_class`, kept PCIe fields |
@@ -184,7 +184,7 @@ Further optional work, not part of the migration:
 The verified SXM bay names are now present. The remaining names stay out until verified.
 
 | Bay type | For | Source of the name |
-|---|---|---|
+| --- | --- | --- |
 | `SXM` | Pascal (P100) | Wikipedia, SXM (socket) |
 | `SXM2`, `SXM3` | Volta (V100) | Wikipedia, SXM (socket) |
 | `SXM4` | Ampere (A100) | Wikipedia, SXM (socket) |

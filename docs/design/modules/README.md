@@ -13,7 +13,7 @@ attached to `ModuleType` via a `profile` foreign key plus a free-form
 (`netbox/dcim/migrations/initial_data/module_type_profiles/`):
 
 | Profile        | File               |
-|----------------|--------------------|
+| ---------------- | -------------------- |
 | CPU            | `cpu.json`         |
 | Expansion card | `expansion_card.json` |
 | Fan            | `fan.json`         |
@@ -42,7 +42,7 @@ This document sketches the devicetype-library stepping into that role:
 ## Contents
 
 | Document | Covers |
-|---|---|
+| --- | --- |
 | [Module bay types](bay-types.md) | Relationship model, compatibility and slug rules, directory layout, manufacturer convention, the Supermicro example |
 | [Profile schemas](profile-schemas.md) | Profile file format, design principles, NetBox form constraints, unit suffixes, profile adoption, the CPU core-flavor decision |
 | [Profile reference](profile-reference.md) | Per-profile notes and decisions, and the comparison with NetBox's in-box profiles |

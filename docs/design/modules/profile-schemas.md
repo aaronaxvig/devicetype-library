@@ -40,14 +40,14 @@ schema:
 Applied to Transceiver:
 
 | Dropped field | Reason — encoded in |
-|---|---|
+| --- | --- |
 | `form_factor` | The bay type *is* the form factor (`QSFP28` bay type / folder) |
 | `phy` | Module type `interfaces[].type` — NetBox `InterfaceTypeChoices` are PHY standards (`100gbase-lr4`, `10gbase-sr`, `400gbase-zr`, ~140 BASE-* slugs) |
 | `duplex` | Implied by the interface type |
 | `data_rate_gbps` | Downgraded to **optional** — derivable from interface type slug; keep for multi-rate/breakout modules where nominal capacity isn't obvious |
 
 | Kept field | Reason — not modeled anywhere else |
-|---|---|
+| --- | --- |
 | `medium` / `fiber_mode` | Filterable module fact; NetBox JSON filtering can't parse interface slugs |
 | `reach_m` | Nominal PHY distance is only approximate ("LR" modules exist at 10 and 20 km) |
 | `wavelength_nm` | Nothing else carries it |

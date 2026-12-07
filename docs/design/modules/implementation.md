@@ -5,7 +5,7 @@ Tooling changes, open questions and what landed in the pilot. Part of the [modul
 ## Tooling changes (implementation phase)
 
 | Area | Change |
-|---|---|
+| --- | --- |
 | `schema/modulebaytype.json` | no `profile` field (folders are taxonomy only, not modeled); `manufacturer` moved out of `required` (blank = industry-standard, per #5035); optionally add `color` to match NetBox's `ModuleBayType` |
 | `schema/moduletypeprofile.json` | new; wired into `tests/test_configuration.py` mapping |
 | `schema/moduletype.json` | delete hardcoded `profile` enum + duplicated `$defs`; profile names validated dynamically against `module-type-profiles/` |

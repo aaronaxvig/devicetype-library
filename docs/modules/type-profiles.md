@@ -25,7 +25,7 @@ Conventions across all profiles:
 Field-replaceable processor modules. Socket type is absent: the module bay type encodes it. Totals only; core flavors are not modeled.
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `architecture` | choice | yes | Instruction set architecture: `x86-64`, `ARM-64`, `IA-32`, `POWER`, `RISC-V` |
 | `core_count` | integer | yes | Total cores |
 | `thread_count` | integer |  | Threads |
@@ -38,7 +38,7 @@ Field-replaceable processor modules. Socket type is absent: the module bay type 
 General-purpose expansion/adapter cards (PCIe and similar). Specialized accelerators and network adapters use their dedicated profiles; this profile remains available for other cards.
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `device_class` | choice |  | Device class: `network`, `storage-controller`, `hba`, `fpga`, `accelerator`, `other` |
 | `bandwidth_gbps` | number |  | Total bandwidth (Gbps) |
 | `pcie_generation` | integer |  | PCIe generation |
@@ -49,7 +49,7 @@ General-purpose expansion/adapter cards (PCIe and similar). Specialized accelera
 Field-replaceable fan tray modules. Airflow direction is intentionally absent: it is a top-level module type field, not a profile attribute.
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `rpm` | integer |  | Maximum speed (RPM). Peak rated fan speed |
 | `airflow_cfm` | number |  | Airflow (CFM). Rated airflow volume |
 | `hot_swappable` | boolean |  | Hot-swappable |
@@ -59,7 +59,7 @@ Field-replaceable fan tray modules. Airflow direction is intentionally absent: i
 Graphics, compute and AI accelerators (GPU, NPU, ASIC). Slot type comes from the bay type. Compute figures are dense (no sparsity).
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `memory_size_gb` | number |  | On-board memory (GB) |
 | `memory_type` | choice |  | Memory type: `GDDR5`, `GDDR5X`, `GDDR6`, `GDDR6X`, `GDDR7`, `HBM2`, `HBM2e`, `HBM3`, `HBM3e`, `LPDDR5`, `LPDDR5X`, `SRAM` |
 | `memory_bandwidth_gbs` | integer |  | Memory bandwidth (GB/s) |
@@ -79,7 +79,7 @@ No attributes are required: some edge accelerators have no on-board memory.
 Add-in network and fabric adapters (NIC, HBA, HCA, DPU). Ports and speeds come from the module's interfaces; slot type comes from the bay type.
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `kind` | choice |  | Adapter kind: `nic`, `hba`, `hca`, `dpu` |
 | `offloads` | list of choices |  | Hardware offloads: `rdma`, `roce`, `sr-iov`, `tcp-offload`, `iscsi-offload`, `fcoe`, `ipsec`, `tls`, `ptp` |
 | `pcie_generation` | integer |  | PCIe generation |
@@ -96,7 +96,7 @@ Chassis switch/router line-card modules (library-authored profile; not one of th
 > **Not yet reviewed.** This profile has not been thought through yet. Its attributes and types may change.
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `switching_capacity_gbps` | number |  | Switching capacity (Gbps). Nominal fabric throughput of the card |
 | `packet_lossless` | boolean |  | Lossless operation |
 | `mac_table_size` | integer |  | MAC address table size |
@@ -107,7 +107,7 @@ Chassis switch/router line-card modules (library-authored profile; not one of th
 Field-replaceable memory modules. Memory type and form factor are absent: the module bay type encodes them (e.g. DDR4-RDIMM).
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `size_gb` | number | yes | Capacity (GB) |
 | `speed_mts` | integer |  | Data rate (MT/s) |
 | `rank` | integer |  | Ranks |
@@ -118,7 +118,7 @@ Field-replaceable memory modules. Memory type and form factor are absent: the mo
 Field-replaceable power supply modules. Library-curated schema; supersedes the NetBox example profile.
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `input_voltage_range` | list of choices |  | Input voltage range: `12 VDC`, `-48 VDC`, `-48 to -60 VDC`, `36-72 VDC`, `40-72 VDC`, `88-300 VDC`, `190-410 VDC`, `100-127 VAC`, `100-140 VAC`, `100-240 VAC`, `200-240 VAC`, `85-264 VAC`, `90-264 VAC`, `180-305 VAC`. Nameplate input range(s). List every range the module accepts (e.g. 100-127 VAC plus 200-240 VAC). Optional: omit if the datasheet does not state it. |
 | `power_w` | integer | yes | Output power (W). Available output power in watts |
 | `hot_swappable` | boolean |  | Hot-swappable |
@@ -132,7 +132,7 @@ Chassis routing/switching engine (control plane) modules such as Juniper REs or 
 > **Not yet reviewed.** This profile has not been thought through yet. Its attributes and types may change.
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `role` | choice |  | Redundancy role: `primary`, `secondary` |
 | `memory_gb` | number |  | System memory (GB) |
 | `storage_gb` | number |  | Internal storage (GB) |
@@ -143,7 +143,7 @@ Chassis routing/switching engine (control plane) modules such as Juniper REs or 
 Field-replaceable storage drives (HDD, SSD, hybrid). Form factor is absent: the module bay type encodes it. Medium and host protocol are separate.
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `type` | choice | yes | Drive type: `hdd`, `ssd`, `hybrid` |
 | `protocol` | choice | yes | Host protocol: `sata`, `sas`, `nvme`, `pata`, `scsi`, `fc` |
 | `size_gb` | number | yes | Capacity (GB). Decimal gigabytes as marketed (1 TB = 1000 GB) |
@@ -158,7 +158,7 @@ The schema also enforces: `rpm` is rejected when `type` is `ssd`; `endurance_dwp
 Pluggable optical or copper transceivers. Form factor and PHY are absent: the module bay type and module interface types encode them.
 
 | Attribute | Type | Required | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `medium` | choice |  | Medium: `fiber`, `copper`, `dac`, `aoc`. Optional: usually implied by the module interface type. Record for DAC and AOC assemblies, whose interface types are generic. |
 | `fiber_mode` | choice |  | Fiber mode: `single-mode`, `multimode`. Optional: usually implied by the module interface type (SR vs LR). |
 | `reach_m` | number |  | Maximum reach (m). Maximum supported distance in meters, or fixed assembly length for DAC and AOC cables. |
