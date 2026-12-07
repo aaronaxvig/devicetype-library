@@ -63,7 +63,8 @@ Where a smaller part fits a larger slot, the bay lists every type it accepts:
 - **PCIe**: bay types combine connector size and bracket height (`PCIe x8` is full-height, `PCIe x8 LP` low-profile). A
   slot lists every connector size up to its own, at its own height: a full-height x16 slot lists `[PCIe x1, PCIe x4,
   PCIe x8, PCIe x16]`. A card lists its own connector size at each bracket height it ships with: a low-profile x8 NIC
-  with both brackets lists `[PCIe x8, PCIe x8 LP]`.
+  with both brackets lists `[PCIe x8, PCIe x8 LP]`. A motherboard modeled as a child device lists both heights on its slots, since the
+  chassis it goes into decides the bracket height.
 - **Drives**: bay types name the drive (`2.5-inch SATA`, `2.5-inch SAS`, `3.5-inch SATA`, `3.5-inch SAS`, `U.2`, `U.3`),
   and a drive lists exactly one. A bay lists the drives that fit and that the device can connect: for a hot-swap bay,
   what the backplane accepts (a SAS backplane lists `[2.5-inch SATA, 2.5-inch SAS]`); for a cabled mount, what the

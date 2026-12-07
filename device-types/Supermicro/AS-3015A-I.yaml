@@ -25,15 +25,33 @@ module-bays:
   - name: Drive Bay 1
     position: '1'
     description: 3.5" SATA fixed drive bay
+    module_bay_types:
+      - 3.5-inch SATA
   - name: Drive Bay 2
     position: '2'
     description: 3.5" SATA fixed drive bay
+    module_bay_types:
+      - 3.5-inch SATA
   - name: Drive Bay 3
     position: '3'
     description: 3.5" SATA fixed drive bay
+    module_bay_types:
+      - 3.5-inch SATA
   - name: Drive Bay 4
     position: '4'
     description: 3.5" SATA fixed drive bay
+    module_bay_types:
+      - 3.5-inch SATA
+  - name: 5.25-inch Bay 1
+    position: '5'
+    description: 5.25" front peripheral bay
+    module_bay_types:
+      - 5.25-inch front bay
+  - name: 5.25-inch Bay 2
+    position: '6'
+    description: 5.25" front peripheral bay
+    module_bay_types:
+      - 5.25-inch front bay
 
 device-bays:
   - name: Motherboard

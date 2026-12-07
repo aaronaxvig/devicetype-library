@@ -28,27 +28,51 @@ module-bays:
   - name: Drive Bay 1
     position: '3'
     description: 3.5" SAS/SATA front hot-swap drive bay
+    module_bay_types:
+      - 3.5-inch SATA
+      - 3.5-inch SAS
   - name: Drive Bay 2
     position: '4'
     description: 3.5" SAS/SATA front hot-swap drive bay
+    module_bay_types:
+      - 3.5-inch SATA
+      - 3.5-inch SAS
   - name: Drive Bay 3
     position: '5'
     description: 3.5" SAS/SATA front hot-swap drive bay
+    module_bay_types:
+      - 3.5-inch SATA
+      - 3.5-inch SAS
   - name: Drive Bay 4
     position: '6'
     description: 3.5" SAS/SATA front hot-swap drive bay
+    module_bay_types:
+      - 3.5-inch SATA
+      - 3.5-inch SAS
   - name: Drive Bay 5
     position: '7'
     description: 3.5" SAS/SATA front hot-swap drive bay
+    module_bay_types:
+      - 3.5-inch SATA
+      - 3.5-inch SAS
   - name: Drive Bay 6
     position: '8'
     description: 3.5" SAS/SATA front hot-swap drive bay
+    module_bay_types:
+      - 3.5-inch SATA
+      - 3.5-inch SAS
   - name: Drive Bay 7
     position: '9'
     description: 3.5" SAS/SATA front hot-swap drive bay
+    module_bay_types:
+      - 3.5-inch SATA
+      - 3.5-inch SAS
   - name: Drive Bay 8
     position: '10'
     description: 3.5" SAS/SATA front hot-swap drive bay
+    module_bay_types:
+      - 3.5-inch SATA
+      - 3.5-inch SAS
 
 device-bays:
   - name: Motherboard

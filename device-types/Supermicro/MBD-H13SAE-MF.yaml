@@ -35,35 +35,76 @@ module-bays:
   - name: CPU
     position: '1'
     description: AMD AM5 Socket (LGA1718)
+    module_bay_types:
+      - AM5
 
   # DIMM modeled as newer module-bay instead of inventory item
   - name: DIMMA1
     position: '2'
     description: DDR5 UDIMM slot
+    module_bay_types:
+      - DDR5 UDIMM 288-pin
   - name: DIMMA2
     position: '3'
     description: DDR5 UDIMM slot
+    module_bay_types:
+      - DDR5 UDIMM 288-pin
   - name: DIMMB1
     position: '4'
     description: DDR5 UDIMM slot
+    module_bay_types:
+      - DDR5 UDIMM 288-pin
   - name: DIMMB2
     position: '5'
     description: DDR5 UDIMM slot
+    module_bay_types:
+      - DDR5 UDIMM 288-pin
 
   # Slot names follow the manual; SLOT4 and SLOT6 share CPU lanes (x16/NA or x8/x8)
+  # Bracket height is set by the chassis, not the board, so each slot lists
+  # both full-height and low-profile types.
   - name: SLOT4
     position: '6'
     description: CPU PCIe 5.0 x8 (in x16 slot)
+    module_bay_types:
+      - PCIe x1
+      - PCIe x4
+      - PCIe x8
+      - PCIe x16
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+      - PCIe x16 LP
   - name: SLOT6
     position: '7'
     description: CPU PCIe 5.0 x16
+    module_bay_types:
+      - PCIe x1
+      - PCIe x4
+      - PCIe x8
+      - PCIe x16
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+      - PCIe x16 LP
   - name: SLOT7
     position: '8'
     description: PCH PCIe 4.0 x4
+    module_bay_types:
+      - PCIe x1
+      - PCIe x4
+      - PCIe x1 LP
+      - PCIe x4 LP
 
   - name: M.2-C1
     position: '9'
     description: PCIe 5.0 x4 (M-key 2280, 22110)
+    module_bay_types:
+      - M.2 2280 M-key
+      - M.2 22110 M-key
   - name: M.2-C2
     position: '10'
     description: PCIe 5.0 x4 (M-key 2280, 22110)
+    module_bay_types:
+      - M.2 2280 M-key
+      - M.2 22110 M-key

@@ -24,6 +24,8 @@ module-bays:
   - name: Drive Bay 1
     position: '1'
     description: 3.5" SATA internal fixed drive bay
+    module_bay_types:
+      - 3.5-inch SATA
 
 device-bays:
   - name: Motherboard

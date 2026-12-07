@@ -60,6 +60,10 @@ cannot express "this size or smaller", so the lists carry it:
   size. A low-profile x8 NIC shipped with both brackets lists
   `[PCIe x8, PCIe x8 LP]`; a full-height x16 GPU lists `[PCIe x16]`. A card
   without a given bracket cannot be secured in that slot, so it omits it.
+- Bracket height belongs to the chassis. When the slots are on a child
+  motherboard device shared by several chassis (Supermicro `MBD-H13SAE-MF`
+  goes into a low-profile 2U, a 1U and a full-height tower), the board's
+  slots list both the full-height and `LP` types.
 - Electrical lane width (an x16 slot wired x8) does not affect fit and is not
   in the bay type; record it in the bay's name or description. Card length
   and thickness are also left out to avoid multiplying types; the
