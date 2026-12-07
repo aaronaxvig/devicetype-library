@@ -1,0 +1,54 @@
+---
+manufacturer: Dell
+model: PowerEdge R760 Backplane 8x2.5-Universal
+description: R760 front backplane, 8 x 2.5-inch Universal (SAS/SATA/NVMe) hot-swap bays
+module_bay_types: [R760 front backplane]
+module-bays:
+  - name: Drive 0
+    position: '0'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+      - U.2
+  - name: Drive 1
+    position: '1'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+      - U.2
+  - name: Drive 2
+    position: '2'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+      - U.2
+  - name: Drive 3
+    position: '3'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+      - U.2
+  - name: Drive 4
+    position: '4'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+      - U.2
+  - name: Drive 5
+    position: '5'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+      - U.2
+  - name: Drive 6
+    position: '6'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+      - U.2
+  - name: Drive 7
+    position: '7'
+    module_bay_types:
+      - 2.5-inch SATA
+      - 2.5-inch SAS
+      - U.2

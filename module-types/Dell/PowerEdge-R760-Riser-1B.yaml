@@ -1,0 +1,22 @@
+---
+manufacturer: Dell
+model: PowerEdge R760 Riser 1B
+description: R760 riser 1B - slot 1 x8 FH, slot 2 x8 FH
+module_bay_types: [R760 Riser 1]
+module-bays:
+  - name: PCIe slot 1
+    position: '1'
+    description: PCIe 4.0 x8, full-height
+    module_bay_types:
+      - PCIe x1
+      - PCIe x4
+      - PCIe x8
+      - PCIe x16
+  - name: PCIe slot 2
+    position: '2'
+    description: PCIe 4.0 x8, full-height
+    module_bay_types:
+      - PCIe x1
+      - PCIe x4
+      - PCIe x8
+      - PCIe x16

@@ -1,0 +1,22 @@
+---
+manufacturer: Dell
+model: PowerEdge R760 Riser 2A
+description: R760 riser 2A - slot 3 x16 LP, slot 6 x16 LP
+module_bay_types: [R760 Riser 2]
+module-bays:
+  - name: PCIe slot 3
+    position: '3'
+    description: PCIe 4.0 x16, low-profile
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+      - PCIe x16 LP
+  - name: PCIe slot 6
+    position: '6'
+    description: PCIe 4.0 x16, low-profile
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+      - PCIe x16 LP

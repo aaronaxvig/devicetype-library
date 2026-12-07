@@ -25,6 +25,176 @@ interfaces:
     type: 1000base-t
     mgmt_only: true
 module-bays:
+  - name: CPU1
+    position: CPU1
+    description: 4th Gen Xeon Scalable, Socket E (LGA 4677)
+    module_bay_types:
+      - LGA 4677
+  - name: CPU2
+    position: CPU2
+    description: 4th Gen Xeon Scalable, Socket E (LGA 4677)
+    module_bay_types:
+      - LGA 4677
+  - name: A1
+    position: A1
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A2
+    position: A2
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A3
+    position: A3
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A4
+    position: A4
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A5
+    position: A5
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A6
+    position: A6
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A7
+    position: A7
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A8
+    position: A8
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A9
+    position: A9
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A10
+    position: A10
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A11
+    position: A11
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A12
+    position: A12
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A13
+    position: A13
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A14
+    position: A14
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A15
+    position: A15
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: A16
+    position: A16
+    description: DDR5 RDIMM slot, CPU1
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B1
+    position: B1
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B2
+    position: B2
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B3
+    position: B3
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B4
+    position: B4
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B5
+    position: B5
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B6
+    position: B6
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B7
+    position: B7
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B8
+    position: B8
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B9
+    position: B9
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B10
+    position: B10
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B11
+    position: B11
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B12
+    position: B12
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B13
+    position: B13
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B14
+    position: B14
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B15
+    position: B15
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
+  - name: B16
+    position: B16
+    description: DDR5 RDIMM slot, CPU2
+    module_bay_types:
+      - DDR5 RDIMM 288-pin
   - name: PSU-1
     label: '1'
     position: '1'
@@ -33,27 +203,34 @@ module-bays:
     position: '2'
   - name: NUMA 0 - OCP slot 1
     position: OCP-1
-  - name: NUMA 0 - PCIe slot 1 - FH
-    position: PCIe-1
-    label: '1'
-  - name: NUMA 0 - PCIe slot 2 - FH
-    position: PCIe-2
-    label: '2'
-  - name: NUMA 0 - PCIe slot 3 - LP
-    position: PCIe-3
-    label: '3'
-  - name: NUMA 0 - PCIe slot 4 - FH
-    position: PCIe-4
-    label: '4'
-  - name: NUMA 1 - PCIe slot 5 - FH
-    position: PCIe-5
-    label: '5'
-  - name: NUMA 1 - PCIe slot 6 - LP
-    position: PCIe-6
-    label: '6'
-  - name: NUMA 1 - PCIe slot 7 - FH
-    position: PCIe-7
-    label: '7'
-  - name: NUMA 1 - PCIe slot 8 - FH
-    position: PCIe-8
-    label: '8'
+    description: OCP 3.0 SFF, PCIe 4.0 x8
+    module_bay_types:
+      - OCP NIC 3.0
+  - name: Riser 1
+    position: R1
+    description: Slots 1-2 (risers 1B, 1P, 1Q, 1R)
+    module_bay_types:
+      - R760 Riser 1
+  - name: Riser 2
+    position: R2
+    description: Slots 3 and 6, low-profile (riser 2A)
+    module_bay_types:
+      - R760 Riser 2
+  - name: Riser 3
+    position: R3
+    description: Slots 4-5 (risers 3A, 3B)
+    module_bay_types:
+      - R760 Riser 3
+  - name: Riser 4
+    position: R4
+    description: Slots 7-8 (risers 4B, 4P, 4Q, 4R)
+    module_bay_types:
+      - R760 Riser 4
+  - name: Front backplane
+    position: BP
+    module_bay_types:
+      - R760 front backplane
+  - name: Front PERC
+    position: fPERC
+    module_bay_types:
+      - Front PERC

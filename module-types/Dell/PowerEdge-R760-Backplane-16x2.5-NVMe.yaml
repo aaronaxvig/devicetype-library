@@ -1,0 +1,70 @@
+---
+manufacturer: Dell
+model: PowerEdge R760 Backplane 16x2.5-NVMe
+description: R760 front backplane, 16 x 2.5-inch NVMe hot-swap bays
+module_bay_types: [R760 front backplane]
+module-bays:
+  - name: Drive 0
+    position: '0'
+    module_bay_types:
+      - U.2
+  - name: Drive 1
+    position: '1'
+    module_bay_types:
+      - U.2
+  - name: Drive 2
+    position: '2'
+    module_bay_types:
+      - U.2
+  - name: Drive 3
+    position: '3'
+    module_bay_types:
+      - U.2
+  - name: Drive 4
+    position: '4'
+    module_bay_types:
+      - U.2
+  - name: Drive 5
+    position: '5'
+    module_bay_types:
+      - U.2
+  - name: Drive 6
+    position: '6'
+    module_bay_types:
+      - U.2
+  - name: Drive 7
+    position: '7'
+    module_bay_types:
+      - U.2
+  - name: Drive 8
+    position: '8'
+    module_bay_types:
+      - U.2
+  - name: Drive 9
+    position: '9'
+    module_bay_types:
+      - U.2
+  - name: Drive 10
+    position: '10'
+    module_bay_types:
+      - U.2
+  - name: Drive 11
+    position: '11'
+    module_bay_types:
+      - U.2
+  - name: Drive 12
+    position: '12'
+    module_bay_types:
+      - U.2
+  - name: Drive 13
+    position: '13'
+    module_bay_types:
+      - U.2
+  - name: Drive 14
+    position: '14'
+    module_bay_types:
+      - U.2
+  - name: Drive 15
+    position: '15'
+    module_bay_types:
+      - U.2

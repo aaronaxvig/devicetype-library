@@ -1,0 +1,14 @@
+---
+manufacturer: Dell
+model: PowerEdge R760 Riser 1P
+description: R760 riser 1P - slot 2 x16 FH
+module_bay_types: [R760 Riser 1]
+module-bays:
+  - name: PCIe slot 2
+    position: '2'
+    description: PCIe 5.0 x16, full-height, double-width GPU
+    module_bay_types:
+      - PCIe x1
+      - PCIe x4
+      - PCIe x8
+      - PCIe x16

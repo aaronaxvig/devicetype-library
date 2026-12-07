@@ -1,0 +1,14 @@
+---
+manufacturer: Dell
+model: PowerEdge R760 Riser 3A
+description: R760 riser 3A - slot 5 x16 FH
+module_bay_types: [R760 Riser 3]
+module-bays:
+  - name: PCIe slot 5
+    position: '5'
+    description: PCIe 4.0 x16, full-height
+    module_bay_types:
+      - PCIe x1
+      - PCIe x4
+      - PCIe x8
+      - PCIe x16

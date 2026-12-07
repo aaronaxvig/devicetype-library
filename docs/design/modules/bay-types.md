@@ -144,6 +144,15 @@ A riser that is fixed, or whose part number is unknown, is not modeled: its
 slots sit directly on the device (the BigTwin's cabled left riser). Board
 connectors whose use is undocumented keep a description and no bay type.
 
+### Decision: configurable drive backplanes are modules
+
+When a server offers several front backplanes (the Dell PowerEdge R760 lists
+28 storage configurations), the device has one backplane bay with a
+manufacturer bay type (`R760 front backplane`), and each backplane is a module
+type carrying the drive bays with the drive types it accepts. Drives install
+into the backplane module. Servers with one fixed drive layout keep the drive
+bays on the device.
+
 ## Compatibility and slug rules
 
 - Bay types are the compatibility contract. A module installs into any bay
