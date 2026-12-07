@@ -105,21 +105,24 @@ goes in the description:
 ```
 
 The optional LOM card has a Dell-specific connector, so it gets a Dell bay type, and the card is a module that brings
-the two ports. Its interfaces keep Dell's port names; there is only one LOM, so they need no `{module}`:
+the two ports. The same card (part 24N3N) fits the R660, R760, R6625 and R7625, so the bay type is named for the
+slot family, `16G LOM`, not for this one server. When you create a proprietary bay type, name it for every device that
+shares the slot. The card's interfaces keep Dell's port names; there is only one LOM, so they need no `{module}`:
 
 ```yaml
   - name: LOM
     position: LOM
     description: Optional 2 x 1 GbE LAN on Motherboard card
     module_bay_types:
-      - R760 LOM
+      - 16G LOM
 ```
 
 ```yaml
-# module-types/Dell/PowerEdge-R760-LOM-BCM5720.yaml
+# module-types/Dell/24N3N.yaml
 manufacturer: Dell
-model: PowerEdge R760 LOM BCM5720
-module_bay_types: [R760 LOM]
+model: Broadcom 5720 Dual Port 1GbE LOM
+part_number: 24N3N
+module_bay_types: [16G LOM]
 profile: Network adapter
 attribute_data:
   kind: nic
@@ -222,7 +225,7 @@ One configuration, installed in NetBox:
 PowerEdge R760
 ├── CPU1, CPU2 ............ LGA 4677             ← Xeon Gold 6430
 ├── A1–A16, B1–B16 ........ DDR5 RDIMM 288-pin   ← memory
-├── LOM ................... R760 LOM             ← LOM BCM5720 → Gig-E 1, Gig-E 2
+├── LOM ................... 16G LOM              ← 24N3N (BCM5720) → Gig-E 1, Gig-E 2
 ├── OCP slot .............. OCP NIC 3.0          ← OCP network adapter
 ├── Riser 1 ............... R760 Riser 1         ← Riser 1B
 │   ├── PCIe slot 1 ....... PCIe x1…x16          ← NIC, HBA, GPU

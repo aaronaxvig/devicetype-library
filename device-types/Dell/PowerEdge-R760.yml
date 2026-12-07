@@ -201,7 +201,7 @@ module-bays:
     position: LOM
     description: Optional 2 x 1 GbE LAN on Motherboard card
     module_bay_types:
-      - R760 LOM
+      - 16G LOM
   - name: NUMA 0 - OCP slot 1
     position: OCP-1
     description: OCP 3.0 SFF, PCIe 4.0 x8

@@ -1,0 +1,15 @@
+---
+manufacturer: Dell
+model: Broadcom 5720 Dual Port 1GbE LOM
+part_number: 24N3N
+description: Embedded LOM card for PowerEdge 16G, 2 x 1 GbE RJ45 (Broadcom BCM5720)
+comments: Orderable as Dell SKU 540-BDKD.
+module_bay_types: [16G LOM]
+profile: Network adapter
+attribute_data:
+  kind: nic
+interfaces:
+  - name: Gig-E 1
+    type: 1000base-t
+  - name: Gig-E 2
+    type: 1000base-t
