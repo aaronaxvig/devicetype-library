@@ -1,60 +1,92 @@
 # Walkthrough: Extreme Networks 7520-48Y-8C
 
-The 7520-48Y-8C is a 1U switch with 48 SFP28 ports, 8 QSFP28 ports, two hot-swap power supplies and six fan modules.
-It shows proprietary bays shared across a product family, combo transceiver cages, and ports whose interfaces come from
-the transceiver installed in them.
+The 7520-48Y-8C is a 1U data center switch: 48 SFP28 ports, 8 QSFP28 ports, an RJ-45 console and management port, two
+hot-swap power supplies and six hot-swap fans. Most of what makes a switch useful to model, its ports, depends on the
+transceivers plugged into it.
 
-Files:
+Result: [`device-types/Extreme Networks/7520-48Y-8C.yaml`](../../device-types/Extreme%20Networks/7520-48Y-8C.yaml)
 
-- Device: [`device-types/Extreme Networks/7520-48Y-8C.yaml`](../../device-types/Extreme%20Networks/7520-48Y-8C.yaml)
-- Extreme bay types: [`module-bay-types/Extreme Networks/`](../../module-bay-types/Extreme%20Networks/)
-  (`xn-pwr-800w`, `xn-fan-001`)
-- Modules: `module-types/Extreme Networks/` (power supplies, fans, transceivers)
+## 1. Gather sources
 
-The finished install tree:
+- **Data sheet.** Port counts and speeds, dimensions and weight.
+- **Quick reference or hardware guide.** Power supply and fan part numbers, airflow options, port numbering and which
+  ports support breakout.
 
-```text
-7520-48Y-8C
-├── PSU1, PSU2 ............ XN-PWR-800W       ← XN-ACPWR-800W-F (Power supply profile)
-├── Fan bay 1–6 ........... XN-FAN-001        ← XN-FAN-001-F
-├── SFP28 bay 1–48 ........ SFP, SFP+, SFP28  ← 25G-SR-SFP100M, 10301, … (Transceiver profile)
-└── QSFP28 bay 49–56 ...... QSFP+, QSFP28     ← 100G-SR4-QSFP100M, …
-```
-
-## 1. Power supplies and fans: proprietary bay types shared across a family
-
-Extreme's PSU and fan slots are vendor-specific, so their bay types live under `module-bay-types/Extreme Networks/` and
-carry the manufacturer. Name a proprietary bay type for the slot, not for one switch: the same 800 W supplies fit the
-7520 and 7720, and the same fan module fits eight switch families. Every device with that slot references one bay type:
+## 2. Create the file
 
 ```yaml
-# module-bay-types/Extreme Networks/xn-pwr-800w.yaml
-name: XN-PWR-800W
-slug: extreme-networks-xn-pwr-800w
+---
 manufacturer: Extreme Networks
-description: Extreme XN 800W AC or DC power supply slot compatibility
+model: 7520-48Y-8C
+slug: extreme-networks-7520-48y-8c
+part_number: 7520-48Y-8C
+u_height: 1
+weight: 7.58
+weight_unit: kg
+is_full_depth: true
+comments: |
+  [Extreme Networks 7520 Data Sheet](https://extr-p-001.sitecorecontenthub.cloud/api/public/content/b5da59835f5d4d10b740208284c8bc09?v=9df9bc2b)
+  [Power supply and fan options](https://documentation.extremenetworks.com/hw_qrg/7520_QuickReference.pdf)
 ```
 
+The manufacturer folder is `device-types/Extreme Networks/`, and the slug prefix is the manufacturer slugified
+(`extreme-networks-`).
+
+There is no `airflow` on the device. The 7520 ships front-to-rear or rear-to-front depending on which power supplies
+and fans are fitted, so airflow is set on those modules instead.
+
+## 3. Fixed components
+
+Only the ports that are always there go on the device:
+
 ```yaml
-# device
+console-ports:
+  - name: Console
+    type: rj-45
+interfaces:
+  - name: Management
+    type: 1000base-t
+    mgmt_only: true
+```
+
+The 56 data ports are not listed here. They are cages, and what each port is depends on the transceiver in it (step 4).
+
+There are no `power-ports` either: the power supplies are hot-swap modules that bring their own.
+
+## 4. Module bays
+
+### Power supplies and fans
+
+The PSU and fan slots are Extreme-specific, so their bay types live under `module-bay-types/Extreme Networks/`. Name a
+proprietary bay type for the slot family, not one switch: the same 800 W supplies fit the 7520 and 7720, and the same
+fan fits eight switch families, so each family shares one bay type.
+
+```yaml
 module-bays:
   - name: PSU1
     position: '1'
     module_bay_types: [XN-PWR-800W]
+  - name: PSU2
+    position: '2'
+    module_bay_types: [XN-PWR-800W]
+  - name: Fan bay 1
+    position: '1'
+    module_bay_types: [XN-FAN-001]
 ```
 
-Each power supply lists the bay type, carries the Power supply profile, and defines its own power port. `{module}`
-becomes the bay's position, so the supply in PSU1 has a power port named `1`:
+A power supply module carries the Power supply profile, its airflow, and its power port. `{module}` in a component name
+becomes the bay's position, so the supply in PSU1 gets a power port named `1`:
 
 ```yaml
 # module-types/Extreme Networks/XN-ACPWR-800W-F.yaml
+manufacturer: Extreme Networks
 model: XN-ACPWR-800W-F
+module_bay_types: [XN-PWR-800W]
 profile: Power supply
 attribute_data:
   power_w: 800
   hot_swappable: true
   input_voltage_range: ["100-140 VAC", "200-240 VAC"]
-module_bay_types: [XN-PWR-800W]
 airflow: front-to-rear
 power-ports:
   - name: '{module}'
@@ -62,17 +94,12 @@ power-ports:
     maximum_draw: 800
 ```
 
-Airflow direction is a property of the module (`-F` front-to-rear, `-R` rear-to-front), not of the bay, so both
-variants fit the same bay type. The bay type name needs no airflow suffix.
+The rear-to-front version (`XN-ACPWR-800W-R`) fits the same bay type; airflow is a property of the module, not the bay.
 
-The bay type's manufacturer only describes who owns the slot design. Bay type references are looked up under the
-device's own manufacturer first, then among bay types with no manufacturer, so an Extreme device finds Extreme bay
-types by name.
+### Transceiver cages
 
-## 2. Transceiver cages: standard types, combo lists
-
-SFP and QSFP cages are industry standards, so their bay types have no manufacturer. A cage lists every form factor it
-accepts. The SFP28 cages also take SFP+ and SFP optics; the QSFP28 cages also take QSFP+:
+SFP and QSFP cages are industry standards, so their bay types have no manufacturer. Each cage lists every form factor it
+accepts, so an SFP28 cage also takes SFP+ and SFP optics:
 
 ```yaml
   - name: SFP28 bay 1
@@ -81,44 +108,54 @@ accepts. The SFP28 cages also take SFP+ and SFP optics; the QSFP28 cages also ta
   - name: QSFP28 bay 49
     position: '49'
     module_bay_types: [QSFP+, QSFP28]
+    description: Supports 4x10G or 4x25G breakout in Switch Engine; unpartitioned by default
 ```
 
-Each transceiver lists only its own form factor, so a 10GBASE-SR SFP+ optic (`[SFP+]`) fits the SFP28 cages but not the
-QSFP28 ones.
+Choose `position` so that `{module}` produces the port name the operating system uses. Switch Engine numbers the ports
+1 to 56, so the positions are `'1'` to `'56'`. Breakout support is a software setting, so it goes in the description.
 
-Breakout support (4 × 25G on some QSFP28 ports) goes in the bay's description. It is a software setting, not a
-different cage.
-
-## 3. Interfaces come from the transceiver
-
-The switch device defines only its management port. Each data port's interface is defined on the transceiver module,
-named `{module}`:
+The interface is defined on the transceiver:
 
 ```yaml
 # module-types/Extreme Networks/25G-SR-SFP100M.yaml
+manufacturer: Extreme Networks
 model: 25G-SR-SFP100M
+module_bay_types: [SFP28]
 profile: Transceiver
 attribute_data:
   reach_m: 100
   wavelength_nm: 850
-module_bay_types: [SFP28]
 interfaces:
   - name: '{module}'
     type: 25gbase-sr
 ```
 
-Installing this optic in SFP28 bay 1 creates interface `1` with type `25gbase-sr`. The interface type then records what
-the port actually runs, which a fixed interface on the device could not know: the same cage might hold a 10GBASE-SR,
-25GBASE-SR or 1000BASE-T module. This is also why the Transceiver profile records only what the interface type does not
-imply (reach, wavelength, and the medium for DAC and AOC cables).
+Installing this optic in SFP28 bay 1 creates interface `1` with type `25gbase-sr`. The interface type records what the
+port actually runs. The same cage might hold a 10GBASE-SR, 25GBASE-SR or 1000BASE-T module, and a fixed interface on
+the device could not know which. The trade-off is that an empty cage has no interface until a transceiver is installed.
 
-The trade-off is that an empty cage has no interface in NetBox until a transceiver is installed.
+## 5. Images
 
-## 4. The checklist for a new switch
+None yet. Add `elevation-images/Extreme Networks/extreme-networks-7520-48y-8c.front.png` (and `.rear.png`) and set
+`front_image: true` (and `rear_image: true`).
 
-1. List every replaceable part: power supplies, fans, line cards or expansion modules, transceiver cages.
-2. For proprietary slots, find or create a bay type under the manufacturer, named for the slot family, not the switch.
-3. For cages, list every form factor the cage accepts.
-4. Define port interfaces on the transceiver modules with `{module}`, and only fixed ports (management, built-in
-   copper) on the device.
-5. Check that each module's `module_bay_types` resolves: under the device's manufacturer or with no manufacturer.
+## 6. Validate
+
+```shell
+git add "device-types/Extreme Networks/7520-48Y-8C.yaml"
+pre-commit run
+```
+
+Bay type references resolve under the device's own manufacturer first, then among bay types with no manufacturer. So
+`XN-PWR-800W` must exist under `Extreme Networks`, and `SFP28` must exist with no manufacturer.
+
+## The result
+
+```text
+7520-48Y-8C
+├── Console, Management .... fixed
+├── PSU1, PSU2 ............. XN-PWR-800W       ← XN-ACPWR-800W-F → power port 1, 2
+├── Fan bay 1–6 ............ XN-FAN-001        ← XN-FAN-001-F
+├── SFP28 bay 1–48 ......... SFP, SFP+, SFP28  ← 25G-SR-SFP100M → interface 1 (25gbase-sr)
+└── QSFP28 bay 49–56 ....... QSFP+, QSFP28     ← 100G-SR4-QSFP100M → interface 49 (100gbase-sr4)
+```

@@ -1,40 +1,81 @@
 # Walkthrough: Dell PowerEdge R760
 
-The R760 is a 2U, two-socket server with more than a dozen riser combinations and 28 front storage configurations. It
-shows how far the bay type rules stretch: a single device type covers every configuration, because the parts that vary
-are modules.
+The R760 is a 2U, two-socket rack server. Dell sells it in dozens of configurations: different CPUs and memory, more
+than a dozen PCIe riser combinations, and 28 front storage layouts. One device type covers all of them, because the
+parts that vary are modeled as modules.
 
-Files:
+Result: [`device-types/Dell/PowerEdge-R760.yml`](../../device-types/Dell/PowerEdge-R760.yml)
 
-- Device: [`device-types/Dell/PowerEdge-R760.yml`](../../device-types/Dell/PowerEdge-R760.yml)
-- Dell bay types: [`module-bay-types/Dell/`](../../module-bay-types/Dell/) (`r760-riser-1` to `r760-riser-4`,
-  `r760-front-backplane`, `front-perc`)
-- Risers and backplanes: `module-types/Dell/PowerEdge-R760-Riser-*.yaml` and
-  `module-types/Dell/PowerEdge-R760-Backplane-*.yaml`
+## 1. Gather sources
 
-The finished install tree for one configuration:
+- **Technical Guide.** Specifications, the supported CPU and memory list, the storage configurations and the riser
+  combinations.
+- **Installation and Service Manual.** The expansion slot table (which riser carries which slot, at what width and
+  height) and component names such as DIMM slot labels.
 
-```text
-PowerEdge R760
-├── CPU1, CPU2 ............ LGA 4677          ← Intel Xeon Gold 6430 (CPU profile)
-├── A1–A16, B1–B16 ........ DDR5 RDIMM 288-pin ← memory modules
-├── OCP slot .............. OCP NIC 3.0       ← OCP network adapter
-├── Riser 1 ............... R760 Riser 1      ← Riser 1B
-│   ├── PCIe slot 1 ....... PCIe x1…x16       ← NIC, HBA, GPU
-│   └── PCIe slot 2 ....... PCIe x1…x16
-├── Riser 2 ............... R760 Riser 2      ← Riser 2A
-│   ├── PCIe slot 3 ....... PCIe x1…x16 LP
-│   └── PCIe slot 6 ....... PCIe x1…x16 LP
-├── Riser 3, Riser 4 ...... (same pattern)
-├── Front backplane ....... R760 front backplane ← Backplane 24x2.5 SAS/SATA
-│   └── Drive 0–23 ........ 2.5-inch SATA, 2.5-inch SAS ← drives
-└── Front PERC ............ Front PERC
+## 2. Create the file
+
+The file goes in `device-types/Dell/`, named after the model. The slug is the manufacturer and model, lowercase and
+hyphenated.
+
+```yaml
+---
+manufacturer: Dell
+model: PowerEdge R760
+slug: dell-poweredge-r760
+u_height: 2
+is_full_depth: true
+weight: 25.1
+weight_unit: kg
+airflow: front-to-rear
+front_image: true
+rear_image: true
+comments: |
+  [Technical Guide](https://i.dell.com/sites/csdocuments/Product_Docs/en/poweredge-r760-technical-guide.pdf)
 ```
 
-## 1. Sockets and memory: fixed bays, standard types
+- `weight` is Dell's figure for the server without drives or power supplies (25.1 kg; fully populated is 36.1 kg).
+  Drives and power supplies are modules, so the bare chassis weight is the right base.
+- `airflow` is fixed for this chassis. Where airflow depends on which fans or power supplies are fitted, as on many
+  switches, leave it off the device and set it on those modules.
+- `comments` links the sources, so the next contributor can check the data.
 
-The two CPU sockets and 32 DIMM slots are on the system board and never change, so they are plain module bays on the
-device. Their bay types are industry-standard, so they have no manufacturer:
+## 3. Fixed components
+
+These are built in and do not depend on modules:
+
+```yaml
+console-ports:
+  - name: Rear Serial
+    type: de-9
+interfaces:
+  - name: Gig-E 1
+    type: 1000base-t
+  - name: Gig-E 2
+    type: 1000base-t
+  - name: iDRAC9 1
+    label: iDRAC
+    type: 1000base-t
+    mgmt_only: true
+```
+
+The iDRAC port is `mgmt_only`, so NetBox keeps it apart from the data interfaces. Network cards added later bring their
+own interfaces as modules; only built-in ports belong on the device.
+
+The two `Gig-E` ports are on Dell's LAN on Motherboard (LOM) card, which is optional. The file keeps them on the device
+for now; a LOM bay with a LOM module would be more exact.
+
+There are no `power-ports` here. The R760's power supplies are hot-swap, so they are module bays, and each power supply
+module provides its own power port.
+
+## 4. Module bays
+
+Work through the replaceable parts from the inside out. Each bay lists the bay types it accepts; a module installs where
+its own list shares an entry.
+
+### CPU sockets and memory
+
+Fixed slots with industry-standard bay types (no manufacturer):
 
 ```yaml
 module-bays:
@@ -50,50 +91,44 @@ module-bays:
       - DDR5 RDIMM 288-pin
 ```
 
-Dell's guide states the R760 takes RDIMMs only, so the slots list only `DDR5 RDIMM 288-pin`. A board that also took
-UDIMMs would list both types; memory variants that are not electrically interchangeable always get separate bay types.
+There are 32 DIMM slots, `A1`–`A16` for CPU1 and `B1`–`B16` for CPU2, named as Dell labels them. The Technical Guide
+says RDIMM only, so the slots list only `DDR5 RDIMM 288-pin`. CPU modules such as `module-types/Intel/Xeon-Gold-6430`
+fit any `LGA 4677` bay.
 
-Any CPU module with `module_bay_types: [LGA 4677]` now installs here, such as the 4th Gen Xeon Scalable modules in
-`module-types/Intel/`.
+### Network: the OCP slot
 
-## 2. The OCP slot: a standard form factor
-
-The OCP 3.0 small-form-factor slot takes any OCP NIC 3.0 card, so it uses the standard `OCP NIC 3.0` bay type. Its
-PCIe width (Gen4 x8) goes in the description; it does not affect what fits.
-
-## 3. PCIe slots: risers are modules because they are a choice
-
-On many servers, PCIe slots are fixed and go straight on the device. The R760 is different: its slots are on riser
-cards, and Dell offers several risers for each of the four riser connectors. Riser 1 can be 1B (two x8 slots), 1P (one
-x16 slot for a double-width GPU), 1Q or 1R. The riser decides how many slots there are and how wide they are, so each
-riser is a module type.
-
-The four riser connectors are Dell-specific, so they get bay types under `module-bay-types/Dell/`. Each connector takes
-a different set of risers, so each has its own bay type:
+The OCP 3.0 slot takes any OCP NIC 3.0 card, so it uses the standard `OCP NIC 3.0` bay type. Its PCIe link (Gen4 x8)
+goes in the description:
 
 ```yaml
-# module-bay-types/Dell/r760-riser-1.yaml
-name: R760 Riser 1
-slug: dell-r760-riser-1
-manufacturer: Dell
-```
-
-The device has one bay per connector:
-
-```yaml
-  - name: Riser 1
-    position: R1
-    description: Slots 1-2 (risers 1B, 1P, 1Q, 1R)
+  - name: NUMA 0 - OCP slot 1
+    position: OCP-1
+    description: OCP 3.0 SFF, PCIe 4.0 x8
     module_bay_types:
-      - R760 Riser 1
+      - OCP NIC 3.0
 ```
 
-Each riser module fits its connector and carries the PCIe slots as its own module bays. Those slots use the standard
-PCIe bay types: the connector size and every smaller size, at the slot's bracket height. Riser 2A's slots are
-low-profile, so they list the `LP` types:
+### PCIe slots: risers
+
+On many servers the PCIe slots are fixed and go straight on the device with PCIe bay types. On the R760 they sit on
+riser cards, and each of the four riser connectors takes several risers. Riser 1 can be 1B (two x8 slots), 1P (one x16
+slot for a double-width GPU), 1Q or 1R. Because the riser decides which slots exist, the device has a bay per riser
+connector, and each riser is a module type carrying its slots.
+
+The riser connectors are Dell-specific, so their bay types live in `module-bay-types/Dell/` (`R760 Riser 1` to
+`R760 Riser 4`):
+
+```yaml
+  - name: Riser 2
+    position: R2
+    description: Slots 3 and 6, low-profile (riser 2A)
+    module_bay_types:
+      - R760 Riser 2
+```
 
 ```yaml
 # module-types/Dell/PowerEdge-R760-Riser-2A.yaml
+manufacturer: Dell
 model: PowerEdge R760 Riser 2A
 module_bay_types: [R760 Riser 2]
 module-bays:
@@ -107,25 +142,22 @@ module-bays:
       - PCIe x16 LP
 ```
 
-Slot numbers are unique across the chassis, so the slot bays are named `PCIe slot 3` rather than with `{module}`. A
-card that ships with both brackets lists both heights (`[PCIe x8, PCIe x8 LP]`) and fits either kind of slot.
+A PCIe slot lists its connector size and every smaller one, at its bracket height. The electrical width goes in the
+description: it affects speed, not whether a card fits.
 
-The electrical lane width, such as x8 wiring in a slot that takes x16 cards, is recorded in the slot's description,
-not its bay type: it affects speed, not whether the card fits.
+### Front drives: backplanes
 
-## 4. Front drives: the backplane is a module
-
-The R760's front storage is chosen at order time: 12 × 3.5-inch, 8, 16 or 24 × 2.5-inch, SAS/SATA, NVMe or Universal.
-Putting drive bays on the device would fix one configuration. Instead, the device has one backplane bay, and each
-backplane is a module type that carries the drive bays:
+Front storage is chosen at order time: 12 × 3.5-inch, 8, 16 or 24 × 2.5-inch, SAS/SATA, NVMe or Universal. The device
+has one backplane bay, and each backplane is a module type carrying the drive bays:
 
 ```yaml
-# device
   - name: Front backplane
     position: BP
     module_bay_types:
       - R760 front backplane
+```
 
+```yaml
 # module-types/Dell/PowerEdge-R760-Backplane-24x2.5-SAS-SATA.yaml
 model: PowerEdge R760 Backplane 24x2.5-SAS-SATA
 module_bay_types: [R760 front backplane]
@@ -137,22 +169,45 @@ module-bays:
       - 2.5-inch SAS
 ```
 
-Drive bay types are named after the drive: `2.5-inch SATA`, `2.5-inch SAS`, `3.5-inch SAS`, `U.2` and so on, and each
-drive lists exactly one. A bay lists every drive type its backplane connects. A SAS backplane also takes SATA drives,
-so it lists both; an NVMe backplane lists `U.2`; a Universal backplane lists all three.
+Drive bays list every drive type the backplane connects: a SAS backplane takes SATA drives too, an NVMe backplane
+takes `U.2`. Drive carriers are not modeled; Dell sells the drive and carrier as one part.
 
-Drive carriers (sleds) are not modeled: they carry no signal, and Dell sells drives with the carrier as one part.
+### Power supplies and the rest
 
-## 5. What stays out
+The PSU bays (`PSU-1`, `PSU-2`) and the front PERC bay are present. Power supply modules, BOSS-N1 boot storage and the
+rear drive cages are still to be added.
 
-- **Card length and GPU width.** The full-length riser variants (1P FL, 3A FL, 4P FL) differ from the half-length ones
-  only in the card length they allow, which bay types do not encode. Card thickness is the Accelerator profile's
-  `slots_occupied`.
-- **Proprietary parts with no options to choose between.** A bay type is only worth adding when more than one module
-  can go in it, or when the module is worth tracking. The front PERC bay has a bay type, so PERC module types can be
-  added later.
+## 5. Images
 
-## Still to add
+`elevation-images/Dell/dell-poweredge-r760.front.png` and `.rear.png` exist, so `front_image` and `rear_image` are
+`true`. The filenames must start with the device's slug.
 
-- The other front backplane configurations, the rear 2 × and 4 × 2.5-inch drive cages, and the R1 and R4 paddle cards.
-- BOSS-N1 boot storage, PERC modules, and Dell's 60 mm and 86 mm power supply bays.
+## 6. Validate
+
+```shell
+git add device-types/Dell/PowerEdge-R760.yml module-types/Dell/ module-bay-types/Dell/
+pre-commit run
+```
+
+The checks catch a filename that does not match the model, a slug without the manufacturer prefix, and a
+`module_bay_types` entry that does not resolve to a defined bay type.
+
+## The result
+
+One configuration, installed in NetBox:
+
+```text
+PowerEdge R760
+├── CPU1, CPU2 ............ LGA 4677             ← Xeon Gold 6430
+├── A1–A16, B1–B16 ........ DDR5 RDIMM 288-pin   ← memory
+├── OCP slot .............. OCP NIC 3.0          ← OCP network adapter
+├── Riser 1 ............... R760 Riser 1         ← Riser 1B
+│   ├── PCIe slot 1 ....... PCIe x1…x16          ← NIC, HBA, GPU
+│   └── PCIe slot 2 ....... PCIe x1…x16
+├── Riser 2 ............... R760 Riser 2         ← Riser 2A
+│   ├── PCIe slot 3 ....... PCIe x1…x16 LP
+│   └── PCIe slot 6 ....... PCIe x1…x16 LP
+├── Riser 3, Riser 4 ...... (same pattern)
+└── Front backplane ....... R760 front backplane ← Backplane 24x2.5 SAS/SATA
+    └── Drive 0–23 ........ 2.5-inch SATA/SAS    ← drives
+```
