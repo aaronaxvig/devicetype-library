@@ -9,6 +9,7 @@ the [module design notes](../design/modules/README.md).
 | [Module type profiles](type-profiles.md) | The attributes each profile accepts |
 | [Module bay types](bay-types.md) | Declaring what a bay accepts and what a module fits |
 | [Module type images](images.md) | Rules for module images |
+| [Walkthroughs](walkthroughs/README.md) | Worked examples: a server and a switch modeled end to end |
 
 Related files and folders:
 
