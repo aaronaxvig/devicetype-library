@@ -1,0 +1,14 @@
+---
+manufacturer: AMD
+model: EPYC 4584PX
+description: 16-core/32-thread, 4.2GHz base, 5.7GHz boost, 120W, AM5 (4004 series, Zen 4)
+module_bay_types: [AM5]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 16
+  thread_count: 32
+  clock_base_mhz: 4200
+  clock_turbo_mhz: 5700
+  tdp_w: 120
+comments: '[List of AMD Epyc processors](https://en.wikipedia.org/wiki/List_of_AMD_Epyc_processors)'

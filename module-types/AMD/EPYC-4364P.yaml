@@ -1,0 +1,14 @@
+---
+manufacturer: AMD
+model: EPYC 4364P
+description: 8-core/16-thread, 4.5GHz base, 5.4GHz boost, 105W, AM5 (4004 series, Zen 4)
+module_bay_types: [AM5]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 8
+  thread_count: 16
+  clock_base_mhz: 4500
+  clock_turbo_mhz: 5400
+  tdp_w: 105
+comments: '[List of AMD Epyc processors](https://en.wikipedia.org/wiki/List_of_AMD_Epyc_processors)'

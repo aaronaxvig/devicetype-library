@@ -134,6 +134,9 @@ Legend: **R** = required.
 | none | `thread_count`, `tdp_w` | Hyperthreading and TDP are what capacity planning actually asks for. |
 | none | no socket property | Implied by the bay type (`LGA 1200`, `SP5`, ...). |
 
+The AMD EPYC 4004 and 4005 series (all 14 AM5 models, from Wikipedia's *List of AMD Epyc processors*) are a
+complete CPU family; they fit the AM5 socket on Supermicro `MBD-H13SAE-MF`.
+
 ### Memory (NetBox comparison)
 
 | NetBox | Library | Note |

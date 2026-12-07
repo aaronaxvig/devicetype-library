@@ -1,0 +1,14 @@
+---
+manufacturer: AMD
+model: EPYC 4465P
+description: 12-core/24-thread, 3.4GHz base, 5.4GHz boost, 65W, AM5 (4005 series, Zen 5)
+module_bay_types: [AM5]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 12
+  thread_count: 24
+  clock_base_mhz: 3400
+  clock_turbo_mhz: 5400
+  tdp_w: 65
+comments: '[List of AMD Epyc processors](https://en.wikipedia.org/wiki/List_of_AMD_Epyc_processors)'

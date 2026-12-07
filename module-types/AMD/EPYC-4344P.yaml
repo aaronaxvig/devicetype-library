@@ -1,0 +1,14 @@
+---
+manufacturer: AMD
+model: EPYC 4344P
+description: 8-core/16-thread, 3.8GHz base, 5.3GHz boost, 65W, AM5 (4004 series, Zen 4)
+module_bay_types: [AM5]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 8
+  thread_count: 16
+  clock_base_mhz: 3800
+  clock_turbo_mhz: 5300
+  tdp_w: 65
+comments: '[List of AMD Epyc processors](https://en.wikipedia.org/wiki/List_of_AMD_Epyc_processors)'
