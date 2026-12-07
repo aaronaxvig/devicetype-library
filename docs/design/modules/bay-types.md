@@ -131,6 +131,19 @@ unlike a sled they change what fits:
   to 5.25-inch) lists `5.25-inch front bay` and holds a `3.5-inch front bay`
   for floppy drives, card readers and panels.
 
+### Decision: risers and carrier cards are modules only when they are a choice
+
+A riser or carrier card is modeled as a module when the system offers
+alternatives that change the slots, such as the Supermicro BigTwin right riser
+(`RSC-P2R-6G4` with one x16 slot or `RSC-P2R-88G4` with two x8 slots) or
+the `AOC-SMG3-2H8M2-B` M.2 carrier. The board connector gets a bay type
+under the manufacturer (`BigTwin 2U right riser`, `BigTwin M.2 carrier`),
+and the module carries the standard PCIe or M.2 bays.
+
+A riser that is fixed, or whose part number is unknown, is not modeled: its
+slots sit directly on the device (the BigTwin's cabled left riser). Board
+connectors whose use is undocumented keep a description and no bay type.
+
 ## Compatibility and slug rules
 
 - Bay types are the compatibility contract. A module installs into any bay

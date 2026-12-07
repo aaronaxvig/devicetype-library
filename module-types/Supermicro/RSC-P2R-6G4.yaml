@@ -1,0 +1,16 @@
+---
+manufacturer: Supermicro
+model: RSC-P2R-6G4
+part_number: RSC-P2R-6G4
+description: BigTwin 2U right riser, one PCIe 4.0 x16 low-profile slot (CPU1)
+module_bay_types: [BigTwin 2U right riser]
+module-bays:
+  - name: '{module} slot 1'
+    position: '1'
+    description: PCIe 4.0 x16 low-profile
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+      - PCIe x16 LP
+comments: '[Supermicro SYS-620BT-DNTR](https://www.supermicro.com/en/products/system/bigtwin/2u/sys-620bt-dntr)'

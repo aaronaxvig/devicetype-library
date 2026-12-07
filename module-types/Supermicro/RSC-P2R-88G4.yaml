@@ -1,0 +1,24 @@
+---
+manufacturer: Supermicro
+model: RSC-P2R-88G4
+part_number: RSC-P2R-88G4
+description: BigTwin 2U right riser, two PCIe 4.0 x8 low-profile slots (CPU1)
+module_bay_types: [BigTwin 2U right riser]
+module-bays:
+  - name: '{module} slot 1'
+    position: '1'
+    description: PCIe 4.0 x8 low-profile
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+  - name: '{module} slot 2'
+    position: '2'
+    description: PCIe 4.0 x8 low-profile
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+comments: >-
+  Slot layout from the BIOS slot list in the
+  [X12DPT-B6 manual](https://www.supermicro.com/manuals/motherboard/X12/MNL-2317.pdf).

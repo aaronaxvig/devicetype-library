@@ -1,0 +1,20 @@
+---
+manufacturer: Supermicro
+model: AOC-SMG3-2H8M2-B
+part_number: AOC-SMG3-2H8M2-B
+description: BigTwin carrier card for two hybrid NVMe/SATA M.2 SSDs (M-key, 2242/2260/2280)
+module_bay_types: [BigTwin M.2 carrier]
+module-bays:
+  - name: '{module} M.2 1'
+    position: '1'
+    module_bay_types:
+      - M.2 2242 M-key
+      - M.2 2260 M-key
+      - M.2 2280 M-key
+  - name: '{module} M.2 2'
+    position: '2'
+    module_bay_types:
+      - M.2 2242 M-key
+      - M.2 2260 M-key
+      - M.2 2280 M-key
+comments: '[Supermicro AOC-SMG3-2H8M2-B](https://www.supermicro.com/en/products/accessories/addon/AOC-SMG3-2H8M2-B.php)'

@@ -7,9 +7,11 @@ is_full_depth: true
 airflow: front-to-rear
 comments: >-
   BigTwin node with a Super X12DPT-B6 motherboard for the SYS-620BT chassis: dual
-  3rd Gen Xeon Scalable (LGA-4189), 16 DDR4 RDIMM plus 4 Optane PMem 200 slots,
-  2 PCIe 4.0 x16 low-profile slots, AIOM and 2 M.2.
-  [Supermicro SYS-620BT-HNTR](https://www.supermicro.com/en/products/system/bigtwin/2u/sys-620bt-hntr)
+  3rd Gen Xeon Scalable (LGA-4189), 16 DDR4 RDIMM/LRDIMM plus 4 Optane PMem 200 slots,
+  2 PCIe 4.0 x16 low-profile slots (right riser in SLOT1,
+  fixed left riser), AIOM, and an M.2 carrier card in SXB5.
+  [Supermicro SYS-620BT-HNTR](https://www.supermicro.com/en/products/system/bigtwin/2u/sys-620bt-hntr),
+  [X12DPT-B6 manual](https://www.supermicro.com/manuals/motherboard/X12/MNL-2317.pdf)
 subdevice_role: child
 interfaces:
   - name: IPMI
@@ -32,66 +34,82 @@ module-bays:
     position: CPU1 DIMM A1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU1 DIMM B1
     position: CPU1 DIMM B1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU1 DIMM C1
     position: CPU1 DIMM C1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU1 DIMM D1
     position: CPU1 DIMM D1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU1 DIMM E1
     position: CPU1 DIMM E1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU1 DIMM F1
     position: CPU1 DIMM F1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU1 DIMM G1
     position: CPU1 DIMM G1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU1 DIMM H1
     position: CPU1 DIMM H1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU2 DIMM A1
     position: CPU2 DIMM A1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU2 DIMM B1
     position: CPU2 DIMM B1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU2 DIMM C1
     position: CPU2 DIMM C1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU2 DIMM D1
     position: CPU2 DIMM D1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU2 DIMM E1
     position: CPU2 DIMM E1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU2 DIMM F1
     position: CPU2 DIMM F1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU2 DIMM G1
     position: CPU2 DIMM G1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
   - name: CPU2 DIMM H1
     position: CPU2 DIMM H1
     module_bay_types:
       - DDR4 RDIMM 288-pin
+      - DDR4 LRDIMM 288-pin
 
   - name: CPU1 DIMM C2
     position: CPU1 DIMM C2
@@ -117,20 +135,20 @@ module-bays:
 
   - name: SLOT1
     position: SLOT1
-    description: PCIe 4.0 x16 low-profile slot (right hand riser) supported by CPU1
+    description: Right-hand riser connector, PCIe 4.0 x16 supported by CPU1
     module_bay_types:
-      - PCIe x1 LP
-      - PCIe x4 LP
-      - PCIe x8 LP
-      - PCIe x16 LP
+      - BigTwin 2U right riser
   - name: SLOT2
     position: SLOT2
-    description: PCIe 4.0 x16 low-profile slot (left hand riser, via cable) supported by CPU2
+    description: PCIe 4.0 x16 low-profile slot on the fixed left-hand riser (via cable), supported by CPU2
     module_bay_types:
       - PCIe x1 LP
       - PCIe x4 LP
       - PCIe x8 LP
       - PCIe x16 LP
+  - name: SLOT2A
+    position: SLOT2A
+    description: PCIe 4.0 x8 connector supported by CPU1
   - name: SXB1
     position: SXB1
     description: PCIe 4.0 x16 slot supported by CPU2
@@ -143,19 +161,13 @@ module-bays:
   - name: SXB4
     position: SXB4
     description: PCIe 4.0 x8 slot supported by CPU1 for SMCI-proprietary storage devices
+  - name: SXB5
+    position: SXB5
+    description: PCIe 4.0 x8 (and S-SATA 0-1) for the dual hybrid M.2 carrier, supported by CPU1
+    module_bay_types:
+      - BigTwin M.2 carrier
   - name: Advanced I/O Module (AIOM) slot
     position: AIOM
     description: CPU1 PCIe 4.0 x16 for networking (OCP 3.0 compliant)
     module_bay_types:
       - OCP NIC 3.0
-
-  - name: M.2 1
-    position: M.2 1
-    description: PCIe 3.0 x4 NVMe/SATA
-    module_bay_types:
-      - M.2 2280 M-key
-  - name: M.2 2
-    position: M.2 2
-    description: PCIe 3.0 x4 NVMe/SATA
-    module_bay_types:
-      - M.2 2280 M-key

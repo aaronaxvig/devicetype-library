@@ -72,6 +72,9 @@ Where a smaller part fits a larger slot, the bay lists every type it accepts:
 - **Size adapters** are module types with their own module bays. A 2.5-inch to 3.5-inch converter or bracket lists the
   3.5-inch drive types it fits (`[3.5-inch SATA, 3.5-inch SAS]`), and its inner bay lists the 2.5-inch drive types it
   holds. Drive sleds and caddies that do not change the drive size are not modeled.
+- **Risers and carrier cards** are module types when the system offers alternatives (for example a riser with one x16
+  slot or two x8 slots). The board connector gets a manufacturer bay type and the riser carries standard PCIe or M.2
+  bays. A fixed riser is not modeled; its slots go directly on the device.
 - **Front bays**: `3.5-inch front bay` and `5.25-inch front bay` are front-accessible mounts for optical, tape and floppy
   drives, card readers, panels and adapters. `1.8-inch drive bay` and `5.25-inch drive bay` are internal mounts.
 
