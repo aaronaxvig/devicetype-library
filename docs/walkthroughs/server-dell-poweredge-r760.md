@@ -49,10 +49,6 @@ console-ports:
   - name: Rear Serial
     type: de-9
 interfaces:
-  - name: Gig-E 1
-    type: 1000base-t
-  - name: Gig-E 2
-    type: 1000base-t
   - name: iDRAC9 1
     label: iDRAC
     type: 1000base-t
@@ -62,8 +58,8 @@ interfaces:
 The iDRAC port is `mgmt_only`, so NetBox keeps it apart from the data interfaces. Network cards added later bring their
 own interfaces as modules; only built-in ports belong on the device.
 
-The two `Gig-E` ports are on Dell's LAN on Motherboard (LOM) card, which is optional. The file keeps them on the device
-for now; a LOM bay with a LOM module would be more exact.
+The two 1 GbE ports that look built in are on Dell's LAN on Motherboard (LOM) card, which is optional. They are not
+fixed components; they come with the LOM module (step 4).
 
 There are no `power-ports` here. The R760's power supplies are hot-swap, so they are module bays, and each power supply
 module provides its own power port.
@@ -95,7 +91,7 @@ There are 32 DIMM slots, `A1`–`A16` for CPU1 and `B1`–`B16` for CPU2, named 
 says RDIMM only, so the slots list only `DDR5 RDIMM 288-pin`. CPU modules such as `module-types/Intel/Xeon-Gold-6430`
 fit any `LGA 4677` bay.
 
-### Network: the OCP slot
+### Network: the LOM and OCP slots
 
 The OCP 3.0 slot takes any OCP NIC 3.0 card, so it uses the standard `OCP NIC 3.0` bay type. Its PCIe link (Gen4 x8)
 goes in the description:
@@ -106,6 +102,32 @@ goes in the description:
     description: OCP 3.0 SFF, PCIe 4.0 x8
     module_bay_types:
       - OCP NIC 3.0
+```
+
+The optional LOM card has a Dell-specific connector, so it gets a Dell bay type, and the card is a module that brings
+the two ports. Its interfaces keep Dell's port names; there is only one LOM, so they need no `{module}`:
+
+```yaml
+  - name: LOM
+    position: LOM
+    description: Optional 2 x 1 GbE LAN on Motherboard card
+    module_bay_types:
+      - R760 LOM
+```
+
+```yaml
+# module-types/Dell/PowerEdge-R760-LOM-BCM5720.yaml
+manufacturer: Dell
+model: PowerEdge R760 LOM BCM5720
+module_bay_types: [R760 LOM]
+profile: Network adapter
+attribute_data:
+  kind: nic
+interfaces:
+  - name: Gig-E 1
+    type: 1000base-t
+  - name: Gig-E 2
+    type: 1000base-t
 ```
 
 ### PCIe slots: risers
@@ -200,6 +222,7 @@ One configuration, installed in NetBox:
 PowerEdge R760
 ├── CPU1, CPU2 ............ LGA 4677             ← Xeon Gold 6430
 ├── A1–A16, B1–B16 ........ DDR5 RDIMM 288-pin   ← memory
+├── LOM ................... R760 LOM             ← LOM BCM5720 → Gig-E 1, Gig-E 2
 ├── OCP slot .............. OCP NIC 3.0          ← OCP network adapter
 ├── Riser 1 ............... R760 Riser 1         ← Riser 1B
 │   ├── PCIe slot 1 ....... PCIe x1…x16          ← NIC, HBA, GPU

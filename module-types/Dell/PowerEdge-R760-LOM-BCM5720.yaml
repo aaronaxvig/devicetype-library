@@ -1,0 +1,13 @@
+---
+manufacturer: Dell
+model: PowerEdge R760 LOM BCM5720
+description: Optional LAN on Motherboard card, 2 x 1 GbE (Broadcom BCM5720)
+module_bay_types: [R760 LOM]
+profile: Network adapter
+attribute_data:
+  kind: nic
+interfaces:
+  - name: Gig-E 1
+    type: 1000base-t
+  - name: Gig-E 2
+    type: 1000base-t

@@ -16,10 +16,6 @@ console-ports:
   - name: Rear Serial
     type: de-9
 interfaces:
-  - name: Gig-E 1
-    type: 1000base-t
-  - name: Gig-E 2
-    type: 1000base-t
   - name: iDRAC9 1
     label: iDRAC
     type: 1000base-t
@@ -201,6 +197,11 @@ module-bays:
   - name: PSU-2
     label: '2'
     position: '2'
+  - name: LOM
+    position: LOM
+    description: Optional 2 x 1 GbE LAN on Motherboard card
+    module_bay_types:
+      - R760 LOM
   - name: NUMA 0 - OCP slot 1
     position: OCP-1
     description: OCP 3.0 SFF, PCIe 4.0 x8
