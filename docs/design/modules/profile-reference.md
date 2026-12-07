@@ -136,6 +136,8 @@ Legend: **R** = required.
 
 The AMD EPYC 4004 and 4005 series (all 14 AM5 models, from Wikipedia's *List of AMD Epyc processors*) are a
 complete CPU family; they fit the AM5 socket on Supermicro `MBD-H13SAE-MF`.
+The 4th Gen Xeon Scalable (Sapphire Rapids) family on `LGA 4677` is also complete, from Wikipedia's *Sapphire
+Rapids* article, except the hyperscaler-only `C`-suffix models.
 
 ### Memory (NetBox comparison)
 

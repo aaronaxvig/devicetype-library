@@ -1,0 +1,14 @@
+---
+manufacturer: Intel
+model: Xeon Platinum 8458P
+description: 44-core/88-thread, 2.7GHz base, 3.8GHz turbo, 350W, LGA 4677 (4th Gen Xeon Scalable, Sapphire Rapids)
+module_bay_types: [LGA 4677]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 44
+  thread_count: 88
+  clock_base_mhz: 2700
+  clock_turbo_mhz: 3800
+  tdp_w: 350
+comments: '[Sapphire Rapids](https://en.wikipedia.org/wiki/Sapphire_Rapids)'

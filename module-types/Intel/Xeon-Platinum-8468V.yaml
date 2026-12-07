@@ -1,0 +1,14 @@
+---
+manufacturer: Intel
+model: Xeon Platinum 8468V
+description: 48-core/96-thread, 2.4GHz base, 3.8GHz turbo, 330W, LGA 4677 (4th Gen Xeon Scalable, Sapphire Rapids)
+module_bay_types: [LGA 4677]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 48
+  thread_count: 96
+  clock_base_mhz: 2400
+  clock_turbo_mhz: 3800
+  tdp_w: 330
+comments: '[Sapphire Rapids](https://en.wikipedia.org/wiki/Sapphire_Rapids)'

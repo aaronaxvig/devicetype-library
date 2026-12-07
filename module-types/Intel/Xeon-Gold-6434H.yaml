@@ -1,0 +1,14 @@
+---
+manufacturer: Intel
+model: Xeon Gold 6434H
+description: 8-core/16-thread, 3.7GHz base, 4.1GHz turbo, 195W, LGA 4677 (4th Gen Xeon Scalable, Sapphire Rapids)
+module_bay_types: [LGA 4677]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 8
+  thread_count: 16
+  clock_base_mhz: 3700
+  clock_turbo_mhz: 4100
+  tdp_w: 195
+comments: '[Sapphire Rapids](https://en.wikipedia.org/wiki/Sapphire_Rapids)'

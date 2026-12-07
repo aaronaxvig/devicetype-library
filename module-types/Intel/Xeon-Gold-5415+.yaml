@@ -1,0 +1,14 @@
+---
+manufacturer: Intel
+model: Xeon Gold 5415+
+description: 8-core/16-thread, 2.9GHz base, 4.1GHz turbo, 150W, LGA 4677 (4th Gen Xeon Scalable, Sapphire Rapids)
+module_bay_types: [LGA 4677]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 8
+  thread_count: 16
+  clock_base_mhz: 2900
+  clock_turbo_mhz: 4100
+  tdp_w: 150
+comments: '[Sapphire Rapids](https://en.wikipedia.org/wiki/Sapphire_Rapids)'

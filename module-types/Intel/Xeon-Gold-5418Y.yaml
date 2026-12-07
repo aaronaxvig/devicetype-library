@@ -1,0 +1,14 @@
+---
+manufacturer: Intel
+model: Xeon Gold 5418Y
+description: 24-core/48-thread, 2GHz base, 3.8GHz turbo, 185W, LGA 4677 (4th Gen Xeon Scalable, Sapphire Rapids)
+module_bay_types: [LGA 4677]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 24
+  thread_count: 48
+  clock_base_mhz: 2000
+  clock_turbo_mhz: 3800
+  tdp_w: 185
+comments: '[Sapphire Rapids](https://en.wikipedia.org/wiki/Sapphire_Rapids)'

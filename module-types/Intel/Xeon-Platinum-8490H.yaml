@@ -1,0 +1,14 @@
+---
+manufacturer: Intel
+model: Xeon Platinum 8490H
+description: 60-core/120-thread, 1.9GHz base, 3.5GHz turbo, 350W, LGA 4677 (4th Gen Xeon Scalable, Sapphire Rapids)
+module_bay_types: [LGA 4677]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 60
+  thread_count: 120
+  clock_base_mhz: 1900
+  clock_turbo_mhz: 3500
+  tdp_w: 350
+comments: '[Sapphire Rapids](https://en.wikipedia.org/wiki/Sapphire_Rapids)'

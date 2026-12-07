@@ -1,0 +1,14 @@
+---
+manufacturer: Intel
+model: Xeon Platinum 8470N
+description: 52-core/104-thread, 1.7GHz base, 3.6GHz turbo, 300W, LGA 4677 (4th Gen Xeon Scalable, Sapphire Rapids)
+module_bay_types: [LGA 4677]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 52
+  thread_count: 104
+  clock_base_mhz: 1700
+  clock_turbo_mhz: 3600
+  tdp_w: 300
+comments: '[Sapphire Rapids](https://en.wikipedia.org/wiki/Sapphire_Rapids)'

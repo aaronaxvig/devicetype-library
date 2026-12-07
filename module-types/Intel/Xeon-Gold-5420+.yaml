@@ -1,0 +1,14 @@
+---
+manufacturer: Intel
+model: Xeon Gold 5420+
+description: 28-core/56-thread, 2GHz base, 4.1GHz turbo, 205W, LGA 4677 (4th Gen Xeon Scalable, Sapphire Rapids)
+module_bay_types: [LGA 4677]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 28
+  thread_count: 56
+  clock_base_mhz: 2000
+  clock_turbo_mhz: 4100
+  tdp_w: 205
+comments: '[Sapphire Rapids](https://en.wikipedia.org/wiki/Sapphire_Rapids)'

@@ -1,0 +1,14 @@
+---
+manufacturer: Intel
+model: Xeon Platinum 8450H
+description: 28-core/56-thread, 2GHz base, 3.5GHz turbo, 250W, LGA 4677 (4th Gen Xeon Scalable, Sapphire Rapids)
+module_bay_types: [LGA 4677]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 28
+  thread_count: 56
+  clock_base_mhz: 2000
+  clock_turbo_mhz: 3500
+  tdp_w: 250
+comments: '[Sapphire Rapids](https://en.wikipedia.org/wiki/Sapphire_Rapids)'
