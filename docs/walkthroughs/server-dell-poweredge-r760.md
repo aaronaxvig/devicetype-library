@@ -6,8 +6,8 @@ are modules.
 
 Files:
 
-- Device: [`device-types/Dell/PowerEdge-R760.yml`](../../../device-types/Dell/PowerEdge-R760.yml)
-- Dell bay types: [`module-bay-types/Dell/`](../../../module-bay-types/Dell/) (`r760-riser-1` to `r760-riser-4`,
+- Device: [`device-types/Dell/PowerEdge-R760.yml`](../../device-types/Dell/PowerEdge-R760.yml)
+- Dell bay types: [`module-bay-types/Dell/`](../../module-bay-types/Dell/) (`r760-riser-1` to `r760-riser-4`,
   `r760-front-backplane`, `front-perc`)
 - Risers and backplanes: `module-types/Dell/PowerEdge-R760-Riser-*.yaml` and
   `module-types/Dell/PowerEdge-R760-Backplane-*.yaml`

@@ -6,8 +6,8 @@ the transceiver installed in them.
 
 Files:
 
-- Device: [`device-types/Extreme Networks/7520-48Y-8C.yaml`](../../../device-types/Extreme%20Networks/7520-48Y-8C.yaml)
-- Extreme bay types: [`module-bay-types/Extreme Networks/`](../../../module-bay-types/Extreme%20Networks/)
+- Device: [`device-types/Extreme Networks/7520-48Y-8C.yaml`](../../device-types/Extreme%20Networks/7520-48Y-8C.yaml)
+- Extreme bay types: [`module-bay-types/Extreme Networks/`](../../module-bay-types/Extreme%20Networks/)
   (`xn-pwr-800w`, `xn-fan-001`)
 - Modules: `module-types/Extreme Networks/` (power supplies, fans, transceivers)
 

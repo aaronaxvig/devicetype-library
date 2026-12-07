@@ -1,8 +1,8 @@
 # Walkthroughs
 
 Worked examples that model a real device from start to finish. Each one walks through the decisions in order and shows
-the YAML that results. They apply the rules in [Module bay types](../bay-types.md); the reasoning behind those rules is in
-the [bay type design notes](../../design/modules/bay-types.md).
+the YAML that results. They apply the rules in [Module bay types](../modules/bay-types.md); the reasoning behind those rules is in
+the [bay type design notes](../design/modules/bay-types.md).
 
 | Walkthrough | Shows |
 | --- | --- |

@@ -120,6 +120,7 @@ declare a profile, the bay types it fits, and the components it provides.
 See the [module documentation](docs/modules/README.md) for the field reference, the
 [profiles and their attributes](docs/modules/type-profiles.md), [module bay types](docs/modules/bay-types.md) and the
 [image rules](docs/modules/images.md).
+The [walkthroughs](docs/walkthroughs/README.md) model a server and a switch from start to finish.
 
 ## Rack Type Definitions
 
