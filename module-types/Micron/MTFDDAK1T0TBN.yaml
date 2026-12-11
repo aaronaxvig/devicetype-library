@@ -1,0 +1,12 @@
+---
+manufacturer: Micron
+model: 1100 1TB
+part_number: MTFDDAK1T0TBN
+description: 1TB client SATA SSD, 2.5-inch
+module_bay_types: [2.5-inch SATA]
+profile: Storage drive
+attribute_data:
+  type: ssd
+  protocol: sata
+  size_gb: 1024
+  interface_speed_gbps: 6

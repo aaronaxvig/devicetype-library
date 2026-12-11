@@ -1,0 +1,14 @@
+---
+manufacturer: Supermicro
+model: RSC-RR1U-E8
+part_number: RSC-RR1U-E8
+description: 1U riser, one PCIe x8 low-profile slot
+module_bay_types: [PCIe x8]
+module-bays:
+  - name: '{module} riser slot'
+    position: '1'
+    description: PCIe x8 low-profile
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
