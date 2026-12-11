@@ -1,0 +1,12 @@
+---
+manufacturer: Intel
+model: Atom C3558
+description: 4-core/4-thread, 2.20GHz, 16W, BGA 1310, soldered
+module_bay_types: [BGA 1310]
+profile: CPU
+attribute_data:
+  architecture: x86-64
+  core_count: 4
+  thread_count: 4
+  clock_base_mhz: 2200
+  tdp_w: 16

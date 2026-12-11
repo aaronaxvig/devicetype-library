@@ -1,0 +1,11 @@
+---
+manufacturer: SK hynix
+model: HMA84GR7MFR4N-TF
+description: 32GB DDR4-2133 ECC RDIMM, 2Rx4, 288-pin, 1.2V
+module_bay_types: [DDR4 RDIMM 288-pin]
+profile: Memory
+attribute_data:
+  size_gb: 32
+  speed_mts: 2133
+  rank: 2
+  ecc: true

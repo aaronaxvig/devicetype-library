@@ -1,0 +1,72 @@
+---
+manufacturer: Supermicro
+model: SYS-E300-9A-4C
+slug: supermicro-sys-e300-9a-4c
+u_height: 1
+is_full_depth: false
+airflow: front-to-rear
+cooling_method: air
+weight: 1.56
+weight_unit: kg
+comments: Mini-1U, A2SDi-4C-HLN4F board, 12V DC from an external 84W adapter. Up to 2 internal SSDs when the PCIe slot is empty. [Specification](https://www.supermicro.com/en/products/system/Mini-ITX/SYS-E300-9A-4C.cfm)
+power-ports:
+  - name: DC IN
+    type: dc-terminal
+interfaces:
+  - name: IPMI
+    type: 1000base-t
+    mgmt_only: true
+  - name: LAN1
+    type: 1000base-t
+  - name: LAN2
+    type: 1000base-t
+  - name: LAN3
+    type: 1000base-t
+  - name: LAN4
+    type: 1000base-t
+module-bays:
+  - name: CPU1
+    position: CPU1
+    module_bay_types:
+      - BGA 1310
+  - name: DIMMA1
+    position: DIMMA1
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 UDIMM 288-pin
+  - name: DIMMA2
+    position: DIMMA2
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 UDIMM 288-pin
+  - name: DIMMB1
+    position: DIMMB1
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 UDIMM 288-pin
+  - name: DIMMB2
+    position: DIMMB2
+    module_bay_types:
+      - DDR4 RDIMM 288-pin
+      - DDR4 UDIMM 288-pin
+  - name: M.2
+    position: M.2
+    description: PCIe 3.0 x2 or SATA
+    module_bay_types:
+      - M.2 2242 M-key
+      - M.2 2280 M-key
+  - name: PCIe slot
+    position: '1'
+    description: PCIe 3.0 x4 low-profile, on RSC-RR1U-E8 riser
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+  - name: SATA bay 1
+    position: '1'
+    module_bay_types:
+      - 2.5-inch SATA
+  - name: SATA bay 2
+    position: '2'
+    module_bay_types:
+      - 2.5-inch SATA
