@@ -1,0 +1,13 @@
+---
+profile: Power supply
+manufacturer: Palo Alto Networks
+model: PAN-PWR-450W-DC
+part_number: PAN-PWR-450W-DC
+module_bay_types: [PAN-PSU-450W]
+attribute_data:
+  power_w: 450
+  input_voltage_range: [-48 to -60 VDC]
+power-ports:
+  - name: PSU{module}
+    type: dc-terminal
+    maximum_draw: 450

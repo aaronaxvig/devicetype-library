@@ -83,5 +83,7 @@ interfaces:
 module-bays:
   - name: PS1
     position: '1'
+    module_bay_types: [PAN-PSU-450W]
   - name: PS2
     position: '2'
+    module_bay_types: [PAN-PSU-450W]

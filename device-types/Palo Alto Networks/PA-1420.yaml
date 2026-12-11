@@ -12,6 +12,8 @@ comments: '[Palo Alto Networks PA-1400 Series Data Sheet](https://www.paloaltone
 console-ports:
   - name: console
     type: rj-45
+  - name: console-usb
+    type: usb-micro-b
 interfaces:
   - name: ethernet1/1
     type: 1000base-t
@@ -57,40 +59,6 @@ interfaces:
     mgmt_only: false
     poe_mode: pse
     poe_type: type4-ieee802.3bt
-  - name: ethernet1/13
-    type: 1000base-x-sfp
-    mgmt_only: false
-  - name: ethernet1/14
-    type: 1000base-x-sfp
-    mgmt_only: false
-  - name: ethernet1/15
-    type: 10gbase-x-sfpp
-    mgmt_only: false
-  - name: ethernet1/16
-    type: 10gbase-x-sfpp
-    mgmt_only: false
-  - name: ethernet1/17
-    type: 10gbase-x-sfpp
-    mgmt_only: false
-  - name: ethernet1/18
-    type: 10gbase-x-sfpp
-    mgmt_only: false
-  - name: ethernet1/19
-    type: 10gbase-x-sfpp
-    mgmt_only: false
-  - name: ethernet1/20
-    type: 10gbase-x-sfpp
-    mgmt_only: false
-  - name: ethernet1/21
-    type: 10gbase-x-sfpp
-    mgmt_only: false
-  - name: ethernet1/22
-    type: 10gbase-x-sfpp
-    mgmt_only: false
-  - name: hsci
-    type: 10gbase-x-sfpp
-    mgmt_only: false
-    description: HSCI 10 gigabit high availability
   - name: ha1-a
     type: 1000base-t
   - name: ha1-b
@@ -101,5 +69,43 @@ interfaces:
 module-bays:
   - name: PS1
     position: '1'
+    module_bay_types: [PAN-PSU-450W]
   - name: PS2
     position: '2'
+    module_bay_types: [PAN-PSU-450W]
+  - name: ethernet1/13
+    position: ethernet1/13
+    module_bay_types: [SFP]
+    description: 1G only on the PA-1420
+  - name: ethernet1/14
+    position: ethernet1/14
+    module_bay_types: [SFP]
+    description: 1G only on the PA-1420
+  - name: ethernet1/15
+    position: ethernet1/15
+    module_bay_types: [SFP, SFP+]
+  - name: ethernet1/16
+    position: ethernet1/16
+    module_bay_types: [SFP, SFP+]
+  - name: ethernet1/17
+    position: ethernet1/17
+    module_bay_types: [SFP, SFP+]
+  - name: ethernet1/18
+    position: ethernet1/18
+    module_bay_types: [SFP, SFP+]
+  - name: ethernet1/19
+    position: ethernet1/19
+    module_bay_types: [SFP, SFP+]
+  - name: ethernet1/20
+    position: ethernet1/20
+    module_bay_types: [SFP, SFP+]
+  - name: ethernet1/21
+    position: ethernet1/21
+    module_bay_types: [SFP, SFP+]
+  - name: ethernet1/22
+    position: ethernet1/22
+    module_bay_types: [SFP, SFP+]
+  - name: hsci
+    position: hsci
+    module_bay_types: [SFP, SFP+]
+    description: HSCI high availability port (HA2, and HA3 in active/active)

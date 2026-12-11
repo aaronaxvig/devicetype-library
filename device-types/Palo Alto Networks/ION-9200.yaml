@@ -8,13 +8,6 @@ weight: 15.5
 weight_unit: lb
 airflow: front-to-rear
 comments: '[ION 9000 specifications](https://docs.paloaltonetworks.com/hardware/ion-9000-hardware-reference/ion-9000-overview/ion-9000-device-specifications)'
-power-ports:
-  - name: PS1
-    type: iec-60320-c14
-    maximum_draw: 450
-  - name: PS2
-    type: iec-60320-c14
-    maximum_draw: 450
 console-ports:
   - name: console
     type: rj-45
@@ -79,3 +72,10 @@ interfaces:
     type: 1000base-t
   - name: Port 25
     type: 1000base-t
+module-bays:
+  - name: PS1
+    position: '1'
+    module_bay_types: [PAN-PSU-450W]
+  - name: PS2
+    position: '2'
+    module_bay_types: [PAN-PSU-450W]
