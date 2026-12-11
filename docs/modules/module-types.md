@@ -76,4 +76,27 @@ A module type can also declare the components it provides (`interfaces`, `power-
 [component definitions](../../README.md#component-definitions). Use `{module}` in a component name to insert the
 position of the bay the module is installed in.
 
+## Interface types for transceivers and cables
+
+Because SFP+ and similar jacks are modeled as [module bays](bay-types.md), the form-factor interface types
+(`10gbase-x-sfpp`, `10gbase-x-xfp` and so on) describe a port on a device and are not used on module types. Give the
+module's interface the type that matches its medium instead:
+
+- Passive twinax direct attach copper (DAC) cables use the media-specific type, such as `10gbase-cu` (10GBASE-CU, 10GE
+  DAC passive twinax) at 10G, or `25gbase-cr` and `40gbase-cr4` at higher speeds.
+- Optical transceivers use the type for their optics, such as `10gbase-sr` or `10gbase-lr`.
+- Copper RJ-45 transceivers use the BASE-T type, such as `10gbase-t`.
+
+:test_tube: Example:
+
+```yaml
+module_bay_types: [SFP+]
+profile: Transceiver
+attribute_data:
+  medium: dac
+interfaces:
+  - name: '{module}'
+    type: 10gbase-cu
+```
+
 For further detail on these attributes, see the [schema definitions](../../schema/).

@@ -1,0 +1,14 @@
+---
+manufacturer: FS
+model: SFPP-PC015
+part_number: SFPP-PC015
+description: 10G SFP+ passive direct attach copper (DAC) twinax cable, 1.5 m
+module_bay_types: [SFP+]
+profile: Transceiver
+attribute_data:
+  medium: dac
+  reach_m: 1.5
+  data_rate_gbps: 10
+interfaces:
+  - name: '{module}'
+    type: 10gbase-cu

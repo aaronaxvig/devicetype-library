@@ -10,4 +10,4 @@ attribute_data:
   data_rate_gbps: 10
 interfaces:
   - name: '{module}'
-    type: 10gbase-x-sfpp
+    type: 10gbase-cu

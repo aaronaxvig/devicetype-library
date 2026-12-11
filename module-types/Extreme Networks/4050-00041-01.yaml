@@ -1,0 +1,17 @@
+---
+manufacturer: Extreme Networks
+model: 4050-00041-01
+part_number: 4050-00041-01
+description: 10GBASE-SR SFP+ transceiver, 850 nm, multimode fiber, duplex LC (Finisar FTLX8571D3BCL-EX)
+profile: Transceiver
+attribute_data:
+  reach_m: 300
+  wavelength_nm: 850
+  fiber_mode: multimode
+  connector_type: lc
+  dmi: true
+module_bay_types: [SFP+]
+comments: Extreme-branded Finisar FTLX8571D3BCL-EX. Reach is 300 m over OM3 multimode fiber.
+interfaces:
+  - name: '{module}'
+    type: 10gbase-sr
