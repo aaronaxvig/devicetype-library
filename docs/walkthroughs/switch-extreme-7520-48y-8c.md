@@ -102,14 +102,17 @@ SFP and QSFP cages are industry standards, so their bay types have no manufactur
 accepts, so an SFP28 cage also takes SFP+ and SFP optics:
 
 ```yaml
-  - name: SFP28 bay 1
+  - name: Transceiver bay 1
     position: '1'
     module_bay_types: [SFP, SFP+, SFP28]
-  - name: QSFP28 bay 49
+  - name: Transceiver bay 49
     position: '49'
     module_bay_types: [QSFP+, QSFP28]
     description: Supports 4x10G or 4x25G breakout in Switch Engine; unpartitioned by default
 ```
+
+Name the bays `Transceiver bay N`, not `SFP28 bay N`. The bay types already record the form factor, and a cage that
+takes several form factors has no single right one to put in the name.
 
 Choose `position` so that `{module}` produces the port name the operating system uses. Switch Engine numbers the ports
 1 to 56, so the positions are `'1'` to `'56'`. Breakout support is a software setting, so it goes in the description.
@@ -130,7 +133,7 @@ interfaces:
     type: 25gbase-sr
 ```
 
-Installing this optic in SFP28 bay 1 creates interface `1` with type `25gbase-sr`. The interface type records what the
+Installing this optic in Transceiver bay 1 creates interface `1` with type `25gbase-sr`. The interface type records what the
 port actually runs. The same cage might hold a 10GBASE-SR, 25GBASE-SR or 1000BASE-T module, and a fixed interface on
 the device could not know which. The trade-off is that an empty cage has no interface until a transceiver is installed.
 
@@ -156,6 +159,6 @@ Bay type references resolve under the device's own manufacturer first, then amon
 ├── Console, Management .... fixed
 ├── PSU1, PSU2 ............. XN-PWR-800W       ← XN-ACPWR-800W-F → power port 1, 2
 ├── Fan bay 1–6 ............ XN-FAN-001        ← XN-FAN-001-F
-├── SFP28 bay 1–48 ......... SFP, SFP+, SFP28  ← 25G-SR-SFP100M → interface 1 (25gbase-sr)
-└── QSFP28 bay 49–56 ....... QSFP+, QSFP28     ← 100G-SR4-QSFP100M → interface 49 (100gbase-sr4)
+├── Transceiver bay 1–48 ... SFP, SFP+, SFP28  ← 25G-SR-SFP100M → interface 1 (25gbase-sr)
+└── Transceiver bay 49–56 .. QSFP+, QSFP28     ← 100G-SR4-QSFP100M → interface 49 (100gbase-sr4)
 ```
