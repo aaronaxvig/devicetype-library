@@ -6,7 +6,7 @@ description: 10GBASE-SR SFP+ transceiver, 850 nm, multimode fiber, duplex LC (Fi
 profile: Transceiver
 attribute_data:
   reach_m: 300
-  wavelength_nm: 850
+  wavelengths_nm: [850]
   fiber_mode: multimode
   connector_type: lc
   dmi: true

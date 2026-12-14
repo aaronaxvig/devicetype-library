@@ -157,8 +157,9 @@ Tested against a NetBox 4.7.5 instance (the maintainer's home instance) through 
 
 ## Open items
 
-- `number` vs `integer` review: done for `tdp_w`, `wavelength_nm` and
-  `memory_bandwidth_gbs` (now `integer`). `reach_m` stays `number` for short
+- `number` vs `integer` review: done for `tdp_w` and
+  `memory_bandwidth_gbs` (now `integer`). `wavelength_nm` became
+  `wavelengths_nm`, a list of numbers, so fractional WDM wavelengths fit. `reach_m` stays `number` for short
   DACs, and `size_gb`, `slots_occupied`, compute figures, speeds and
   `endurance_dwpd` stay `number` because they are genuinely fractional.
   **`Line card` and `Route processor` are not reviewed or thought through

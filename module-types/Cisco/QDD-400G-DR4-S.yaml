@@ -6,7 +6,7 @@ module_bay_types: [QSFP-DD]
 profile: Transceiver
 attribute_data:
   reach_m: 500
-  wavelength_nm: 1310
+  wavelengths_nm: [1310]
   dmi: true
 interfaces:
   - name: '{module}'

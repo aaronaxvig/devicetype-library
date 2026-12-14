@@ -124,7 +124,7 @@ module_bay_types: [SFP28]
 profile: Transceiver
 attribute_data:
   reach_m: 100
-  wavelength_nm: 850
+  wavelengths_nm: [850]
 interfaces:
   - name: '{module}'
     type: 25gbase-sr

@@ -6,7 +6,7 @@ module_bay_types: [QSFP28]
 profile: Transceiver
 attribute_data:
   reach_m: 10000
-  wavelength_nm: 1310
+  wavelengths_nm: [1295.56, 1300.05, 1304.58, 1309.14]
   dmi: true
 interfaces:
   - name: '{module}'

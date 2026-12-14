@@ -34,10 +34,18 @@ schema:
       description: >
         Maximum supported distance in meters, or fixed assembly length for
         DAC and AOC cables.
-    wavelength_nm:
-      type: integer
-      title: Wavelength (nm)
-      minimum: 0
+    wavelengths_nm:
+      type: array
+      title: Wavelengths (nm)
+      description: >
+        Optical wavelengths the module uses, each listed once (e.g. 1310 for
+        LR or DR4; four values for CWDM4 or LR4). For BiDi optics, list the
+        transmit wavelength first, then the receive wavelength.
+      minItems: 1
+      items:
+        type: number
+        minimum: 600
+        maximum: 1700
     connector_type:
       type: string
       title: Connector type

@@ -62,8 +62,9 @@ modules were written from memory and should be checked against datasheets.
 ### Transceiver
 
 - `data_rate_gbps` has a minimum of 0.001 so 100 Mbps optics (`0.1`) are
-  allowed. `reach_m` and `wavelength_nm` stay `number` on purpose: DAC lengths
-  such as 0.5 m and DWDM wavelengths such as 1552.52 nm are fractional.
+  allowed. `reach_m` and the items of `wavelengths_nm` stay `number` on purpose:
+  DAC lengths such as 0.5 m and LAN-WDM or DWDM wavelengths such as
+  1295.56 nm and 1552.52 nm are fractional.
 - Bay types cover current and legacy form factors, including fixed-mount ones
   (SFF, 1x9, 300-pin MSA). `CPAK` is Cisco-specific, so it carries a
   manufacturer (`cisco-cpak`, under `module-bay-types/Cisco/`).
@@ -78,10 +79,15 @@ modules were written from memory and should be checked against datasheets.
   `100gbase-x-qsfp28`, `40gbase-x-qsfpp`). `connector_type` is also treated as
   implied (LC for SX/LR, MPO for SR4/DR4, 8P8C for BASE-T) and is recorded
   only where the PHY allows several (e.g. 100BASE-FX) or the interface type is
-  generic. `reach_m` and `wavelength_nm` are kept because the interface type
+  generic. `reach_m` and `wavelengths_nm` are kept because the interface type
   only implies them nominally.
-- Known limitation: `wavelength_nm` is a single value, so BiDi and multi-lane
-  optics record only one representative wavelength.
+- `wavelengths_nm` is a list, so BiDi and WDM optics record every wavelength
+  they use: `[1310]` for LR or DR4 (parallel lanes share one wavelength),
+  four values for LR4 or CWDM4. BiDi optics list transmit first, then
+  receive, so the two halves of a pair are told apart. It is a list of
+  numbers rather than an enum: CWDM, LAN-WDM and DWDM grids plus tunable
+  optics make the value set too large and fractional to enumerate. NetBox
+  renders a non-enum array as a comma-separated field.
 
 ### Storage drive
 
@@ -226,7 +232,7 @@ Storage controller profile is a likely next one).
 | `data_rate` (string, e.g. "10G") | `data_rate_gbps` (number) | Numeric with a unit. Optional: usually implied by the interface type. |
 | `reach` (number, m) | `reach_m` (number) | Renamed to state the unit. Kept because the interface type implies only a nominal reach. |
 | `connector_type` (free string, e.g. "LC/UPC") | `connector_type` (string, NetBox port-type slug) | Machine-readable and checkable against NetBox's port-type list. Optional: usually implied by the interface type. |
-| none | `wavelength_nm`, `bidi`, `dmi` | Only the module carries these. |
+| none | `wavelengths_nm`, `bidi`, `dmi` | Only the module carries these. |
 | no required fields | no required fields | Same in both. The library dropped its former `medium` requirement because the interface type usually implies it. |
 
 ### Library-only profiles

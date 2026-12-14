@@ -33,7 +33,7 @@ schema:
     medium:      { type: string, enum: [fiber, copper, dac, aoc] }
     fiber_mode:  { type: string, enum: [single-mode, multimode] }
     reach_m:     { type: number, title: Maximum reach (meters) }
-    wavelength_nm: { type: number }
+    wavelengths_nm: { type: array, items: { type: number } }
     connector_type: { type: string }   # NetBox port-type slug (lc, mpo-12, rj-45)
     data_rate_gbps: { type: number }   # optional; nominal module capacity
     bidi: { type: boolean }
@@ -62,7 +62,7 @@ Applied to Transceiver:
 | --- | --- |
 | `medium` / `fiber_mode` | Filterable module fact; NetBox JSON filtering can't parse interface slugs |
 | `reach_m` | Nominal PHY distance is only approximate ("LR" modules exist at 10 and 20 km) |
-| `wavelength_nm` | Nothing else carries it |
+| `wavelengths_nm` | Nothing else carries it |
 | `connector_type` | Optional: usually implied by the PHY (SR4 is MPO, LR is LC). Only recorded when the PHY allows several or the interface type is generic |
 | `bidi`, `dmi` | Module capabilities, no other home |
 
@@ -77,7 +77,7 @@ capacities, speeds, ranks, protocols, endurance.
 
 ### 2. Redfish-influenced conventions (DMTF)
 
-- **Units in key names**: `data_rate_gbps`, `speed_mts`, `wavelength_nm`,
+- **Units in key names**: `data_rate_gbps`, `speed_mts`, `wavelengths_nm`,
   `size_gb`, `power_w` — numbers stay bare numbers; no parsing `"400G"`.
 - **Enums over free text**: NetBox's examples are all free-text strings, which
   kills grouping. Use existing vocabularies first: NetBox port-type slugs,

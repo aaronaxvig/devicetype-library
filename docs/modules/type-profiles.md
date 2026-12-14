@@ -162,7 +162,7 @@ Pluggable optical and copper transceivers. Form factor and PHY are absent: the m
 | `medium` | choice |  | Medium: `fiber`, `copper`, `dac`, `aoc`. Optional: usually implied by the module interface type. Record for DAC and AOC assemblies, whose interface types are generic. |
 | `fiber_mode` | choice |  | Fiber mode: `single-mode`, `multimode`. Optional: usually implied by the module interface type (SR vs LR). |
 | `reach_m` | number |  | Maximum reach (m). Maximum supported distance in meters, or fixed assembly length for DAC and AOC cables. |
-| `wavelength_nm` | integer |  | Wavelength (nm) |
+| `wavelengths_nm` | list of numbers |  | Wavelengths (nm). Optical wavelengths the module uses, each listed once (e.g. 1310 for LR or DR4; four values for CWDM4 or LR4). For BiDi optics, list the transmit wavelength first, then the receive wavelength. |
 | `connector_type` | string |  | Connector type. NetBox port type slug (e.g. lc, mpo-12, rj-45). Optional: usually implied by the module interface type. Record when the PHY allows several connectors (e.g. 100BASE-FX) or the polish matters. |
 | `data_rate_gbps` | number |  | Data rate (Gbps). Nominal module capacity. Optional: usually derivable from the module interface types; record only when not obvious (multi-rate/breakout). |
 | `bidi` | boolean |  | Bi-directional |

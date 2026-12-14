@@ -8,7 +8,7 @@ module_bay_types: [SFP]
 profile: Transceiver
 attribute_data:
   reach_m: 1000
-  wavelength_nm: 850
+  wavelengths_nm: [850]
 comments: '[Cisco SFP Modules for Gigabit Ethernet Applications Data Sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html)'
 interfaces:
   - name: '{module}'

@@ -5,7 +5,7 @@ part_number: '10051'
 description: 1000BASE-SX SFP transceiver for multimode fiber
 profile: Transceiver
 attribute_data:
-  wavelength_nm: 850
+  wavelengths_nm: [850]
 module_bay_types: [SFP]
 comments: '[Extreme Networks transceiver listing](https://www.extremenetworks.com/support/mean-time-between-failures)'
 interfaces:

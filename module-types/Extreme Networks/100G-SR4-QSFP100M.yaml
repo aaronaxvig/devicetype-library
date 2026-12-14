@@ -6,7 +6,7 @@ description: 100GBASE-SR4 QSFP28 transceiver, 100 m, multimode fiber, MPO
 profile: Transceiver
 attribute_data:
   reach_m: 100
-  wavelength_nm: 850
+  wavelengths_nm: [850]
 module_bay_types: [QSFP28]
 comments: |
   [Extreme Networks optics specifications](https://www.extremenetworks.com/support/policies)
