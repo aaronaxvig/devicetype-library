@@ -1,0 +1,14 @@
+---
+manufacturer: Cisco
+model: SFP-10G-BXU-I
+description: 10GBASE-BR10-U SFP+, single-strand single-mode fiber, 10 km, 1270 nm TX / 1330 nm RX
+module_bay_types: [SFP+]
+profile: Transceiver
+attribute_data:
+  reach_m: 10000
+  wavelengths_nm: [1270, 1330]
+  bidi: true
+comments: '[Datasheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html)'
+interfaces:
+  - name: '{module}'
+    type: 10gbase-br-u

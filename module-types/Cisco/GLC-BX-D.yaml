@@ -1,0 +1,14 @@
+---
+manufacturer: Cisco
+model: GLC-BX-D
+description: 1000BASE-BX10-D SFP, single-strand single-mode fiber, 10 km, 1490 nm TX / 1310 nm RX
+module_bay_types: [SFP]
+profile: Transceiver
+attribute_data:
+  reach_m: 10000
+  wavelengths_nm: [1490, 1310]
+  bidi: true
+comments: '[Datasheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html)'
+interfaces:
+  - name: '{module}'
+    type: 1000base-bx10-d

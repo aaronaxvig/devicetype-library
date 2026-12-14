@@ -1,0 +1,14 @@
+---
+manufacturer: Cisco
+model: GLC-BX-U
+description: 1000BASE-BX10-U SFP, single-strand single-mode fiber, 10 km, 1310 nm TX / 1490 nm RX
+module_bay_types: [SFP]
+profile: Transceiver
+attribute_data:
+  reach_m: 10000
+  wavelengths_nm: [1310, 1490]
+  bidi: true
+comments: '[Datasheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html)'
+interfaces:
+  - name: '{module}'
+    type: 1000base-bx10-u

@@ -1,0 +1,12 @@
+---
+manufacturer: Cisco
+model: QSFP-100G-CWDM4-S
+description: 100GBASE CWDM4 QSFP28, duplex single-mode fiber, 2 km, four CWDM lanes
+module_bay_types: [QSFP28]
+profile: Transceiver
+attribute_data:
+  reach_m: 2000
+  wavelengths_nm: [1271, 1291, 1311, 1331]
+interfaces:
+  - name: '{module}'
+    type: 100gbase-cwdm4

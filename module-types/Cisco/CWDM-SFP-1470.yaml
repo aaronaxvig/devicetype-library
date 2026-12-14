@@ -1,0 +1,15 @@
+---
+manufacturer: Cisco
+model: CWDM-SFP-1470
+description: 1000BASE CWDM SFP, 1470 nm, duplex single-mode fiber
+module_bay_types: [SFP]
+profile: Transceiver
+attribute_data:
+  medium: fiber
+  fiber_mode: single-mode
+  wavelengths_nm: [1470]
+  connector_type: lc
+  data_rate_gbps: 1
+interfaces:
+  - name: '{module}'
+    type: 1000base-x-sfp

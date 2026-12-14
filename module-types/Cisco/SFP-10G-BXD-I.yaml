@@ -1,0 +1,14 @@
+---
+manufacturer: Cisco
+model: SFP-10G-BXD-I
+description: 10GBASE-BR10-D SFP+, single-strand single-mode fiber, 10 km, 1330 nm TX / 1270 nm RX
+module_bay_types: [SFP+]
+profile: Transceiver
+attribute_data:
+  reach_m: 10000
+  wavelengths_nm: [1330, 1270]
+  bidi: true
+comments: '[Datasheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html)'
+interfaces:
+  - name: '{module}'
+    type: 10gbase-br-d
