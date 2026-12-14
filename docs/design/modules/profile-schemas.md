@@ -30,13 +30,13 @@ comments: >
 schema:
   type: object
   properties:
-    medium:      { type: string, enum: [fiber, copper, dac, aoc] }
-    fiber_mode:  { type: string, enum: [single-mode, multimode] }
-    reach_m:     { type: number, title: Maximum reach (meters) }
+    medium: { type: string, enum: [fiber, copper, dac, aoc] }
+    fiber_mode: { type: string, enum: [single-mode, multimode] }
+    reach_m: { type: number, title: Maximum reach (meters) }
     wavelengths_nm: { type: array, items: { type: number } }
-    connector_type: { type: string }   # NetBox port-type slug (lc, lc-apc, mpo, 8p8c)
-    data_rate_gbps: { type: number }   # optional; nominal module capacity
-    dmi:  { type: boolean, title: DMI/DDM support }
+    connector_type: { type: string } # NetBox port-type slug (lc, lc-apc, mpo, 8p8c)
+    data_rate_gbps: { type: number } # optional; nominal module capacity
+    dmi: { type: boolean, title: DMI/DDM support }
   required: [medium]
   allOf:
     - if: { properties: { medium: { const: fiber } } }
@@ -50,24 +50,24 @@ schema:
 **A profile field exists only if the fact is not derivable elsewhere.**
 Applied to Transceiver:
 
-| Dropped field | Reason — encoded in |
-| --- | --- |
-| `form_factor` | The bay type *is* the form factor (`QSFP28` bay type / folder) |
-| `phy` | Module type `interfaces[].type` — NetBox `InterfaceTypeChoices` are PHY standards (`100gbase-lr4`, `10gbase-sr`, `400gbase-zr`, ~140 BASE-* slugs) |
-| `duplex` | Implied by the interface type |
-| `data_rate_gbps` | Downgraded to **optional** — derivable from interface type slug; keep for multi-rate/breakout modules where nominal capacity isn't obvious |
+| Dropped field    | Reason — encoded in                                                                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `form_factor`    | The bay type _is_ the form factor (`QSFP28` bay type / folder)                                                                                      |
+| `phy`            | Module type `interfaces[].type` — NetBox `InterfaceTypeChoices` are PHY standards (`100gbase-lr4`, `10gbase-sr`, `400gbase-zr`, ~140 BASE-\* slugs) |
+| `duplex`         | Implied by the interface type                                                                                                                       |
+| `data_rate_gbps` | Downgraded to **optional** — derivable from interface type slug; keep for multi-rate/breakout modules where nominal capacity isn't obvious          |
 
-| Kept field | Reason — not modeled anywhere else |
-| --- | --- |
-| `medium` / `fiber_mode` | Filterable module fact; NetBox JSON filtering can't parse interface slugs |
-| `reach_m` | Nominal PHY distance is only approximate ("LR" modules exist at 10 and 20 km) |
-| `wavelengths_nm` | Nothing else carries it |
-| `connector_type` | Optional: usually implied by the PHY (SR4 is MPO, LR is LC). Only recorded when the PHY allows several or the interface type is generic |
-| `dmi` | Module capability, no other home |
+| Kept field              | Reason — not modeled anywhere else                                                                                                      |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `medium` / `fiber_mode` | Filterable module fact; NetBox JSON filtering can't parse interface slugs                                                               |
+| `reach_m`               | Nominal PHY distance is only approximate ("LR" modules exist at 10 and 20 km)                                                           |
+| `wavelengths_nm`        | Nothing else carries it                                                                                                                 |
+| `connector_type`        | Optional: usually implied by the PHY (SR4 is MPO, LR is LC). Only recorded when the PHY allows several or the interface type is generic |
+| `dmi`                   | Module capability, no other home                                                                                                        |
 
 Same lens applied elsewhere: **Fan**'s `airflow` is dropped (module types
 already have a top-level `airflow` field); **Power supply**'s `power_w` stays
-(PSU output capacity isn't modeled — `power-ports.maximum_draw` is *input*
+(PSU output capacity isn't modeled — `power-ports.maximum_draw` is _input_
 draw). In the NetBox test build, **Memory** bay types encode type + form
 factor together (e.g. `DDR4-RDIMM`), and **Storage drive** form factor rides the
 drive bay type the same way — so both are dropped from those profiles. What
@@ -89,9 +89,9 @@ capacities, speeds, ranks, protocols, endurance.
 ### 3. Clean break
 
 The feature area is new enough that we do **not** accept the original NetBox
-keys alongside revised ones. No union schemas, no migration shims. The
+keys alongside revised ones. No migration affordances. The
 library's existing ~67 `attribute_data` usages get rewritten in the same PR.
-Profile files import into NetBox as-is; the improved schema *is* the point
+Profile files import into NetBox as-is; the improved schema _is_ the point
 of #20070. Replacing NetBox's shipped profiles is done manually by the user,
 or eventually by the Device-Type-Library-Import tool.
 
@@ -175,6 +175,9 @@ profile schema when present, but is not yet required. Newly imported modules
 omit `profile` and `attribute_data` until the attribute system is finalized.
 As the profiles mature, `attribute_data` can become required for modules that
 set `profile`.
+
+It is expected that the Device-Type-Library Import tool will be adapted to
+intelligently install these library profiles.
 
 ## Decision: CPU core flavors are not modeled
 
