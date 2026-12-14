@@ -235,7 +235,7 @@ Examples: Creative Sound Blaster Audigy FX (`audio`) and Syba SI-PEX40064, a
 | `data_rate` (string, e.g. "10G") | `data_rate_gbps` (number) | Numeric with a unit. Optional: usually implied by the interface type. |
 | `reach` (number, m) | `reach_m` (number) | Renamed to state the unit. Kept because the interface type implies only a nominal reach. |
 | `connector_type` (free string, e.g. "LC/UPC") | `connector_type` (string, NetBox port-type slug) | Machine-readable and checkable against NetBox's port-type list. Optional: usually implied by the interface type. |
-| none | `wavelengths_nm`, `bidi`, `dmi` | Only the module carries these. |
+| none | `wavelengths_nm`, `dmi` | Only the module carries these. A `bidi` flag was dropped: BiDi interface types (`1000base-bx10-d`, `10gbase-br-u`, `40gbase-sr4-bd`, ...) already imply it. |
 | no required fields | no required fields | Same in both. The library dropped its former `medium` requirement because the interface type usually implies it. |
 
 ### Library-only profiles

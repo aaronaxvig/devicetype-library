@@ -164,7 +164,6 @@ Pluggable optical and copper transceivers. Form factor and PHY are absent: the m
 | `wavelengths_nm` | list of numbers |  | Wavelengths (nm). Optical wavelengths the module uses, each listed once (e.g. 1310 for LR or DR4; four values for CWDM4 or LR4). For BiDi optics, list the transmit wavelength first, then the receive wavelength. |
 | `connector_type` | string |  | Connector type. NetBox front/rear port type slug (e.g. lc, lc-apc, mpo, 8p8c). Optional: usually implied by the module interface type. Record when the PHY allows several connectors (e.g. 100BASE-FX) or the polish matters. |
 | `data_rate_gbps` | number |  | Data rate (Gbps). Nominal module capacity. Optional: usually derivable from the module interface types; record only when not obvious (multi-rate/breakout). |
-| `bidi` | boolean |  | Bi-directional |
 | `dmi` | boolean |  | DMI/DDM support |
 
 For the reasoning behind each profile, see the [profile reference](../design/modules/profile-reference.md).

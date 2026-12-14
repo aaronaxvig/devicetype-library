@@ -7,7 +7,6 @@ profile: Transceiver
 attribute_data:
   reach_m: 10000
   wavelengths_nm: [1270, 1330]
-  bidi: true
 comments: '[Datasheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html)'
 interfaces:
   - name: '{module}'

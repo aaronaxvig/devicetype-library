@@ -36,7 +36,6 @@ schema:
     wavelengths_nm: { type: array, items: { type: number } }
     connector_type: { type: string }   # NetBox port-type slug (lc, lc-apc, mpo, 8p8c)
     data_rate_gbps: { type: number }   # optional; nominal module capacity
-    bidi: { type: boolean }
     dmi:  { type: boolean, title: DMI/DDM support }
   required: [medium]
   allOf:
@@ -64,7 +63,7 @@ Applied to Transceiver:
 | `reach_m` | Nominal PHY distance is only approximate ("LR" modules exist at 10 and 20 km) |
 | `wavelengths_nm` | Nothing else carries it |
 | `connector_type` | Optional: usually implied by the PHY (SR4 is MPO, LR is LC). Only recorded when the PHY allows several or the interface type is generic |
-| `bidi`, `dmi` | Module capabilities, no other home |
+| `dmi` | Module capability, no other home |
 
 Same lens applied elsewhere: **Fan**'s `airflow` is dropped (module types
 already have a top-level `airflow` field); **Power supply**'s `power_w` stays

@@ -8,7 +8,6 @@ attribute_data:
   reach_m: 100
   wavelengths_nm: [850]
   connector_type: lc
-  bidi: true
   dmi: true
 interfaces:
   - name: '{module}'

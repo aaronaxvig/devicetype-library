@@ -7,7 +7,6 @@ profile: Transceiver
 attribute_data:
   reach_m: 10000
   wavelengths_nm: [1310, 1490]
-  bidi: true
 comments: '[Datasheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/datasheet-c78-366584.html)'
 interfaces:
   - name: '{module}'
