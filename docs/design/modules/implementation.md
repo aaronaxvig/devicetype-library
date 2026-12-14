@@ -56,6 +56,13 @@ Decisions baked into the schemas (beyond the design in [Profile schemas](profile
   `form_factor` respectively (both encoded by bay type, per test build).
 - **Accelerator**: PCIe split into `pcie_generation` + `pcie_lanes`; expanded
   for memory, compute, interconnect and cooling properties.
+- **`number` vs `integer`**: `tdp_w` and `memory_bandwidth_gbs` are
+  `integer`. `wavelength_nm` became `wavelengths_nm`, a list of numbers, so
+  fractional WDM wavelengths fit. `reach_m` stays `number` for short DACs,
+  and `size_gb`, `slots_occupied`, compute figures, speeds and
+  `endurance_dwpd` stay `number` because they are genuinely fractional.
+  `airflow_cfm` (Fan) stays `number` too: fan datasheets often give
+  fractional CFM.
 
 ### `module-bay-types/` — flat, manufacturer folders for proprietary bays
 
@@ -157,15 +164,10 @@ Tested against a NetBox 4.7.5 instance (the maintainer's home instance) through 
 
 ## Open items
 
-- `number` vs `integer` review: done for `tdp_w` and
-  `memory_bandwidth_gbs` (now `integer`). `wavelength_nm` became
-  `wavelengths_nm`, a list of numbers, so fractional WDM wavelengths fit. `reach_m` stays `number` for short
-  DACs, and `size_gb`, `slots_occupied`, compute figures, speeds and
-  `endurance_dwpd` stay `number` because they are genuinely fractional.
-  **`Line card` and `Route processor` are not reviewed or thought through
-  yet**, so their `number` fields (`buffer_mb`, `switching_capacity_gbps`,
-  `memory_gb`, `storage_gb`) and the rest of their schemas are deliberately
-  left alone. `airflow_cfm` (Fan) is also undecided.
+- Review the `Line card` and `Route processor` schemas. Neither has been
+  thought through yet, including whether their `number` fields
+  (`buffer_mb`, `switching_capacity_gbps`, `memory_gb`, `storage_gb`) should
+  be `integer`.
 - Write the importer tool (profile rename by ID, `attribute_data` → `attributes`, module data replacement).
 - Decide when `attribute_data` becomes required for modules that set
   `profile`.
