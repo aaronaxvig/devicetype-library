@@ -39,8 +39,7 @@ General-purpose expansion and adapter cards (PCIe and similar). Deliberately min
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `device_class` | choice |  | Device class: `network`, `storage-controller`, `hba`, `fpga`, `accelerator`, `other` |
-| `bandwidth_gbps` | number |  | Total bandwidth (Gbps) |
+| `device_class` | choice |  | Device class: `storage-controller`, `audio`, `usb`, `serial`, `fpga`, `other`. storage-controller covers SATA and SAS controllers, SAS HBAs and RAID controllers. |
 | `pcie_generation` | integer |  | PCIe generation |
 | `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
 

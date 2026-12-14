@@ -12,16 +12,15 @@ schema:
       type: string
       title: Device class
       enum:
-        - network
         - storage-controller
-        - hba
+        - audio
+        - usb
+        - serial
         - fpga
-        - accelerator
         - other
-    bandwidth_gbps:
-      type: number
-      title: Total bandwidth (Gbps)
-      minimum: 0
+      description: >
+        storage-controller covers SATA and SAS controllers, SAS HBAs and RAID
+        controllers.
     pcie_generation:
       type: integer
       title: PCIe generation

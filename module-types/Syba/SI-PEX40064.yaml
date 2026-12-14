@@ -1,0 +1,10 @@
+---
+manufacturer: Syba
+model: SI-PEX40064
+description: 4-port internal SATA III (6 Gbps) controller card, Marvell 88SE9215, with full-height and low-profile brackets
+module_bay_types: [PCIe x1, PCIe x1 LP]
+profile: Expansion card
+attribute_data:
+  device_class: storage-controller
+  pcie_generation: 2
+  pcie_lanes: 1

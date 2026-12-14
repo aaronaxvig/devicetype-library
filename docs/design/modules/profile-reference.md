@@ -207,12 +207,15 @@ each module definition.
 | NetBox | Library | Note |
 | --- | --- | --- |
 | `connector_type` (free string, e.g. "PCIe x4") | `pcie_generation`, `pcie_lanes` | Split into filterable numbers. The physical slot is also carried by the bay type. |
-| `bandwidth` (integer, unit unspecified) | `bandwidth_gbps` (number) | Unit stated in key. |
-| none | `device_class` (enum) | The legacy field remains in the profile for compatibility; migrated NICs and HBAs use the dedicated Network adapter profile. |
+| `bandwidth` (integer, unit unspecified) | none | Dropped: vague (bandwidth of what?) and mostly follows from PCIe generation and lanes. |
+| none | `device_class` (enum: storage-controller/audio/usb/serial/fpga/other) | Classes with a dedicated profile (`network`, `hba`, `accelerator`) were removed under the clean break; nothing used them. SAS HBAs and RAID controllers are `storage-controller`. |
 
 The profile is deliberately minimal. Specialized card classes get a dedicated
 profile as they are authored (Accelerator and Network adapter so far; a
 Storage controller profile is a likely next one).
+
+Examples: Creative Sound Blaster Audigy FX (`audio`) and Syba SI-PEX40064, a
+4-port SATA card (`storage-controller`).
 
 ### Network adapter
 

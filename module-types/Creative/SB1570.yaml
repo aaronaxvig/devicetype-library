@@ -1,0 +1,10 @@
+---
+manufacturer: Creative
+model: Sound Blaster Audigy FX
+part_number: SB1570
+description: 5.1-channel PCIe sound card with full-height and low-profile brackets
+module_bay_types: [PCIe x1, PCIe x1 LP]
+profile: Expansion card
+attribute_data:
+  device_class: audio
+  pcie_lanes: 1
