@@ -77,7 +77,7 @@ schema:
       title: GPU-to-GPU interconnect
       items:
         type: string
-        enum: [nvlink, nvlink-bridge, infinity-fabric]
+        enum: [nvlink, nvlink-bridge, infinity-fabric, ethernet]
     pcie_generation:
       type: integer
       title: PCIe generation

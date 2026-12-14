@@ -50,6 +50,7 @@ schema:
           - nvlink
           - nvlink-bridge
           - infinity-fabric
+          - ethernet
     pcie_generation:
       type: integer
       title: PCIe generation

@@ -64,7 +64,7 @@ Graphics, compute and AI accelerators (GPU, NPU, ASIC). The slot type comes from
 | `memory_bandwidth_gbs` | integer |  | Memory bandwidth (GB/s) |
 | `fp16_tflops` | number |  | Dense FP16/BF16 compute (TFLOPS); do not enter vendor sparse figures |
 | `int8_tops` | number |  | Dense INT8 compute (TOPS) |
-| `interconnect` | list of choices |  | GPU-to-GPU interconnect: `nvlink`, `nvlink-bridge`, `infinity-fabric` |
+| `interconnect` | list of choices |  | GPU-to-GPU interconnect: `nvlink`, `nvlink-bridge`, `infinity-fabric`, `ethernet` |
 | `pcie_generation` | integer |  | PCIe generation |
 | `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
 | `tdp_w` | integer |  | TDP (W) |

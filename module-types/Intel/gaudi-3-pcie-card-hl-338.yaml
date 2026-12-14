@@ -7,6 +7,7 @@ attribute_data:
   memory_size_gb: 128
   memory_type: HBM2e
   memory_bandwidth_gbs: 3700
+  interconnect: [ethernet]
   pcie_generation: 5
   pcie_lanes: 16
   tdp_w: 600
