@@ -1,6 +1,9 @@
 ---
 name: Network adapter
-description: "Add-in network and fabric adapters (NIC, HBA, HCA, DPU). Ports and speeds come from the module's interfaces; the slot comes from the bay type."
+description: Add-in network and fabric adapters (NIC, HBA, HCA, DPU).
+comments: >
+  Ports and speeds come from the module's interfaces; the slot comes from the
+  module bay type.
 schema:
   type: object
   additionalProperties: false

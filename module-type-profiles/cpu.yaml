@@ -1,6 +1,9 @@
 ---
 name: CPU
-description: "Field-replaceable processor modules. Socket type is absent: the module bay type encodes it. Totals only; core flavors are not modeled."
+description: Field-replaceable processor modules.
+comments: >
+  Socket type is absent: the module bay type encodes it. Counts are totals;
+  core flavors (such as performance and efficiency cores) are not modeled.
 schema:
   type: object
   additionalProperties: false

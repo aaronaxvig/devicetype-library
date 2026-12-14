@@ -22,7 +22,7 @@ Conventions across all profiles:
 
 ## CPU
 
-Field-replaceable processor modules. Socket type is absent: the module bay type encodes it. Totals only; core flavors are not modeled.
+Field-replaceable processor modules. Socket type is absent: the module bay type encodes it. Counts are totals; core flavors (such as performance and efficiency cores) are not modeled.
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Field-replaceable processor modules. Socket type is absent: the module bay type 
 
 ## Expansion card
 
-General-purpose expansion/adapter cards (PCIe and similar). Specialized accelerators and network adapters use their dedicated profiles; this profile remains available for other cards.
+General-purpose expansion and adapter cards (PCIe and similar). Deliberately minimal. Accelerators and network adapters have dedicated profiles; use this one for other cards.
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ General-purpose expansion/adapter cards (PCIe and similar). Specialized accelera
 
 ## Fan
 
-Field-replaceable fan tray modules. Airflow direction is intentionally absent: it is a top-level module type field, not a profile attribute.
+Field-replaceable fan tray modules. Airflow direction is intentionally absent: it is a top-level module type field, not a profile attribute. airflow_cfm is volume, not direction.
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Field-replaceable fan tray modules. Airflow direction is intentionally absent: i
 
 ## Accelerator
 
-Graphics, compute and AI accelerators (GPU, NPU, ASIC). Slot type comes from the bay type. Compute figures are dense (no sparsity).
+Graphics, compute and AI accelerators (GPU, NPU, ASIC). The slot type comes from the module bay type. Compute figures are dense (no sparsity) so cards compare fairly; do not enter vendor sparse figures.
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ No attributes are required: some edge accelerators have no on-board memory.
 
 ## Network adapter
 
-Add-in network and fabric adapters (NIC, HBA, HCA, DPU). Ports and speeds come from the module's interfaces; slot type comes from the bay type.
+Add-in network and fabric adapters (NIC, HBA, HCA, DPU). Ports and speeds come from the module's interfaces; the slot comes from the module bay type.
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ No attributes are required. Port count and speed are represented by module inter
 
 ## Line card
 
-Chassis switch/router line-card modules (library-authored profile; not one of the NetBox example profiles). Interface counts and speeds live on the module type components, not here.
+Chassis switch and router line-card modules. Interface counts and speeds live on the module type's interfaces, not here.
 
 
 > **Not yet reviewed.** This profile has not been thought through yet. Its attributes and types may change.
@@ -104,7 +104,7 @@ Chassis switch/router line-card modules (library-authored profile; not one of th
 
 ## Memory
 
-Field-replaceable memory modules. Memory type and form factor are absent: the module bay type encodes them (e.g. DDR4-RDIMM).
+Field-replaceable memory modules. Memory type and form factor are absent: the module bay type encodes them (for example DDR4-RDIMM).
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ Field-replaceable memory modules. Memory type and form factor are absent: the mo
 
 ## Power supply
 
-Field-replaceable power supply modules. Library-curated schema; supersedes the NetBox example profile.
+Field-replaceable power supply modules.
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -126,7 +126,7 @@ Field-replaceable power supply modules. Library-curated schema; supersedes the N
 
 ## Route processor
 
-Chassis routing/switching engine (control plane) modules such as Juniper REs or Cisco supervisor engines (library-authored profile; not one of the NetBox example profiles).
+Chassis control-plane modules, such as Juniper routing engines and Cisco supervisor engines.
 
 
 > **Not yet reviewed.** This profile has not been thought through yet. Its attributes and types may change.
@@ -140,7 +140,7 @@ Chassis routing/switching engine (control plane) modules such as Juniper REs or 
 
 ## Storage drive
 
-Field-replaceable storage drives (HDD, SSD, hybrid). Form factor is absent: the module bay type encodes it. Medium and host protocol are separate.
+Field-replaceable storage drives (HDD, SSD, hybrid). Form factor is absent: the module bay type encodes it. Medium (type) and host protocol are separate attributes.
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -155,7 +155,7 @@ The schema also enforces: `rpm` is rejected when `type` is `ssd`; `endurance_dwp
 
 ## Transceiver
 
-Pluggable optical or copper transceivers. Form factor and PHY are absent: the module bay type and module interface types encode them.
+Pluggable optical and copper transceivers. Form factor and PHY are absent: the module bay type and the module's interface types encode them.
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |

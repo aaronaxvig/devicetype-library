@@ -1,6 +1,9 @@
 ---
 name: Transceiver
-description: "Pluggable optical or copper transceivers. Form factor and PHY are absent: the module bay type and module interface types encode them."
+description: Pluggable optical and copper transceivers.
+comments: >
+  Form factor and PHY are absent: the module bay type and the module's
+  interface types encode them.
 schema:
   type: object
   additionalProperties: false

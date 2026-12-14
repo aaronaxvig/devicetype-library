@@ -1,8 +1,9 @@
 ---
 name: Fan
-description: >
-  Field-replaceable fan tray modules. Airflow direction is intentionally
-  absent: it is a top-level module type field, not a profile attribute.
+description: Field-replaceable fan tray modules.
+comments: >
+  Airflow direction is intentionally absent: it is a top-level module type
+  field, not a profile attribute. airflow_cfm is volume, not direction.
 schema:
   type: object
   additionalProperties: false

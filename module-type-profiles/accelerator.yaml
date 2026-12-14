@@ -1,7 +1,9 @@
 ---
 name: Accelerator
-description: Graphics, compute and AI accelerators (GPU, NPU, ASIC). Slot comes from the bay type. Compute figures are dense (no sparsity) so cards compare
-  fairly.
+description: Graphics, compute and AI accelerators (GPU, NPU, ASIC).
+comments: >
+  The slot type comes from the module bay type. Compute figures are dense (no
+  sparsity) so cards compare fairly; do not enter vendor sparse figures.
 schema:
   type: object
   additionalProperties: false

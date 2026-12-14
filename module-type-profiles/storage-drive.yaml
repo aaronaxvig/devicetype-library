@@ -1,6 +1,9 @@
 ---
 name: Storage drive
-description: "Field-replaceable storage drives (HDD, SSD, hybrid). Form factor is absent: the module bay type encodes it. Medium and host protocol are separate."
+description: Field-replaceable storage drives (HDD, SSD, hybrid).
+comments: >
+  Form factor is absent: the module bay type encodes it. Medium (type) and
+  host protocol are separate attributes.
 schema:
   type: object
   additionalProperties: false

@@ -1,6 +1,9 @@
 ---
 name: Memory
-description: "Field-replaceable memory modules. Memory type and form factor are absent: the module bay type encodes them (e.g. DDR4-RDIMM)."
+description: Field-replaceable memory modules.
+comments: >
+  Memory type and form factor are absent: the module bay type encodes them
+  (for example DDR4-RDIMM).
 schema:
   type: object
   additionalProperties: false

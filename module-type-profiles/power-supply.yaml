@@ -1,8 +1,6 @@
 ---
 name: Power supply
-description: >
-  Field-replaceable power supply modules. Library-curated schema; supersedes
-  the NetBox example profile.
+description: Field-replaceable power supply modules.
 schema:
   type: object
   additionalProperties: false

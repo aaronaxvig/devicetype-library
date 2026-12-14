@@ -1,9 +1,6 @@
 ---
 name: Route processor
-description: >
-  Chassis routing/switching engine (control plane) modules such as Juniper
-  REs or Cisco supervisor engines (library-authored profile; not one of the
-  NetBox example profiles).
+description: Chassis control-plane modules, such as Juniper routing engines and Cisco supervisor engines.
 schema:
   type: object
   additionalProperties: false

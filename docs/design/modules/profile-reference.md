@@ -204,6 +204,10 @@ each module definition.
 | `bandwidth` (integer, unit unspecified) | `bandwidth_gbps` (number) | Unit stated in key. |
 | none | `device_class` (enum) | The legacy field remains in the profile for compatibility; migrated NICs and HBAs use the dedicated Network adapter profile. |
 
+The profile is deliberately minimal. Specialized card classes get a dedicated
+profile as they are authored (Accelerator and Network adapter so far; a
+Storage controller profile is a likely next one).
+
 ### Network adapter
 
 | NetBox | Library | Note |

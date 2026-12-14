@@ -9,12 +9,24 @@ YAML wrapper with an embedded JSON Schema block. The keys (`name`,
 form, so a profile file can be imported into NetBox directly. The filename is
 the slugified `name`.
 
+Each field has one job:
+
+- `description` is a one-line summary of what the profile classifies (200
+  characters at most). NetBox shows it in lists next to the name, so it is a
+  plain single-line string.
+- `comments` holds guidance for people using the profile in NetBox, such as
+  which attributes are left out and what carries that data instead. NetBox
+  renders it as Markdown on the profile's page. Write it as a `>` block.
+- Where a profile came from (library-authored, replaces a NetBox profile) and
+  why it is shaped the way it is belong in these design docs, not in the file.
+
 ```yaml
 # module-type-profiles/transceiver.yaml
 name: Transceiver
-description: >
-  Pluggable optical/copper transceiver modules. Library-curated schema
-  (Redfish-influenced); supersedes the NetBox example profile.
+description: Pluggable optical and copper transceivers.
+comments: >
+  Form factor and PHY are absent: the module bay type and the module's
+  interface types encode them.
 schema:
   type: object
   properties:
@@ -97,7 +109,7 @@ Verified against the NetBox source.
 
 - **Import fields:** the profile import form accepts `name`, `description`,
   `schema`, `owner`, `comments`, `tags`. Profile files use `name`,
-  `description`, and `schema`, so they import as-is.
+  `description`, `comments` and `schema`, so they import as-is.
 - **Description limit:** profile `description` is at most 200 characters
   (enforced by `schema/moduletypeprofile.json`).
 - **Name collisions:** profile `name` is unique. Importing a profile named like
