@@ -128,7 +128,7 @@ schema:
     kind:
       type: string
       title: Adapter kind
-      enum: [nic, hba, hca, dpu]
+      enum: [nic, fc-hba, hca, dpu]
     offloads:
       type: array
       title: Hardware offloads
@@ -168,7 +168,7 @@ An earlier summary said all 35 would become network adapters; that was too broad
 | Modules | From | To | Data changes |
 | --- | --- | --- | --- |
 | 25 Lenovo (Ethernet) | `Expansion card`, no attributes | `Network adapter`, `kind: nic` | migrated |
-| 5 Lenovo (Fibre Channel, 32GFC) | `Expansion card`, no attributes | `Network adapter`, `kind: hba` | migrated |
+| 5 Lenovo (Fibre Channel, 32GFC) | `Expansion card`, no attributes | `Network adapter`, `kind: fc-hba` | migrated |
 | 2 Broadcom (BCM57810S) | `Expansion card` with `device_class: network`, `pcie_generation`, `pcie_lanes` | `Network adapter`, `kind: nic` | migrated; dropped `device_class`, kept PCIe fields |
 | 3 RuggedCom (RMM2464, RMM2472, RMM2473) | `Expansion card`, `device_class: network` | `Line card` | migrated; dropped `attribute_data` |
 | 2 Nvidia Quadro (P400, P2000) | `GPU` | `Accelerator` | migrated; retained data |

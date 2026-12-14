@@ -25,3 +25,6 @@ schema:
     ecc:
       type: boolean
       title: ECC
+      description: >
+        Side-band ECC (an ECC DIMM with extra data bits). DDR5's on-die ECC is
+        present on every DDR5 module and does not count.

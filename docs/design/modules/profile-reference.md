@@ -218,7 +218,7 @@ Storage controller profile is a likely next one).
 
 | NetBox | Library | Note |
 | --- | --- | --- |
-| none | `kind` (enum: nic/hba/hca/dpu) | Adapter class is not reliably derivable from interface types. |
+| none | `kind` (enum: nic/fc-hba/hca/dpu) | Adapter class is not reliably derivable from interface types. `fc-hba` is named so it cannot be read as a SAS HBA, which uses Expansion card (`storage-controller`). |
 | none | `offloads` (enum array) | Optional; record only when verified from product documentation. |
 | none | `pcie_generation`, `pcie_lanes`, `tdp_w` | Optional PCIe and power details. Port counts and speeds remain on interfaces. |
 

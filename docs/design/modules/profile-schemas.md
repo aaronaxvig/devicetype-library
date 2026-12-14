@@ -34,7 +34,7 @@ schema:
     fiber_mode:  { type: string, enum: [single-mode, multimode] }
     reach_m:     { type: number, title: Maximum reach (meters) }
     wavelengths_nm: { type: array, items: { type: number } }
-    connector_type: { type: string }   # NetBox port-type slug (lc, mpo-12, rj-45)
+    connector_type: { type: string }   # NetBox port-type slug (lc, lc-apc, mpo, 8p8c)
     data_rate_gbps: { type: number }   # optional; nominal module capacity
     bidi: { type: boolean }
     dmi:  { type: boolean, title: DMI/DDM support }

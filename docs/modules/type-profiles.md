@@ -80,7 +80,7 @@ Add-in network and fabric adapters (NIC, HBA, HCA, DPU). Ports and speeds come f
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `kind` | choice |  | Adapter kind: `nic`, `hba`, `hca`, `dpu` |
+| `kind` | choice |  | Adapter kind: `nic`, `fc-hba`, `hca`, `dpu` |
 | `offloads` | list of choices |  | Hardware offloads: `rdma`, `roce`, `sr-iov`, `tcp-offload`, `iscsi-offload`, `fcoe`, `ipsec`, `tls`, `ptp` |
 | `pcie_generation` | integer |  | PCIe generation |
 | `pcie_lanes` | choice |  | PCIe lane width: `1`, `2`, `4`, `8`, `16`, `32` |
@@ -111,7 +111,7 @@ Field-replaceable memory modules. Memory type and form factor are absent: the mo
 | `size_gb` | number | yes | Capacity (GB) |
 | `speed_mts` | integer |  | Data rate (MT/s) |
 | `rank` | integer |  | Ranks |
-| `ecc` | boolean |  | ECC |
+| `ecc` | boolean |  | ECC. Side-band ECC (an ECC DIMM with extra data bits). DDR5's on-die ECC is present on every DDR5 module and does not count. |
 
 ## Power supply
 
@@ -163,7 +163,7 @@ Pluggable optical and copper transceivers. Form factor and PHY are absent: the m
 | `fiber_mode` | choice |  | Fiber mode: `single-mode`, `multimode`. Optional: usually implied by the module interface type (SR vs LR). |
 | `reach_m` | number |  | Maximum reach (m). Maximum supported distance in meters, or fixed assembly length for DAC and AOC cables. |
 | `wavelengths_nm` | list of numbers |  | Wavelengths (nm). Optical wavelengths the module uses, each listed once (e.g. 1310 for LR or DR4; four values for CWDM4 or LR4). For BiDi optics, list the transmit wavelength first, then the receive wavelength. |
-| `connector_type` | string |  | Connector type. NetBox port type slug (e.g. lc, mpo-12, rj-45). Optional: usually implied by the module interface type. Record when the PHY allows several connectors (e.g. 100BASE-FX) or the polish matters. |
+| `connector_type` | string |  | Connector type. NetBox front/rear port type slug (e.g. lc, lc-apc, mpo, 8p8c). Optional: usually implied by the module interface type. Record when the PHY allows several connectors (e.g. 100BASE-FX) or the polish matters. |
 | `data_rate_gbps` | number |  | Data rate (Gbps). Nominal module capacity. Optional: usually derivable from the module interface types; record only when not obvious (multi-rate/breakout). |
 | `bidi` | boolean |  | Bi-directional |
 | `dmi` | boolean |  | DMI/DDM support |
