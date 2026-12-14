@@ -33,11 +33,11 @@ Tooling changes, open questions and what landed in the pilot. Part of the [modul
 Landed on `module-profile-reorg` as commit `b99b99798` (tests green:
 96 passed, 2 skipped).
 
-### `module-type-profiles/` — 11 files present
+### `module-type-profiles/` — 9 files present
 
-`accelerator`, `cpu`, `expansion-card`, `fan`, `line-card`, `memory`,
-`network-adapter`, `power-supply`, `route-processor`, `storage-drive`, `transceiver`. Seven keep
-NetBox display names; `Line card`, `Route processor` and `Storage drive` are
+`accelerator`, `cpu`, `expansion-card`, `fan`, `memory`,
+`network-adapter`, `power-supply`, `storage-drive`, `transceiver`. Six keep
+NetBox display names; `Accelerator`, `Network adapter` and `Storage drive` are
 library-authored or renamed. All
 schemas set `additionalProperties: false` (enforces the clean break —
 old keys like `media`, `phy`, `form_factor`, `connector_type` on
@@ -115,8 +115,8 @@ folder matches the file's `manufacturer`.
 - **2 Nvidia Quadros**: `GPU` → `Accelerator`, retaining their existing data.
 - **30 Lenovo adapters** + **2 Broadcom NICs**: `Expansion card` →
   `Network adapter`; added `kind`, retained Broadcom PCIe fields.
-- **3 RuggedCom line modules**: `Expansion card` → `Line card`; dropped
-  `attribute_data`, since `Line card` has no required fields.
+- **3 RuggedCom line modules**: `Expansion card` removed; no profile set and
+  `attribute_data` dropped.
 - **1 orphan** (`Juniper/EX4500-PWR1-AC-FB.yml`): added the missing
   `profile: Power supply`.
 
@@ -164,10 +164,13 @@ Tested against a NetBox 4.7.5 instance (the maintainer's home instance) through 
 
 ## Open items
 
-- Review the `Line card` and `Route processor` schemas. Neither has been
-  thought through yet, including whether their `number` fields
-  (`buffer_mb`, `switching_capacity_gbps`, `memory_gb`, `storage_gb`) should
-  be `integer`.
+- Line card and route processor profiles: drafted and removed, because no
+  fields of value were identified. Trying them on Cisco Catalyst 9400 and
+  ASR 9000 modules found that centralized line cards carry no data of their
+  own, that forwarding figures (buffer, MAC table, routes) describe the whole
+  system and belong in a spec database, and that `role` and
+  `management_ports` do not belong in a profile. Bay types are probably the
+  better way to say what fits in these chassis slots; Cisco has none yet.
 - Write the importer tool (profile rename by ID, `attribute_data` → `attributes`, module data replacement).
 - Decide when `attribute_data` becomes required for modules that set
   `profile`.

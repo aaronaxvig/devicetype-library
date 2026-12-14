@@ -20,6 +20,11 @@ Conventions across all profiles:
   come from the bay type, and a transceiver's data rate and PHY come from its interface type.
 - Only **required** attributes must be present. Leave out anything the datasheet does not state, and do not guess.
 
+Profiles exist only where modules have attributes worth capturing and comparing. They do not classify every module, and
+leaving `profile` unset is normal, not a gap to fill. Bay types say what fits where. For example, there is no profile for
+chassis line cards or route processors (supervisors, routing engines), because no fields of value were identified for
+them.
+
 ## CPU
 
 Field-replaceable processor modules. Socket type is absent: the module bay type encodes it. Counts are totals; core flavors (such as performance and efficiency cores) are not modeled.
@@ -35,7 +40,7 @@ Field-replaceable processor modules. Socket type is absent: the module bay type 
 
 ## Expansion card
 
-General-purpose expansion and adapter cards (PCIe and similar). Deliberately minimal. Accelerators and network adapters have dedicated profiles; use this one for other cards.
+General-purpose expansion and adapter cards (PCIe and similar). Deliberately minimal. Accelerators and network adapters have dedicated profiles; use this one for other PC-style add-in cards, not for chassis line cards.
 
 | Attribute | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -87,20 +92,6 @@ Add-in network and fabric adapters (NIC, HBA, HCA, DPU). Ports and speeds come f
 
 No attributes are required. Port count and speed are represented by module interfaces, not duplicated here.
 
-## Line card
-
-Chassis switch and router line-card modules. Interface counts and speeds live on the module type's interfaces, not here.
-
-
-> **Not yet reviewed.** This profile has not been thought through yet. Its attributes and types may change.
-
-| Attribute | Type | Required | Notes |
-| --- | --- | --- | --- |
-| `switching_capacity_gbps` | number |  | Switching capacity (Gbps). Nominal fabric throughput of the card |
-| `packet_lossless` | boolean |  | Lossless operation |
-| `mac_table_size` | integer |  | MAC address table size |
-| `buffer_mb` | number |  | Shared buffer (MB) |
-
 ## Memory
 
 Field-replaceable memory modules. Memory type and form factor are absent: the module bay type encodes them (for example DDR4-RDIMM).
@@ -122,20 +113,6 @@ Field-replaceable power supply modules.
 | `power_w` | integer | yes | Output power (W). Available output power in watts |
 | `hot_swappable` | boolean |  | Hot-swappable |
 | `efficiency_rating` | choice |  | Efficiency rating: `80plus-white`, `80plus-bronze`, `80plus-silver`, `80plus-gold`, `80plus-platinum`, `80plus-titanium` |
-
-## Route processor
-
-Chassis control-plane modules, such as Juniper routing engines and Cisco supervisor engines.
-
-
-> **Not yet reviewed.** This profile has not been thought through yet. Its attributes and types may change.
-
-| Attribute | Type | Required | Notes |
-| --- | --- | --- | --- |
-| `role` | choice |  | Redundancy role: `primary`, `secondary` |
-| `memory_gb` | number |  | System memory (GB) |
-| `storage_gb` | number |  | Internal storage (GB) |
-| `management_ports` | integer |  | Out-of-band management port count |
 
 ## Storage drive
 

@@ -124,9 +124,8 @@ field was redundant.
 ## Comparison with NetBox's in-box profiles
 
 NetBox ships eight profiles (`netbox/dcim/migrations/initial_data/
-module_type_profiles/`). The library replaces six by name and adds five
-(`Accelerator`, `Network adapter`, `Line card`, `Route processor`, and
-`Storage drive`). `Accelerator` is the library's spiritual successor to NetBox's
+module_type_profiles/`). The library replaces six by name and adds three
+(`Accelerator`, `Network adapter`, and `Storage drive`). `Accelerator` is the library's spiritual successor to NetBox's
 `GPU`, and `Storage drive` to NetBox's `Hard disk`; those renamed profiles can
 coexist with the shipped profiles. Because the library applies a clean break
 (see [principle 3](profile-schemas.md#3-clean-break)), no key is shared as-is except where noted. "Implied" below
@@ -240,10 +239,8 @@ Examples: Creative Sound Blaster Audigy FX (`audio`) and Syba SI-PEX40064, a
 
 ### Library-only profiles
 
-| Profile | Fields | Note |
-| --- | --- | --- |
-| Line card (**not yet reviewed**) | `switching_capacity_gbps`, `packet_lossless`, `mac_table_size`, `buffer_mb` | NetBox has no profile for chassis line cards. |
-| Route processor (**not yet reviewed**) | `role`, `memory_gb`, `storage_gb`, `management_ports` | NetBox has no profile for control-plane modules. |
+`Line card` and `Route processor` profiles were drafted and then removed: no fields of value were identified. See
+[Open items](implementation.md#open-items).
 
 ### Cross-cutting differences
 

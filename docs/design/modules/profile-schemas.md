@@ -99,8 +99,30 @@ or eventually by the Device-Type-Library-Import tool.
 
 Names are not a strict rule, but where NetBox's shipped profiles make sense
 the library reuses their names (`Transceiver`, `Power supply`, ...) so replacement is straightforward. Library-authored profiles use the same
-style (`Line card`, `Route processor`). Module types reference a profile by
+style (`Network adapter`, `Storage drive`). Module types reference a profile by
 `name`.
+
+### 5. A profile exists only for attributes worth capturing
+
+A profile is added only where modules have attributes worth capturing and
+comparing across models. It is not a classification of every module, and
+many modules leave `profile` unset. Bay types say what fits where, and they
+also stop the wrong module from being installed.
+
+- **Test:** would someone compare this attribute across models when making a
+  decision (capacity, power budget, optic reach, spares)? If no attribute
+  passes, there is no profile.
+- **Why:** a profile is cheap to add later and expensive to remove, because
+  modules and NetBox instances that use it break. A profile without
+  attributes is only a label.
+- **Trade-off:** NetBox module types have no role field, so the profile is
+  the only built-in category. Filtering NetBox for "all line cards" therefore
+  relies on model names, bay types or tags instead.
+- **Example:** `Line card` and `Route processor` were drafted and removed
+  under this rule. See [Open items](implementation.md#open-items).
+- **Edge cases:** `Fan` (only `rpm`) is kept because the library replaces
+  NetBox's shipped profile by name. `Expansion card` is for PC-style add-in
+  cards with PCIe attributes. Do not use it to label other cards.
 
 ## NetBox constraints on profiles
 

@@ -162,7 +162,7 @@ Notes on the choices:
 ## Migration plan
 
 All 35 former `Expansion card` modules move, but not to the same place. The three RuggedCom modules are switch line modules
-for an RSG2488 chassis (their descriptions say "RSG2488 Slot 1 - 6"), not PCIe add-in cards, so they fit `Line card`.
+for an RSG2488 chassis (their descriptions say "RSG2488 Slot 1 - 6"), not PCIe add-in cards, so they get no profile.
 An earlier summary said all 35 would become network adapters; that was too broad.
 
 | Modules | From | To | Data changes |
@@ -170,7 +170,7 @@ An earlier summary said all 35 would become network adapters; that was too broad
 | 25 Lenovo (Ethernet) | `Expansion card`, no attributes | `Network adapter`, `kind: nic` | migrated |
 | 5 Lenovo (Fibre Channel, 32GFC) | `Expansion card`, no attributes | `Network adapter`, `kind: fc-hba` | migrated |
 | 2 Broadcom (BCM57810S) | `Expansion card` with `device_class: network`, `pcie_generation`, `pcie_lanes` | `Network adapter`, `kind: nic` | migrated; dropped `device_class`, kept PCIe fields |
-| 3 RuggedCom (RMM2464, RMM2472, RMM2473) | `Expansion card`, `device_class: network` | `Line card` | migrated; dropped `attribute_data` |
+| 3 RuggedCom (RMM2464, RMM2472, RMM2473) | `Expansion card`, `device_class: network` | none | profile removed; dropped `attribute_data` |
 | 2 Nvidia Quadro (P400, P2000) | `GPU` | `Accelerator` | migrated; retained data |
 
 Further optional work, not part of the migration:
