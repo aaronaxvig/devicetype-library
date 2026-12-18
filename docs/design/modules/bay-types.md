@@ -160,8 +160,9 @@ bays on the device.
   install, so the library does not track which modules belong in which devices.
 - Bay type slugs are unique per `(manufacturer, slug)`. Manufacturer-scoped
   slugs start with the slugified manufacturer name; manufacturer-less slugs
-  have no prefix. Slugs cannot contain `+` (use `sfp-plus`), and the filename
-  is the local slug.
+  have no prefix. Slugs cannot contain `+` (use `sfp-plus`). A manufacturer-less
+  bay type's filename is its slug; a manufacturer bay type's filename is its
+  name with spaces as hyphens, like device type files.
 - Profile adoption by library users is intended. `attribute_data` stays
   optional for now and can become required as profiles mature.
 

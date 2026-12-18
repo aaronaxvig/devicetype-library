@@ -36,8 +36,6 @@ interfaces:
 module-bays:
   - name: CPU1
     position: CPU1
-    module_bay_types:
-      - BGA 2518
   - name: DIMMA1
     position: DIMMA1
     module_bay_types:

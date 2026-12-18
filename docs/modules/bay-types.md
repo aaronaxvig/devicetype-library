@@ -38,8 +38,10 @@ accelerators, network adapters and other expansion cards alike. The tests check 
 - A bay type without a manufacturer has a slug with no prefix (`sfp-plus`, `lga-1200`).
 - A bay type with a manufacturer has a slug that begins with the slugified manufacturer name (`juniper-mx304-fan`). The
   tests enforce this.
-- The filename is the local part of the slug (`mx304-fan.yaml`), whether or not the bay type has a manufacturer.
-  Manufacturer-specific bay types live in their manufacturer's folder.
+- A bay type without a manufacturer is named after its slug (`sfp-plus.yaml`).
+- A bay type with a manufacturer lives in its manufacturer's folder and is named after its name with spaces as hyphens,
+  the same way device type files are named after the model. Case is ignored, so `R760-Riser-1.yaml` for `R760 Riser 1`
+  and `mx304-fan.yaml` for `MX304-FAN` both work.
 
 ## Referencing bay types
 
