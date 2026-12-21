@@ -7,7 +7,6 @@ profile: Transceiver
 attribute_data:
   wavelengths_nm: [850]
 module_bay_types: [SFP+]
-comments: '[Extreme Networks optics specifications](https://www.extremenetworks.com/support/policies)'
 interfaces:
   - name: '{module}'
     type: 10gbase-sr

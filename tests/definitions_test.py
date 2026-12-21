@@ -34,18 +34,15 @@ def _get_definition_files():
         assert schema, f"Schema definition for {path} is empty!"
 
         # Map each definition file to its schema as a tuple (file, schema)
-        # module-bay-types holds manufacturer-less bay types at its root and
-        # proprietary ones under manufacturer folders; module-type-profiles
-        # are flat.
         if path == 'module-bay-types':
-            files = sorted(
-                glob.glob(f"{path}/*.y*ml") + glob.glob(f"{path}/*/*.y*ml")
-            )
+            # Discover misplaced files at any depth so validation rejects them.
+            files = [f for f in glob.glob(f"{path}/**/*", recursive=True) if os.path.isfile(f)]
         elif path == 'module-type-profiles':
-            files = sorted(glob.glob(f"{path}/*.y*ml"))
+            # Profiles are flat, one file per profile.
+            files = glob.glob(f"{path}/*.y*ml")
         else:
-            files = sorted(glob.glob(f"{path}/*/*", recursive=True))
-        for file in files:
+            files = glob.glob(f"{path}/*/*", recursive=True)
+        for file in sorted(files):
             file_list.append((file, schema, 'skip'))
 
     return file_list
@@ -243,26 +240,16 @@ else:
 
 SCHEMA_REGISTRY = _generate_schema_registry()
 
-# Bay types at the module-bay-types root carry no manufacturer (industry-standard
-# slots, see devicetype-library#5035); vendor-proprietary slots live under a
-# manufacturer folder.
 KNOWN_MODULE_BAY_TYPES = set()
 MODULE_BAY_TYPE_SLUGS = {}
-for bay_type_file in sorted(
-    glob.glob('module-bay-types/*.y*ml') +
-    glob.glob('module-bay-types/*/*.y*ml')
-):
+# Generic bay types have no manufacturer: industry-standard slots such as
+# SFP+ or DDR5 RDIMM that any manufacturer's devices can use.
+for bay_type_file in glob.glob('module-bay-types/**/*.y*ml', recursive=True):
     with open(bay_type_file) as f:
         bay_type = yaml.safe_load(f)
-    # A missing manufacturer is significant: the NetBox UI importer resolves
-    # bay types under the device type's manufacturer, then blank.
-    KNOWN_MODULE_BAY_TYPES.add(
-        (bay_type.get('manufacturer'), bay_type['name']))
-    # NetBox enforces uniqueness on (manufacturer, slug); a blank manufacturer
-    # is its own namespace.
-    MODULE_BAY_TYPE_SLUGS.setdefault(
-        (bay_type.get('manufacturer'), bay_type['slug']), []
-    ).append(bay_type_file)
+    KNOWN_MODULE_BAY_TYPES.add((bay_type.get('manufacturer'), bay_type['name']))
+    # NetBox scopes slugs per manufacturer; no manufacturer is its own scope
+    MODULE_BAY_TYPE_SLUGS.setdefault((bay_type.get('manufacturer'), bay_type['slug']), []).append(bay_type_file)
 
 # Module type profiles are the canonical definitions (netbox#20070). Their
 # embedded JSON Schemas validate each module type's attribute_data, replacing
@@ -273,6 +260,26 @@ for profile_file in sorted(glob.glob('module-type-profiles/*.y*ml')):
         profile = yaml.safe_load(f)
     MODULE_TYPE_PROFILES[profile['name']] = profile['schema']
 
+@pytest.mark.parametrize(('file_path', 'manufacturer', 'expected'), [
+    ('module-bay-types/Generic/sfp-plus.yaml', None, True),
+    ('module-bay-types/Generic/SFP-PLUS.yaml', None, True),
+    ('module-bay-types/Generic/SFP+.yaml', None, False),
+    ('module-bay-types/Generic/sfp-plus.yaml', 'Generic', False),
+    ('module-bay-types/Generic/sfp-plus.yaml', 'Juniper', False),
+    ('module-bay-types/sfp-plus.yaml', None, False),
+    ('module-bay-types/Juniper/SFP+.yaml', 'Juniper', True),
+    ('module-bay-types/Juniper/sfp-plus.yaml', 'Juniper', False),
+    ('module-bay-types/Juniper/SFP+.yaml', None, False),
+    ('module-bay-types/Juniper/SFP+.yaml', 'Other', False),
+    ('module-bay-types/juniper/SFP+.yaml', 'Juniper', False),
+    ('module-bay-types/Other/Juniper/SFP+.yaml', 'Juniper', False),
+])
+def test_module_bay_type_filename(file_path, manufacturer, expected):
+    definition = {'name': 'SFP+', 'slug': 'sfp-plus'}
+    if manufacturer is not None:
+        definition['manufacturer'] = manufacturer
+    bay_type = ModuleBayType(definition, file_path, 'A')
+    assert verify_filename(bay_type, None) == expected
 
 @pytest.mark.parametrize(('file_path', 'schema', 'change_type'), definition_files)
 def test_definitions(file_path, schema, change_type):
@@ -371,11 +378,7 @@ def test_definitions(file_path, schema, change_type):
             bay_type_refs += bay.get("module_bay_types", [])
         for ref in bay_type_refs:
             if not {(definition['manufacturer'], ref), (None, ref)} & KNOWN_MODULE_BAY_TYPES:
-                pytest.fail(
-                    f"{file_path}: module bay type '{ref}' is not defined for "
-                    f"{definition['manufacturer']} or with no manufacturer",
-                    pytrace=False
-                )
+                pytest.fail(f"{file_path}: module bay type '{ref}' is not defined for {definition['manufacturer']} or with no manufacturer", False)
 
         rear_ports = definition.get("rear-ports", []) or []
         front_ports = definition.get("front-ports", []) or []
@@ -500,12 +503,9 @@ def test_definitions(file_path, schema, change_type):
         assert this_device.verify_slug(KNOWN_SLUGS), pytest.fail(
             this_device.failureMessage, False)
 
-    bay_slug_key = (this_device.manufacturer, this_device.slug) if isinstance(
-        this_device, ModuleBayType) else None
-    if bay_slug_key and len(MODULE_BAY_TYPE_SLUGS[bay_slug_key]) > 1:
-        duplicates = ", ".join(sorted(MODULE_BAY_TYPE_SLUGS[bay_slug_key]))
-        pytest.fail(
-            f'{file_path} has a duplicate slug "{this_device.slug}": {duplicates}', False)
+    if isinstance(this_device, ModuleBayType) and len(MODULE_BAY_TYPE_SLUGS[(this_device.manufacturer, this_device.slug)]) > 1:
+        duplicates = ", ".join(sorted(MODULE_BAY_TYPE_SLUGS[(this_device.manufacturer, this_device.slug)]))
+        pytest.fail(f'{file_path} has a duplicate slug "{this_device.slug}": {duplicates}', False)
 
     # Verify the filename is valid. Must either be the model or part_number.
     assert verify_filename(this_device, (KNOWN_MODULES if not this_device.isDevice else None)), pytest.fail(

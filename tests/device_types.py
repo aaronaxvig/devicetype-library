@@ -1,5 +1,4 @@
 import os
-import re
 
 
 class DeviceType:
@@ -265,30 +264,30 @@ def verify_filename(device: (DeviceType or ModuleType or RackType or ModuleBayTy
     head, tail = os.path.split(device.get_filepath())
     filename = tail.rsplit(".", 1)[0].casefold()
 
-    # Check if file is ModuleBayType. Manufacturer-scoped bay types follow the
-    # same convention as device and module types: the filename is the local
-    # bay slug, while the manufacturer-qualified slug provides uniqueness.
+    # Check if file is ModuleBayType
     if "module-bay-types" in device.file_path:
-        # Root files are manufacturer-less; a manufacturer folder must match
-        # the file's manufacturer.
+        # Generic bay types have no manufacturer and are named for their slug;
+        # all others are in their manufacturer's folder and named for their name.
         folder = os.path.basename(head)
-        expected_folder = device.manufacturer or "module-bay-types"
-        if folder != expected_folder:
-            if device.manufacturer:
-                device.failureMessage = f'{device.file_path} must be in the "module-bay-types/{device.manufacturer}/" folder'
-            else:
-                device.failureMessage = f'{device.file_path} has no manufacturer, so it must be at the module-bay-types root'
+        if os.path.basename(os.path.dirname(head)) != "module-bay-types":
+            device.failureMessage = f'{device.file_path} must be directly inside a module-bay-types manufacturer folder or the Generic folder'
             return False
-        expected = device.slug.casefold()
-        if device.manufacturer:
-            manufacturer = re.sub(r"[^a-z0-9]+", "-",
-                                  device.manufacturer.casefold()).strip("-")
-            if not expected.startswith(f"{manufacturer}-"):
-                device.failureMessage = f'{device.file_path} slug "{device.slug}" must begin with the manufacturer slug "{manufacturer}-"'
+        if folder == "Generic":
+            if device.manufacturer is not None:
+                device.failureMessage = f'{device.file_path} is in the Generic folder and must not specify a manufacturer'
                 return False
-            expected = expected[len(manufacturer) + 1:]
-        if not filename == expected:
-            device.failureMessage = f'{device.file_path} file name is invalid. Must be the local slug "{expected}"'
+            if not filename == device.slug.casefold():
+                device.failureMessage = f'{device.file_path} file name is invalid. Must be the slug "{device.slug}"'
+                return False
+            return True
+        if not device.manufacturer:
+            device.failureMessage = f'{device.file_path} must specify a manufacturer matching its folder, or be in the Generic folder'
+            return False
+        if folder != device.manufacturer:
+            device.failureMessage = f'{device.file_path} must be in the module-bay-types/{device.manufacturer}/ folder'
+            return False
+        if not filename == device.name.casefold():
+            device.failureMessage = f'{device.file_path} file name is invalid. Must be the name "{device.name}"'
             return False
         return True
 
