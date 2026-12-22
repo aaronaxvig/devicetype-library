@@ -8,6 +8,8 @@ airflow: front-to-rear
 cooling_method: air
 weight: 3.62
 weight_unit: kg
+front_image: true
+rear_image: true
 console-ports:
   - name: COM1
     type: rj-45
@@ -18,7 +20,7 @@ power-ports:
 interfaces:
   - name: LAN1
     type: 1000base-t
-    mgmt_only: false
+    mgmt_only: true
     label: IPMI
   - name: LAN2
     type: 10gbase-t
@@ -58,30 +60,27 @@ module-bays:
       - DDR4 RDIMM 288-pin
       - DDR4 UDIMM 288-pin
   - name: JMD1
-    position: '1'
+    position: JMD1
     module_bay_types:
       - M.2 2280 B-key
       - M.2 3042 B-key
   - name: JMD2
-    position: '2'
+    position: JMD2
     module_bay_types:
       - M.2 2242 M-key
       - M.2 2280 M-key
-  - name: PCIe slot 6
-    position: '6'
-    module_bay_types:
-      - PCIe x1
-      - PCIe x4
-      - PCIe x8
   - name: PCIe slot 7
-    position: '7'
+    position: SLOT7
+    description: PCIe 3.0 x8, takes the RSC-RR1U-E8 riser
     module_bay_types:
       - PCIe x1
       - PCIe x4
       - PCIe x8
   - name: SATA bay 1
     position: '1'
+    description: One 3.5-inch drive takes the space of both 2.5-inch bays
     module_bay_types:
+      - 2.5-inch SATA
       - 3.5-inch SATA
   - name: SATA bay 2
     position: '2'
