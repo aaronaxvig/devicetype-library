@@ -48,7 +48,7 @@ The process of submitting new definitions to the library is as follows:
    raise an issue seeking clarification prior to submitting a PR.)
 1. [Fork](https://guides.github.com/activities/forking/) the GitHub project and create a new branch to hold your
    proposed changes. If adding new definitions, the branch should be named so that it loosely follows the format `<manufacturer>-<series>` (for example, `cisco-c9300`).
-1. Install & run included pre-commit script as described in the [README.md](README.md) (Optional, but recommended)
+1. Install & run included pre-commit script as described in the [validation guide](docs/validation.md) (Optional, but recommended)
 1. Introduce the new content exactly as it should appear once accepted.
 1. Create a [draft pull request](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests#draft-pull-requests) to merge your new branch into the `master` branch. Include a brief description of the changes introduced in the PR.
 1. GitHub will automatically run tests against your draft PR to validate it. If the tests fail, make the necessary changes to
