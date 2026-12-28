@@ -1,0 +1,81 @@
+---
+manufacturer: Qotom
+model: Q20331G9
+slug: qotom-q20331g9
+part_number: Q20331G9
+u_height: 1
+is_full_depth: false
+cooling_method: air
+comments: Intel Atom C3758R, internal AC power supply with a 12V DC input as an alternative. [Review](https://www.servethehome.com/everything-homelab-node-goes-1u-rackmount-qotom-intel-review/)
+console-ports:
+  - name: Console
+    type: rj-45
+power-ports:
+  - name: AC Input
+    type: iec-60320-c14
+  - name: DC Input
+    type: dc-terminal
+    description: 12V DC barrel jack, 5.5 x 2.5 mm, alternative power input
+interfaces:
+  - name: LAN1
+    type: 2.5gbase-t
+  - name: LAN2
+    type: 2.5gbase-t
+  - name: LAN3
+    type: 2.5gbase-t
+  - name: LAN4
+    type: 2.5gbase-t
+  - name: LAN5
+    type: 2.5gbase-t
+module-bays:
+  - name: CPU1
+    position: CPU1
+    module_bay_types:
+      - BGA 1310
+  - name: DIMM0
+    position: DIMM0
+    module_bay_types:
+      - DDR4 SO-DIMM 260-pin
+  - name: DIMM1
+    position: DIMM1
+    module_bay_types:
+      - DDR4 SO-DIMM 260-pin
+  - name: M.2 SSD1
+    position: SSD1
+    description: PCIe 3.0 x2
+    module_bay_types:
+      - M.2 2280 M-key
+  - name: M.2 SSD2
+    position: SSD2
+    description: PCIe 3.0 x2
+    module_bay_types:
+      - M.2 2280 M-key
+  - name: M.2 WWAN
+    position: WWAN
+    module_bay_types:
+      - M.2 3042 B-key
+      - M.2 3052 B-key
+  - name: SATA bay 1
+    position: '1'
+    module_bay_types:
+      - 2.5-inch SATA
+  - name: Transceiver bay SFP+1
+    position: SFP+1
+    module_bay_types:
+      - SFP
+      - SFP+
+  - name: Transceiver bay SFP+2
+    position: SFP+2
+    module_bay_types:
+      - SFP
+      - SFP+
+  - name: Transceiver bay SFP+3
+    position: SFP+3
+    module_bay_types:
+      - SFP
+      - SFP+
+  - name: Transceiver bay SFP+4
+    position: SFP+4
+    module_bay_types:
+      - SFP
+      - SFP+
