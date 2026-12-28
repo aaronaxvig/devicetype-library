@@ -1,0 +1,80 @@
+---
+manufacturer: Dell
+model: OptiPlex 7060 SFF
+slug: dell-optiplex-7060-sff
+part_number: D11S004
+u_height: 0
+is_full_depth: false
+airflow: front-to-rear
+cooling_method: air
+weight: 5.26
+weight_unit: kg
+comments: '[Dell OptiPlex 7060 Small Form Factor Setup and specifications guide](https://dl.dell.com/topicspdf/optiplex-7060-desktop_specifications2_en-us.pdf)'
+console-ports:
+  - name: Serial
+    type: de-9
+    description: Optional
+power-ports:
+  - name: PSU
+    type: iec-60320-c14
+    maximum_draw: 200
+interfaces:
+  - name: NIC
+    type: 1000base-t
+module-bays:
+  - name: CPU1
+    position: CPU1
+    module_bay_types:
+      - LGA 1151
+  - name: DIMM1
+    position: DIMM1
+    module_bay_types:
+      - DDR4 UDIMM 288-pin
+  - name: DIMM2
+    position: DIMM2
+    module_bay_types:
+      - DDR4 UDIMM 288-pin
+  - name: DIMM3
+    position: DIMM3
+    module_bay_types:
+      - DDR4 UDIMM 288-pin
+  - name: DIMM4
+    position: DIMM4
+    module_bay_types:
+      - DDR4 UDIMM 288-pin
+  - name: PCIe x4 slot
+    position: SLOT1
+    description: PCIe x4, open-ended, low-profile
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+      - PCIe x16 LP
+  - name: PCIe x16 slot
+    position: SLOT2
+    description: PCIe 3.0 x16, low-profile
+    module_bay_types:
+      - PCIe x1 LP
+      - PCIe x4 LP
+      - PCIe x8 LP
+      - PCIe x16 LP
+  - name: M.2 SSD
+    position: SLOT3_M.2
+    description: PCIe 3.0 x4 or SATA
+    module_bay_types:
+      - M.2 2230 M-key
+      - M.2 2280 M-key
+  - name: M.2 WLAN
+    position: SLOT4_M.2
+    module_bay_types:
+      - M.2 2230 E-key
+  - name: SATA bay 1
+    position: '1'
+    description: One 3.5-inch drive takes the space of both 2.5-inch bays
+    module_bay_types:
+      - 2.5-inch SATA
+      - 3.5-inch SATA
+  - name: SATA bay 2
+    position: '2'
+    module_bay_types:
+      - 2.5-inch SATA
